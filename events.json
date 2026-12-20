@@ -636,6 +636,18 @@
   "is_no_login": true
  },
  {
+  "id": 255,
+  "category": "event",
+  "title": "SBS Plus <솔로라서2> 3회 본방송 시청 인증 이벤트",
+  "organizer": "SBS Plus",
+  "prize_text": "아이폰 18 프로 1명·세포랩 에센스 10명",
+  "expected_krw": 1800000,
+  "deadline_date": "2026-12-21",
+  "announce_date": "2026-12-25",
+  "url": "https://www.instagram.com/p/Dg8sOvJCXBn/",
+  "is_no_login": false
+ },
+ {
   "id": 210,
   "category": "event",
   "title": "2026 농정원 EPIS LAB 인스타그램 채널 만족도 조사",
@@ -864,6 +876,18 @@
   "is_no_login": true
  },
  {
+  "id": 258,
+  "category": "event",
+  "title": "리퍼연구소 100% 당첨 룰렛 이벤트",
+  "organizer": "리퍼연구소((주)도구모음)",
+  "prize_text": "아이패드 11세대·아이폰13·애플펜슬 등 (리퍼 제품)",
+  "expected_krw": 500000,
+  "deadline_date": "2026-12-22",
+  "announce_date": "",
+  "url": "https://event.refurlab.com/",
+  "is_no_login": false
+ },
+ {
   "id": 31,
   "category": "event",
   "title": "인천광역시 공공디자인 시민 설문조사",
@@ -1029,6 +1053,18 @@
   "deadline_date": "2026-12-25",
   "announce_date": "",
   "url": "https://www.1894.or.kr/main/?menu=346",
+  "is_no_login": false
+ },
+ {
+  "id": 259,
+  "category": "event",
+  "title": "에르르 에어팟 주는 크리스마스 게임 (MERRRY PATCHMAS)",
+  "organizer": "에르르(errr.world)",
+  "prize_text": "애플 에어팟5·스타벅스 아메리카노 기프티콘·에르르 하트 괄사·하트 거울·스팟패치",
+  "expected_krw": 250000,
+  "deadline_date": "2026-12-25",
+  "announce_date": "",
+  "url": "https://www.instagram.com/p/DhE199LGIRk/",
   "is_no_login": false
  },
  {
@@ -1222,6 +1258,18 @@
   "announce_date": "",
   "url": "https://docs.google.com/forms/d/e/1FAIpQLScABmVp1OgGAXmB6z6nAAXPAvdrS0aFzXOMGoo56AahMK91WA/viewform",
   "is_no_login": true
+ },
+ {
+  "id": 260,
+  "category": "event",
+  "title": "거제 삶겹로드 SNS 댓글 이벤트",
+  "organizer": "거제 삶겹로드",
+  "prize_text": "에어팟5+거제사랑상품권 5만원 2명·갤럭시버즈4+거제사랑상품권 5만원 2명·거제사랑상품권 5만원 8명·1만원 40명 (총 52명)",
+  "expected_krw": 300000,
+  "deadline_date": "2026-12-28",
+  "announce_date": "2026-12-29",
+  "url": "https://www.instagram.com/p/DhFYSNUE56i/",
+  "is_no_login": false
  },
  {
   "id": 84,
@@ -1690,6 +1738,30 @@
   "announce_date": "",
   "url": "https://ddalkak.work/events/koagi-webzine-satisfaction-2612",
   "is_no_login": true
+ },
+ {
+  "id": 257,
+  "category": "event",
+  "title": "중앙대학교의료원 인스타그램 팔로우 이벤트",
+  "organizer": "중앙대학교의료원",
+  "prize_text": "다이슨 에어랩 1명·에어팟 2명·아메리카노 쿠폰 400명",
+  "expected_krw": 600000,
+  "deadline_date": "2027-01-14",
+  "announce_date": "2027-01-18",
+  "url": "https://www.instagram.com/p/Dg6TGM4ymVI/",
+  "is_no_login": false
+ },
+ {
+  "id": 256,
+  "category": "event",
+  "title": "KB Pay 갖고 싶은 선물 PICK 이벤트",
+  "organizer": "KB국민카드(KB Pay)",
+  "prize_text": "아이패드 프로 8세대 256GB 1명·에어팟 프로 3세대 1명·편의점 상품권 3만원 500명",
+  "expected_krw": 1800000,
+  "deadline_date": "2027-01-17",
+  "announce_date": "",
+  "url": "https://m.kbcard.com/z/e1002880",
+  "is_no_login": false
  },
  {
   "id": 241,
