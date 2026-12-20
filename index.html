@@ -1,0 +1,3171 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>한톨랩</title>
+<meta name="description" content="한톨랩 (HANTOL LAB) — 한 톨도 못 잃어. 새는 돈은 막고, 공짜는 줍고. 환불·위약금 계산기와 무로그인 경품·공모전 캘린더를 한 화면에서 쓰는 생활 방어 허브.">
+<meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)">
+<style>
+  :root {
+    --ground: #F2F4F6;
+    --card: #FFFFFF;
+    --fill: #F2F4F6;
+    --fill-2: #E5E8ED;
+    --text: #191F28;
+    --quiet: #5F6A78;
+    --faint: #8B95A1;
+    --blue: #3182F6;
+    --primary: #1B64DA;
+    --primary-deep: #1756BD;
+    --primary-weak: #E8F3FF;
+    --blue-txt: #1B64DA;
+    --on-primary: #FFFFFF;
+    --green: #0B7A45;
+    --green-bg: #E7F7EF;
+    --on-green: #FFFFFF;
+    --amber: #8A4B08;
+    --amber-bg: #FFF3E0;
+    --red: #C81E1E;
+    --red-bg: #FDECEC;
+    --violet: #5B21B6;
+    --violet-bg: #EFEAFE;
+    --blue-dot: #3182F6;
+    --violet-dot: #8B5CF6;
+    --toast-bg: #191F28;
+    --on-toast: #FFFFFF;
+    --shadow: 0 1px 2px rgb(25 31 40 / .04), 0 6px 18px rgb(25 31 40 / .06);
+    --shadow-up: 0 8px 28px rgb(0 0 0 / .16);
+    --hero-grad: linear-gradient(135deg, #2B6EE0 0%, #1B55C0 100%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101012;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --fill-2: rgb(255 255 255 / .12);
+      --text: #F2F4F6;
+      --quiet: #A9B1BC;
+      --faint: #8B95A1;
+      --blue: #3182F6;
+      --primary: #1B64DA;
+      --primary-deep: #1756BD;
+      --primary-weak: rgba(49, 130, 246, .18);
+      --blue-txt: #6EA8FF;
+      --on-primary: #FFFFFF;
+      --green: #4ADE80;
+      --green-bg: rgba(52, 211, 153, .15);
+      --on-green: #052E16;
+      --amber: #FBBF24;
+      --amber-bg: rgba(251, 191, 36, .15);
+      --red: #F87171;
+      --red-bg: rgba(248, 113, 113, .15);
+      --violet: #C4B5FD;
+      --violet-bg: rgba(167, 139, 250, .16);
+      --blue-dot: #60A5FA;
+      --violet-dot: #A78BFA;
+      --toast-bg: #F2F4F6;
+      --on-toast: #111214;
+      --shadow: none;
+      --shadow-up: 0 8px 28px rgb(0 0 0 / .5);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  h1, h2, h3, p { margin: 0; }
+  button, input, select { font-family: inherit; }
+  a { color: inherit; }
+  .view[hidden] { display: none !important; }
+  [hidden] { display: none !important; }
+  .hidden { display: none !important; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px 12px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  /* ---------- 공통: 툴바 ---------- */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--ground);
+    background: color-mix(in srgb, var(--ground) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .toolbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    min-height: 56px;
+  }
+  .back-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 120ms ease-out, background-color 150ms ease-out;
+  }
+  .back-btn:hover { background: var(--fill); }
+  .back-btn:active { transform: scale(.97); }
+  .toolbar-title {
+    min-width: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sample-btn {
+    flex: 0 0 auto;
+    margin-left: auto;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--primary-weak);
+    color: var(--blue-txt);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .sample-btn:active { transform: scale(.97); }
+
+  /* ---------- 홈 ---------- */
+  .view-home .wrap { max-width: 680px; padding-top: 30px; }
+  .brand-lockup { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .brand-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 12px 5px 9px;
+    border-radius: 999px;
+    background: var(--primary-weak);
+    color: var(--blue-txt);
+    font-size: 14px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25;
+  }
+  .brand-mark { font-size: 16px; line-height: 1; }
+  .brand-en { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--quiet); }
+  .home-hello { font-size: 15px; font-weight: 600; color: var(--quiet); }
+  .home-title {
+    margin-top: 8px;
+    font-size: clamp(26px, 7.2vw, 34px);
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .home-title em { font-style: normal; color: var(--blue-txt); }
+  .home-tagline { margin-top: 10px; font-size: 15.5px; font-weight: 700; line-height: 1.45; color: var(--quiet); }
+  .home-hero { display: flex; align-items: center; gap: 14px; }
+  .home-hero-copy { flex: 1 1 auto; min-width: 0; }
+  .home-mascot {
+    flex: 0 0 auto;
+    margin: 0;
+    width: clamp(104px, 33vw, 140px);
+    aspect-ratio: 600 / 553;
+    border-radius: 26px;
+    overflow: hidden;
+    background: #FFF3E3;
+    box-shadow: var(--shadow), 0 0 0 1px rgb(25 31 40 / .05);
+  }
+  .home-mascot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .mascot-note {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background: linear-gradient(135deg, #FFF7EC 0%, #FFEEDA 100%);
+    border-radius: 22px;
+    box-shadow: var(--shadow), 0 0 0 1px rgb(25 31 40 / .04);
+  }
+  .mascot-note-avatars { position: relative; flex: 0 0 auto; width: 86px; height: 78px; }
+  .mascot-note-avatars img { position: absolute; display: block; object-fit: cover; background: #FBEBD8; }
+  .mascot-note-avatars .mn-hantol {
+    left: 0; top: 0; width: 74px; height: 74px;
+    border-radius: 24px;
+    box-shadow: 0 0 0 2px #FFF7EC;
+  }
+  .mascot-note-avatars .mn-tori {
+    right: 0; bottom: 0; width: 48px; height: 48px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #FFF7EC;
+    object-position: 50% 32%;
+  }
+  .mascot-note-body { flex: 1 1 auto; min-width: 0; }
+  .mascot-note-label { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.4; color: #A6520F; }
+  .mascot-note-text { margin-top: 3px; font-size: 13.5px; font-weight: 600; line-height: 1.5; color: #4B3520; }
+  @media (prefers-color-scheme: dark) {
+    .home-mascot { box-shadow: 0 0 0 1px rgb(255 255 255 / .1); }
+    .mascot-note {
+      background: linear-gradient(135deg, #2A2118 0%, #231C15 100%);
+      box-shadow: 0 0 0 1px rgb(255 255 255 / .08);
+    }
+    .mascot-note-avatars .mn-hantol, .mascot-note-avatars .mn-tori { box-shadow: 0 0 0 2px #2A2118; }
+    .mascot-note-label { color: #FFC078; }
+    .mascot-note-text { color: #F3E4D0; }
+  }
+  .home-stats {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--card);
+    border-radius: 22px;
+    padding: 18px 6px;
+    box-shadow: var(--shadow);
+  }
+  .home-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 0 6px;
+    min-width: 0;
+  }
+  .home-stat .k { font-size: 12.5px; font-weight: 500; color: var(--quiet); white-space: nowrap; }
+  .home-stat .v { font-size: 13px; font-weight: 600; color: var(--quiet); }
+  .home-stat .v b {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-right: 1px;
+  }
+  .shortcuts { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .shortcut {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 98px;
+    padding: 20px 16px 20px 18px;
+    background: var(--card);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 120ms ease-out;
+  }
+  .shortcut:active { transform: scale(.98); }
+  .shortcut-icon {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .shortcut-icon img { width: 48px; height: 48px; object-fit: contain; display: block; }
+  .shortcut-icon .icon-fallback { font-size: 34px; line-height: 1; }
+  .shortcut-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .shortcut-title { font-size: 18.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+  .shortcut-desc { font-size: 13.5px; line-height: 1.5; color: var(--quiet); }
+  .shortcut-go {
+    flex: 0 0 auto;
+    font-size: 26px;
+    line-height: 1;
+    font-weight: 500;
+    color: var(--faint);
+    transform: translateY(-2px);
+  }
+  .soon-card {
+    margin-top: 16px;
+    background: var(--card);
+    border-radius: 22px;
+    padding: 18px 18px 10px;
+    box-shadow: var(--shadow);
+  }
+  .soon-card h2 { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 4px; }
+  .soon-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .soon-tag {
+    flex: 0 0 auto;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--quiet);
+  }
+  .ad-slot {
+    margin-top: 16px;
+    background: var(--fill);
+    border-radius: 22px;
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ad-tag {
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--quiet);
+  }
+  .ad-slot .ad-title { font-size: 14px; font-weight: 700; }
+  .ad-slot .ad-desc { font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .home-foot { margin-top: 22px; padding: 0 4px; display: flex; flex-direction: column; gap: 3px; }
+  .home-foot p { font-size: 12px; line-height: 1.55; color: var(--quiet); }
+  .foot-brand {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 12.5px; font-weight: 700; line-height: 1.5; color: var(--quiet);
+  }
+  .home-foot p.foot-brand, .foot p.foot-brand { font-size: 12.5px; font-weight: 700; line-height: 1.5; margin-bottom: 3px; }
+  .foot-brand.is-center { justify-content: center; margin-top: 12px; }
+
+  /* ---------- 공통 카드·입력 ---------- */
+  .card {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .card-title {
+    margin: 0 0 14px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field.full { grid-column: 1 / -1; }
+  .field label, .field-label { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .field input, .field select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 46px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 14px;
+    background-color: var(--fill);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+    outline: none;
+    transition: box-shadow 120ms ease-out;
+  }
+  .field select:not([multiple]) {
+    background-image: linear-gradient(45deg, transparent 50%, var(--quiet) 50%), linear-gradient(135deg, var(--quiet) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 34px;
+  }
+  .field input::placeholder { color: var(--faint); }
+  .field input:focus, .field select:focus { box-shadow: inset 0 0 0 2px var(--primary); }
+  .toggle-row {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 10px 14px;
+    min-height: 52px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .toggle-row span { font-size: 14px; font-weight: 600; }
+  .toggle-row small { display: block; font-size: 12px; color: var(--quiet); margin-top: 2px; font-weight: 400; }
+  .switch {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 48px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--fill-2);
+    position: relative;
+    flex-shrink: 0;
+    cursor: pointer;
+    margin: 0;
+    transition: background-color 150ms ease-out;
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 1px 3px rgb(0 0 0 / .18);
+    transition: transform 150ms ease-out;
+  }
+  .switch:checked { background: var(--primary); }
+  .switch:checked::after { transform: translateX(20px); }
+  .tip-box {
+    margin-top: 12px;
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .tip-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-right: 4px;
+  }
+  .tip-tag.good { background: var(--green-bg); color: var(--green); }
+  .tip-tag.warn { background: var(--amber-bg); color: var(--amber); }
+  .primary-btn {
+    appearance: none;
+    border: 0;
+    flex: 1;
+    min-height: 46px;
+    border-radius: 14px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    padding: 0 14px;
+    transition: transform 120ms ease-out, background-color 150ms ease-out;
+  }
+  .primary-btn:hover { background: var(--primary-deep); }
+  .primary-btn:active { transform: scale(.97); }
+  .ghost-btn {
+    flex: 0 0 auto;
+    min-height: 46px;
+    border-radius: 14px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    padding: 0 16px;
+    white-space: nowrap;
+    transition: transform 120ms ease-out;
+  }
+  .ghost-btn:active { transform: scale(.97); }
+  .btn-row { display: flex; gap: 8px; margin-top: 12px; }
+
+  /* ---------- 환불 계산기 ---------- */
+  .tool-wrap { padding-top: 2px; }
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin: 2px 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    appearance: none;
+    border: 0;
+    flex: 0 0 auto;
+    background: var(--card);
+    color: var(--quiet);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 0 16px;
+    height: 44px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+  }
+  .tab-btn:active { transform: scale(.97); }
+  .tab-btn.active { background: var(--primary); color: var(--on-primary); }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 760px) {
+    .grid { grid-template-columns: 1.05fr 0.95fr; align-items: start; }
+  }
+  .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .hero-card {
+    background: var(--hero-grad);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgb(27 100 218 / .22);
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .hero-label { font-size: 13px; color: #FFFFFF; font-weight: 600; }
+  .hero-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .hero-amount {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 4px 0 10px;
+  }
+  .hero-amount .unit { font-size: 21px; font-weight: 600; margin-left: 3px; }
+  .hero-sub { font-size: 13px; line-height: 1.5; color: #FFFFFF; margin: 0; }
+  .hero-breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .hero-stat {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .hero-stat .k { font-size: 11.5px; color: #FFFFFF; margin-bottom: 3px; }
+  .hero-stat .v { font-size: 14px; font-weight: 700; color: #FFFFFF; white-space: nowrap; }
+  .doc-tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  .doc-tab {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--quiet);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 0 14px;
+    min-height: 40px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .doc-tab:active { transform: scale(.97); }
+  .doc-tab.active { background: var(--primary); color: var(--on-primary); }
+  .doc-preview {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    color: var(--text);
+    max-height: 340px;
+    overflow-y: auto;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .disclaimer { margin-top: 14px; font-size: 12px; line-height: 1.55; color: var(--quiet); text-align: center; padding: 0 4px; }
+
+  /* 소액심판 · 지급명령 비용 계산기 */
+  .seg {
+    display: flex;
+    gap: 4px;
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 4px;
+  }
+  .seg-btn {
+    appearance: none;
+    flex: 1 1 0;
+    min-height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--quiet);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+  }
+  .seg-btn:active { transform: scale(.97); }
+  .seg-btn.active { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgb(0 0 0 / .08); }
+  .fill-btn {
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--primary-weak);
+    color: var(--blue-txt);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 2px;
+    padding: 0 12px;
+    transition: transform 120ms ease-out;
+  }
+  .fill-btn:active { transform: scale(.97); }
+  .cost-net {
+    margin-top: 12px;
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .cost-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .cost-net-label { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .cost-tag {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-weak);
+    color: var(--blue-txt);
+    white-space: nowrap;
+  }
+  .cost-net-amount {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-top: 4px;
+  }
+  .cost-net-amount .unit { font-size: 17px; font-weight: 600; color: var(--quiet); margin-left: 2px; }
+  .cost-net-sub { font-size: 12.5px; line-height: 1.5; color: var(--quiet); margin-top: 4px; }
+  .cost-rows { margin-top: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .cost-row { background: var(--fill); border-radius: 14px; padding: 10px 12px; min-width: 0; }
+  .cost-row .k { font-size: 11.5px; color: var(--quiet); }
+  .cost-row .v { font-size: 14px; font-weight: 700; margin-top: 2px; white-space: nowrap; }
+  .cost-note { margin-top: 10px; font-size: 12px; line-height: 1.55; color: var(--quiet); }
+
+  /* 월세 세액공제 · 복비 계산기 */
+  .cond-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cond-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .cond-list li > div { min-width: 0; }
+  .cond-list b { font-weight: 700; }
+  .cond-list small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .cond-num {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--primary-weak);
+    color: var(--blue-txt);
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  /* ---------- 캘린더 ---------- */
+  .cal-lede { margin: 2px 2px 0; color: var(--quiet); font-size: 14px; line-height: 1.5; }
+  .stats {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .stat {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 14px 14px 12px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    box-shadow: var(--shadow);
+  }
+  .stat-k { font-size: 12px; font-weight: 500; color: var(--quiet); white-space: nowrap; }
+  .stat-v { font-size: 24px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+  .stat-v .unit { margin-left: 2px; font-size: 12px; font-weight: 600; color: var(--quiet); letter-spacing: 0; }
+  .stat-v.is-hot { color: var(--red); }
+  .controls { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+  .tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .search { display: block; min-width: 0; }
+  .search input {
+    width: 100%;
+    height: 44px;
+    border: 0;
+    border-radius: 14px;
+    padding: 0 14px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 15px;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: box-shadow 120ms ease-out;
+  }
+  .search input::placeholder { color: var(--faint); }
+  .search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+  .search input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--primary); }
+  .sort-wrap { position: relative; }
+  .sort-wrap select {
+    height: 44px;
+    border: 0;
+    border-radius: 14px;
+    padding: 0 34px 0 14px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: box-shadow 120ms ease-out;
+  }
+  .sort-wrap select:focus { outline: none; box-shadow: inset 0 0 0 2px var(--primary); }
+  .sort-wrap::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid var(--quiet);
+    border-bottom: 2px solid var(--quiet);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+  .list { margin-top: 4px; min-width: 0; }
+  .group { margin-top: 20px; }
+  .group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 2px 10px;
+  }
+  .group-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .group-tag {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  .group-tag.is-today { background: var(--red-bg); color: var(--red); }
+  .group-count { font-size: 13px; color: var(--quiet); white-space: nowrap; }
+  .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .cards .card {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: 0;
+  }
+  .badge-dday { background: var(--fill); color: var(--quiet); }
+  .badge-dday.d-today { background: var(--red-bg); color: var(--red); }
+  .badge-dday.d-soon { background: var(--amber-bg); color: var(--amber); }
+  .badge-nologin { background: var(--green-bg); color: var(--green); }
+  .badge-cond { background: var(--amber-bg); color: var(--amber); }
+  .badge-announce { background: var(--violet-bg); color: var(--violet); }
+  .badge-announce.is-today { background: var(--red-bg); color: var(--red); }
+  .cat { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+  .cat .dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+  .dot-event { background: var(--blue-dot); }
+  .dot-contest { background: var(--violet-dot); }
+  .card-title.cal-title { display: block; margin: 0; font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: -0.012em; text-wrap: balance; }
+  .organizer { margin-top: -4px; font-size: 13px; color: var(--quiet); }
+  .prize {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--fill);
+  }
+  .prize-label { flex: 0 0 auto; font-size: 12px; font-weight: 700; line-height: 1.6; color: var(--quiet); }
+  .prize-text { min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.45; }
+  .prize-empty { color: var(--quiet); font-weight: 500; }
+  .meta { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .meta-deadline { color: var(--text); font-weight: 600; }
+  .card-actions { margin-top: auto; display: flex; align-items: stretch; gap: 8px; min-width: 0; }
+  .cta {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 14px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .cta:active { transform: scale(.97); opacity: .9; }
+  .cta .arrow { font-size: 14px; }
+  .cta.is-disabled { background: var(--fill); color: var(--quiet); pointer-events: none; }
+  .copy-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .copy-btn:active { transform: scale(.97); }
+  .apply-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 120ms ease-out, color 120ms ease-out;
+  }
+  .apply-btn:active { transform: scale(.97); }
+  .apply-btn .box {
+    position: relative;
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--quiet);
+    transition: background-color 120ms ease-out, border-color 120ms ease-out;
+  }
+  .apply-btn[aria-pressed="true"] { background: var(--green-bg); color: var(--green); font-weight: 700; }
+  .apply-btn[aria-pressed="true"] .box { background: var(--green); border-color: var(--green); }
+  .apply-btn[aria-pressed="true"] .box::after {
+    content: "";
+    position: absolute;
+    left: 4.5px;
+    top: 1px;
+    width: 5px;
+    height: 9px;
+    border-right: 2px solid var(--on-green);
+    border-bottom: 2px solid var(--on-green);
+    transform: rotate(40deg);
+  }
+  .ad-card {
+    grid-column: 1 / -1;
+    background: var(--fill);
+    border-radius: 22px;
+    padding: 14px 16px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ad-top { display: flex; align-items: center; gap: 8px; }
+  .ad-title { font-size: 14px; font-weight: 700; }
+  .ad-desc { font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .empty {
+    margin-top: 20px;
+    padding: 30px 20px;
+    border-radius: 22px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .empty-title { font-size: 16px; font-weight: 700; }
+  .empty-desc { font-size: 13px; color: var(--quiet); }
+  .reset-btn {
+    margin-top: 10px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .reset-btn:active { transform: scale(.97); }
+  .foot { margin-top: 26px; padding: 0 4px; display: flex; flex-direction: column; gap: 4px; }
+  .foot p { font-size: 12px; line-height: 1.55; color: var(--quiet); }
+
+  /* ---------- 토스트 · 시트 ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 8px);
+    z-index: 60;
+    max-width: calc(100vw - 32px);
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--toast-bg);
+    color: var(--on-toast);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+  }
+  .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgb(0 0 0 / .45);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+  .sheet-backdrop[hidden] { display: none; }
+  .sheet {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card);
+    color: var(--text);
+    border-radius: 22px;
+    padding: 18px 16px 16px;
+    box-shadow: var(--shadow-up);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sheet h2 { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+  .sheet p { font-size: 13px; line-height: 1.5; color: var(--quiet); }
+  .sheet input {
+    width: 100%;
+    height: 44px;
+    border: 0;
+    border-radius: 14px;
+    padding: 0 12px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .sheet input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--primary); }
+  .sheet-close {
+    min-height: 44px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .sheet-close:active { transform: scale(.97); }
+
+  @media (min-width: 760px) {
+    .wrap { padding: 0 24px 16px; }
+    .toolbar-inner { padding: 6px 20px; }
+    .view-home .wrap { padding-top: 44px; }
+    .home-mascot { width: 152px; }
+    .mascot-note { padding: 18px 20px; gap: 16px; }
+    .mascot-note-text { font-size: 14px; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+    .cards .card { padding: 18px; }
+    .stats { gap: 10px; }
+    .stat { padding: 16px 18px; }
+    .stat-v { font-size: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body data-exported="2026-12-20">
+
+<!-- ================= 홈 ================= -->
+<section class="view view-home" id="view-home" data-view="home">
+  <div class="wrap">
+    <header class="home-head">
+      <div class="brand-lockup">
+        <span class="brand-badge"><span class="brand-mark" aria-hidden="true">🌾</span>한톨랩</span>
+        <span class="brand-en">HANTOL LAB</span>
+      </div>
+      <div class="home-hero">
+        <div class="home-hero-copy">
+          <p class="home-hello">안녕하세요 👋</p>
+          <h1 class="home-title">한 톨도<br><em>못 잃어.</em></h1>
+          <p class="home-tagline">새는 돈 막고, 공짜는 줍고.</p>
+        </div>
+        <figure class="home-mascot">
+          <img src="mascot-duo.webp" alt="나란히 앉아 있는 한톨이와 토리" width="600" height="553">
+        </figure>
+      </div>
+      <div class="home-stats" aria-label="오늘 요약">
+        <div class="home-stat">
+          <span class="k">오늘 마감</span>
+          <span class="v"><b id="homeToday">0</b>건</span>
+        </div>
+        <div class="home-stat">
+          <span class="k">진행 중</span>
+          <span class="v"><b id="homeTotal">0</b>건</span>
+        </div>
+        <div class="home-stat">
+          <span class="k">무로그인</span>
+          <span class="v"><b id="homeNologin">0</b>건</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="shortcuts" aria-label="바로가기">
+      <a class="shortcut" href="#refund" id="cardRefund">
+        <span class="shortcut-icon" aria-hidden="true">
+          <img src="_platform/pictures/balance-scale.png" alt="" width="48" height="48" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="icon-fallback" hidden>⚖️</span>
+        </span>
+        <span class="shortcut-body">
+          <span class="shortcut-title">환불 · 위약금 계산기</span>
+          <span class="shortcut-desc">예식장·피부·헬스·렌탈·구독<br>내 환급액과 내용증명 초안 10초 계산</span>
+        </span>
+        <span class="shortcut-go" aria-hidden="true">›</span>
+      </a>
+
+      <a class="shortcut" href="#calendar" id="cardCalendar">
+        <span class="shortcut-icon" aria-hidden="true">
+          <img src="_platform/pictures/tear-off-calendar.png" alt="" width="48" height="48" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="icon-fallback" hidden>📅</span>
+        </span>
+        <span class="shortcut-body">
+          <span class="shortcut-title">무로그인 경품 · 공모전</span>
+          <span class="shortcut-desc"><span id="homeCardSummary">오늘 마감 0건 · 전체 0건</span><br>로그인 없이 5초 컷 응모</span>
+        </span>
+        <span class="shortcut-go" aria-hidden="true">›</span>
+      </a>
+
+      <a class="shortcut" href="#rent" id="cardRent">
+        <span class="shortcut-icon" aria-hidden="true">
+          <img src="_platform/pictures/house-coin.png" alt="" width="48" height="48" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="icon-fallback" hidden>🏠</span>
+        </span>
+        <span class="shortcut-body">
+          <span class="shortcut-title">월세 세액공제 · 복비 계산기</span>
+          <span class="shortcut-desc">연 1,000만 원 한도 17%·15% 환급액 &amp; 중개보수 상한 10초 계산</span>
+        </span>
+        <span class="shortcut-go" aria-hidden="true">›</span>
+      </a>
+    </nav>
+
+    <aside class="mascot-note" aria-label="한톨이와 토리의 한마디">
+      <div class="mascot-note-avatars" aria-hidden="true">
+        <img class="mn-hantol" src="mascot-refund.webp" alt="" width="560" height="598">
+        <img class="mn-tori" src="mascot-tori.webp" alt="" width="480" height="611">
+      </div>
+      <div class="mascot-note-body">
+        <span class="mascot-note-label">한톨이 &amp; 토리의 한마디</span>
+        <p class="mascot-note-text" id="mascotNoteText">오늘도 한 톨도 못 잃게, 새는 돈은 막고 공짜는 같이 주워요.</p>
+      </div>
+    </aside>
+
+    <section class="soon-card" aria-label="준비 중인 도구">
+      <h2>곧 추가될 도구</h2>
+      <div class="soon-row"><span>전기요금 누진제 계산기</span><span class="soon-tag">준비 중</span></div>
+      <div class="soon-row"><span>청년·신혼부부 지원금 체크</span><span class="soon-tag">준비 중</span></div>
+    </section>
+
+    <aside class="ad-slot" aria-label="광고 자리">
+      <span class="ad-tag">AD</span>
+      <div>
+        <p class="ad-title">스폰서 · 제휴 배너 자리</p>
+        <p class="ad-desc">이 위치에 Google AdSense 또는 제휴 배너가 노출될 예정이에요.</p>
+      </div>
+    </aside>
+
+    <footer class="home-foot">
+      <p class="foot-brand">🌾 한톨랩 (HANTOL LAB)</p>
+      <p>입력한 값과 응모 완료 표시는 이 기기에만 저장되고 외부로 전송되지 않아요.</p>
+      <p>계산 결과는 공정거래위원회 소비자분쟁해결기준 등에 따른 참고용 금액이에요.</p>
+      <p>이 페이지는 광고·제휴를 통해 운영될 수 있습니다.</p>
+    </footer>
+  </div>
+</section>
+
+<!-- ================= 환불 계산기 ================= -->
+<section class="view" id="view-refund" data-view="refund" hidden>
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <a class="back-btn" href="#home">← 홈으로</a>
+      <h1 class="toolbar-title">환불 · 위약금 계산기</h1>
+      <button type="button" class="sample-btn" id="btnSample" aria-label="예시 값 넣기">예시 값</button>
+    </div>
+  </header>
+
+  <div class="wrap tool-wrap">
+    <nav class="tabs" role="tablist" aria-label="업종 선택">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-cat="wedding">예식장·웨딩</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="beauty">피부·헬스·필라테스</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="rental">가전렌탈·인테리어</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="sub">정기구독·온라인</button>
+    </nav>
+
+    <div class="grid">
+      <div class="col">
+        <section class="hero-card" aria-live="polite">
+          <div class="hero-top">
+            <span class="hero-label">예상 돌려받을 금액</span>
+            <span class="hero-badge" id="heroBadge">기준 계산</span>
+          </div>
+          <div class="hero-amount"><span id="heroAmount">0</span><span class="unit">원</span></div>
+          <p class="hero-sub" id="heroSub">조건을 입력하면 공정위 기준 환급액을 바로 계산해 드려요.</p>
+          <div class="hero-breakdown">
+            <div class="hero-stat">
+              <div class="k">이미 낸 돈</div>
+              <div class="v" id="statPaid">0원</div>
+            </div>
+            <div class="hero-stat">
+              <div class="k">공제·이용분</div>
+              <div class="v" id="statUsed">0원</div>
+            </div>
+            <div class="hero-stat">
+              <div class="k">위약금</div>
+              <div class="v" id="statPenalty">0원</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 예식장 입력 -->
+        <section class="card" id="panel-wedding">
+          <h2 class="card-title">예식 계약 조건</h2>
+          <div class="fields">
+            <div class="field full">
+              <label for="w-vendor">업체명 (선택)</label>
+              <input type="text" id="w-vendor" placeholder="예: ○○웨딩홀">
+            </div>
+            <div class="field">
+              <label for="w-event-date">예식 예정일</label>
+              <input type="date" id="w-event-date">
+            </div>
+            <div class="field">
+              <label for="w-cancel-date">취소 통보일</label>
+              <input type="date" id="w-cancel-date">
+            </div>
+            <div class="field">
+              <label for="w-total">총 예식비용 (원)</label>
+              <input type="number" id="w-total" inputmode="numeric" placeholder="15000000">
+            </div>
+            <div class="field">
+              <label for="w-paid">낸 계약금 (원)</label>
+              <input type="number" id="w-paid" inputmode="numeric" placeholder="3000000">
+            </div>
+            <label class="toggle-row">
+              <div>
+                <span>업체 귀책 / 계약서 범위 밖 주장</span>
+                <small>예: 계약서에 없는 날짜 구간 위약금을 요구할 때</small>
+              </div>
+              <input type="checkbox" class="switch" id="w-fault">
+            </label>
+          </div>
+          <div class="tip-box" id="w-tip"></div>
+        </section>
+
+        <!-- 피부·헬스 입력 -->
+        <section class="card hidden" id="panel-beauty">
+          <h2 class="card-title">중도해지 조건</h2>
+          <div class="fields">
+            <div class="field full">
+              <label for="b-vendor">업체명 (선택)</label>
+              <input type="text" id="b-vendor" placeholder="예: ○○에스테틱 / ○○짐 / ○○필라테스">
+            </div>
+            <div class="field">
+              <label for="b-paid">총 결제금액 (원)</label>
+              <input type="number" id="b-paid" inputmode="numeric" placeholder="1980000">
+            </div>
+            <div class="field">
+              <label for="b-total-cnt">총 약정 횟수 (회/일)</label>
+              <input type="number" id="b-total-cnt" inputmode="numeric" placeholder="20">
+            </div>
+            <div class="field">
+              <label for="b-used-cnt">실제 이용 횟수 (회/일)</label>
+              <input type="number" id="b-used-cnt" inputmode="numeric" placeholder="2">
+            </div>
+            <div class="field">
+              <label for="b-pay-type">결제 수단</label>
+              <select id="b-pay-type">
+                <option value="cash">현금 · 계좌이체</option>
+                <option value="card">카드 일시불</option>
+                <option value="install">카드 할부 (3개월 이상)</option>
+              </select>
+            </div>
+            <label class="toggle-row">
+              <div>
+                <span>업체 귀책사유로 해지</span>
+                <small>약속 미이행·휴폐업 등 (위약금 10% 면제)</small>
+              </div>
+              <input type="checkbox" class="switch" id="b-fault">
+            </label>
+          </div>
+          <div class="tip-box" id="b-tip"></div>
+        </section>
+
+        <!-- 가전렌탈·인테리어 입력 -->
+        <section class="card hidden" id="panel-rental">
+          <h2 class="card-title">가전렌탈 · 인테리어 중도해지</h2>
+          <div class="fields">
+            <div class="field full">
+              <label for="r-vendor">업체명 (선택)</label>
+              <input type="text" id="r-vendor" placeholder="예: ○○렌탈 / ○○인테리어">
+            </div>
+            <div class="field full">
+              <label for="r-type">계약 유형</label>
+              <select id="r-type">
+                <option value="rental">가전렌탈 (약정 기간 이용)</option>
+                <option value="interior">인테리어·리모델링 (공사 진행)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="r-total">총 계약금액 (원)</label>
+              <input type="number" id="r-total" inputmode="numeric" placeholder="1200000">
+            </div>
+            <div class="field">
+              <label for="r-paid">실제 낸 금액 (원)</label>
+              <input type="number" id="r-paid" inputmode="numeric" placeholder="300000">
+            </div>
+            <div class="field">
+              <label for="r-months" id="r-months-label">총 약정 기간 (개월)</label>
+              <input type="number" id="r-months" inputmode="numeric" placeholder="36">
+            </div>
+            <div class="field">
+              <label for="r-used" id="r-used-label">이용한 기간 (개월)</label>
+              <input type="number" id="r-used" inputmode="numeric" placeholder="5">
+            </div>
+            <div class="field">
+              <label for="r-rate">계약서 위약금률 (%)</label>
+              <input type="number" id="r-rate" inputmode="numeric" placeholder="10">
+            </div>
+            <div class="field">
+              <label for="r-pay-type">결제 수단</label>
+              <select id="r-pay-type">
+                <option value="cash">현금 · 계좌이체</option>
+                <option value="card">카드 일시불</option>
+                <option value="install">카드 할부 (3개월 이상)</option>
+              </select>
+            </div>
+            <label class="toggle-row">
+              <div>
+                <span>업체 귀책사유로 해지</span>
+                <small>설치 지연·기기 불량·약속 미이행 등 (위약금 면제)</small>
+              </div>
+              <input type="checkbox" class="switch" id="r-fault">
+            </label>
+          </div>
+          <div class="tip-box" id="r-tip"></div>
+        </section>
+
+        <!-- 정기구독 입력 -->
+        <section class="card hidden" id="panel-sub">
+          <h2 class="card-title">정기구독·온라인 결제</h2>
+          <div class="fields">
+            <div class="field full">
+              <label for="s-vendor">서비스명</label>
+              <input type="text" id="s-vendor" placeholder="예: 포스타입 / 유튜브 / 어도비">
+            </div>
+            <div class="field">
+              <label for="s-paid">결제된 금액 (원)</label>
+              <input type="number" id="s-paid" inputmode="numeric" placeholder="14900">
+            </div>
+            <div class="field">
+              <label for="s-days">결제 후 경과일 (일)</label>
+              <input type="number" id="s-days" inputmode="numeric" placeholder="2">
+            </div>
+            <div class="field full">
+              <label for="s-cycle">이용 주기</label>
+              <select id="s-cycle">
+                <option value="30">월간 구독 (30일 기준)</option>
+                <option value="365">연간 구독 (365일 기준)</option>
+              </select>
+            </div>
+            <label class="toggle-row">
+              <div>
+                <span>결제 후 콘텐츠·혜택 전혀 미이용</span>
+                <small>7일 이내 미사용 시 전액 청약철회 대상</small>
+              </div>
+              <input type="checkbox" class="switch" id="s-unused" checked>
+            </label>
+          </div>
+          <div class="tip-box" id="s-tip"></div>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card">
+          <h2 class="card-title">바로 보내는 요청 문구</h2>
+          <div class="doc-tabs">
+            <button type="button" class="doc-tab active" data-doc="msg">카톡·문자 1차 요청</button>
+            <button type="button" class="doc-tab" data-doc="notice">내용증명 초안</button>
+          </div>
+          <div class="doc-preview" id="docPreview"></div>
+          <div class="btn-row">
+            <button type="button" class="primary-btn" id="btnCopyDoc">복사</button>
+            <a class="ghost-btn" id="btnShareTxt" download="환불요청_초안.txt" href="#">.txt 저장</a>
+          </div>
+        </section>
+
+        <section class="card" id="costCard">
+          <h2 class="card-title">지급명령 · 소액심판 비용 계산기</h2>
+          <div class="fields">
+            <div class="field full">
+              <label for="sc-amount">청구 금액 (원)</label>
+              <input type="number" id="sc-amount" inputmode="numeric" placeholder="3000000">
+              <button type="button" class="fill-btn" id="btnUseRefund">계산된 환급액 불러오기 (<span id="refundFillAmt">0</span>원)</button>
+            </div>
+            <div class="field full">
+              <span class="field-label" id="sc-proc-label">절차</span>
+              <div class="seg" role="group" aria-labelledby="sc-proc-label">
+                <button type="button" class="seg-btn active" data-sc="order" aria-pressed="true">지급명령</button>
+                <button type="button" class="seg-btn" data-sc="small" aria-pressed="false">소액심판</button>
+              </div>
+            </div>
+            <label class="toggle-row">
+              <div>
+                <span>전자소송으로 제출</span>
+                <small>인지대 10% 할인 (송달료는 그대로)</small>
+              </div>
+              <input type="checkbox" class="switch" id="sc-electronic" checked>
+            </label>
+          </div>
+
+          <div class="cost-net" aria-live="polite">
+            <div class="cost-head">
+              <span class="cost-net-label">실제 돌려받을 돈</span>
+              <span class="cost-tag" id="costProcTag">지급명령 · 전자소송</span>
+            </div>
+            <div class="cost-net-amount"><span id="costNet">0</span><span class="unit">원</span></div>
+            <p class="cost-net-sub" id="costNetSub">청구 금액을 입력하면 소송 비용을 빼고 실제 받을 돈을 보여 드려요.</p>
+          </div>
+          <div class="cost-rows">
+            <div class="cost-row"><div class="k">인지대</div><div class="v" id="costStamp">0원</div></div>
+            <div class="cost-row"><div class="k">송달료</div><div class="v" id="costPostal">0원</div></div>
+            <div class="cost-row"><div class="k">합계</div><div class="v" id="costTotal">0원</div></div>
+          </div>
+          <div class="tip-box" id="costTip"></div>
+          <p class="cost-note">인지액은 민사소송 등 인지법 기준(지급명령은 소장의 1/10, 전자소송은 9/10 · 100원 미만 절사), 송달료는 2026년 7월 기준 1회 5,640원으로 계산한 대략치예요. 실제 금액은 법원 전자소송의 계산 화면을 확인하세요.</p>
+        </section>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      본 도구는 공정거래위원회 소비자분쟁해결기준과 방문판매법 등에 따른 참고용 자가 계산기이며, 개별 약관 및 사실관계에 따라 실제 금액은 달라질 수 있습니다.
+    </p>
+    <p class="foot-brand is-center">🌾 한톨랩 (HANTOL LAB)</p>
+  </div>
+</section>
+
+<!-- ================= 월세 세액공제 · 복비 계산기 ================= -->
+<section class="view" id="view-rent" data-view="rent" hidden>
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <a class="back-btn" href="#home">← 홈으로</a>
+      <h1 class="toolbar-title">월세 세액공제 · 복비 계산기</h1>
+      <button type="button" class="sample-btn" id="rentSampleBtn" aria-label="예시 값 넣기">예시 값</button>
+    </div>
+  </header>
+
+  <div class="wrap tool-wrap">
+    <div class="grid">
+      <div class="col">
+        <section class="hero-card" aria-live="polite">
+          <div class="hero-top">
+            <span class="hero-label">예상 세액공제 환급액</span>
+            <span class="hero-badge" id="rentBadge">17% · 1,000만 원 한도</span>
+          </div>
+          <div class="hero-amount"><span id="rentRefund">0</span><span class="unit">원</span></div>
+          <p class="hero-sub" id="rentSub">총급여와 월세를 입력하면 예상 환급액을 바로 계산해 드려요.</p>
+          <div class="hero-breakdown">
+            <div class="hero-stat">
+              <div class="k">연간 월세액</div>
+              <div class="v" id="rentAnnual">0원</div>
+            </div>
+            <div class="hero-stat">
+              <div class="k">공제 대상액</div>
+              <div class="v" id="rentBase">0원</div>
+            </div>
+            <div class="hero-stat">
+              <div class="k">적용 공제율</div>
+              <div class="v" id="rentRate">17%</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="rentTaxCard">
+          <h2 class="card-title">월세 세액공제 조건</h2>
+          <div class="fields">
+            <div class="field full">
+              <label for="rent-income">총급여 (연봉, 원)</label>
+              <input type="number" id="rent-income" inputmode="numeric" placeholder="45000000" min="0" step="1000000">
+            </div>
+            <div class="field full">
+              <label for="rent-bracket">또는 공제 구간 직접 선택</label>
+              <select id="rent-bracket">
+                <option value="auto">총급여로 자동 판정</option>
+                <option value="17">5,500만 원 이하 · 17%</option>
+                <option value="15">5,500만 원 초과 ~ 8,000만 원 이하 · 15%</option>
+                <option value="none">8,000만 원 초과 · 비대상</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rent-monthly">월세액 (원/월)</label>
+              <input type="number" id="rent-monthly" inputmode="numeric" placeholder="700000" min="0" step="10000">
+            </div>
+            <div class="field">
+              <label for="rent-months">거주 개월 수 (1~12)</label>
+              <input type="number" id="rent-months" inputmode="numeric" placeholder="12" min="1" max="12">
+            </div>
+            <label class="toggle-row">
+              <div>
+                <span>관리비는 뺀 순수 월세만 입력했어요</span>
+                <small>관리비는 세액공제 대상이 아니에요 — 월세액에 관리비를 섞으면 환급액이 줄어요</small>
+              </div>
+              <input type="checkbox" class="switch" id="rent-manage" checked>
+            </label>
+          </div>
+          <div class="tip-box" id="rentTip"></div>
+        </section>
+
+        <section class="card" id="rentRetroCard">
+          <h2 class="card-title">5년 치 소급 환급 · 경정청구</h2>
+          <button type="button" class="fill-btn" id="rentRetroBtn" aria-expanded="false" aria-controls="rentRetroResult">5년 치 소급 환급액 보기</button>
+          <div class="cost-net" id="rentRetroResult" hidden aria-live="polite">
+            <div class="cost-head">
+              <span class="cost-net-label">최근 5년 치 최대 소급 환급액</span>
+              <span class="cost-tag">경정청구</span>
+            </div>
+            <div class="cost-net-amount"><span id="rentRetroAmount">0</span><span class="unit">원</span></div>
+            <p class="cost-net-sub" id="rentRetroSub">올해 예상 환급액 × 5년 기준이에요.</p>
+          </div>
+          <div class="tip-box">
+            <span class="tip-tag good">소급 가능</span> 지난 5년(2021~2025년 귀속)도 같은 조건이었다면 <b>경정청구</b>로 돌려받을 수 있어요. 홈택스(손택스) → 세금신고 → 경정청구에서 신청하며, 기한은 5년(2026년에는 2021년 귀속분까지)이에요.
+          </div>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card" id="rentCondCard">
+          <h2 class="card-title">필수 조건 3가지</h2>
+          <ol class="cond-list">
+            <li>
+              <span class="cond-num" aria-hidden="true">1</span>
+              <div>
+                <b>무주택 세대주 또는 세대원</b>
+                <small>본인·배우자·세대원 모두 무주택이어야 해요. 본인 명의 계약이고 세대주가 아니라도 세대원이면 받을 수 있어요.</small>
+              </div>
+            </li>
+            <li>
+              <span class="cond-num" aria-hidden="true">2</span>
+              <div>
+                <b>85㎡ 이하 또는 기준시가 4억 원 이하 주택</b>
+                <small>국민주택규모(전용면적 85㎡ 이하)이거나 매매·전세 기준시가 4억 원 이하인 주택이어야 해요.</small>
+              </div>
+            </li>
+            <li>
+              <span class="cond-num" aria-hidden="true">3</span>
+              <div>
+                <b>집주인 동의 없이 신청 가능</b>
+                <small>전입신고와 월세 계좌이체 내역만 있으면 돼요. 임대인이 확정일자나 동의서를 거절해도 신청할 수 있어요.</small>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="card" id="feeCard">
+          <h2 class="card-title">복비(중개보수) 상한 계산기</h2>
+          <div class="fields">
+            <div class="field full">
+              <label for="fee-type">거래 유형</label>
+              <select id="fee-type">
+                <option value="monthly">월세</option>
+                <option value="jeonse">전세</option>
+                <option value="sale">매매</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fee-deposit" id="fee-deposit-label">보증금 (원)</label>
+              <input type="number" id="fee-deposit" inputmode="numeric" placeholder="10000000" min="0" step="1000000">
+            </div>
+            <div class="field" id="fee-monthly-field">
+              <label for="fee-monthly">월세 (원/월)</label>
+              <input type="number" id="fee-monthly" inputmode="numeric" placeholder="700000" min="0" step="10000">
+            </div>
+          </div>
+          <div class="cost-net" aria-live="polite">
+            <div class="cost-head">
+              <span class="cost-net-label">법정 중개보수 상한액</span>
+              <span class="cost-tag" id="feeTag">월세 · 0.4%</span>
+            </div>
+            <div class="cost-net-amount"><span id="feeMax">0</span><span class="unit">원</span></div>
+            <p class="cost-net-sub" id="feeSub">보증금과 월세를 입력하면 법정 상한액을 바로 계산해 드려요.</p>
+          </div>
+          <div class="cost-rows">
+            <div class="cost-row"><div class="k">환산보증금</div><div class="v" id="feeConverted">0원</div></div>
+            <div class="cost-row"><div class="k">상한요율</div><div class="v" id="feeRate">—</div></div>
+            <div class="cost-row"><div class="k">VAT 포함 시</div><div class="v" id="feeVat">0원</div></div>
+          </div>
+          <div class="tip-box" id="feeTip"></div>
+          <p class="cost-note">주택 중개보수 상한요율표(매매 0.6~0.7% · 임대차 0.3~0.6%) 기준이에요. 표시한 상한액은 VAT 별도 기준이며, 실제 중개보수는 이 이내에서 협의로 정해요.</p>
+        </section>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      본 도구는 소득세법(월세 세액공제)과 공인중개사법 시행규칙(주택 중개보수 상한요율)을 바탕으로 한 참고용 자가 계산기이며, 실제 환급액·중개보수는 결정세액, 주택 요건, 지자체 조례와 협의에 따라 달라질 수 있습니다.
+    </p>
+    <p class="foot-brand is-center">🌾 한톨랩 (HANTOL LAB)</p>
+  </div>
+</section>
+
+<!-- ================= 경품·공모전 캘린더 ================= -->
+<section class="view" id="view-calendar" data-view="calendar" hidden>
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <a class="back-btn" href="#home">← 홈으로</a>
+      <h1 class="toolbar-title">무로그인 경품 · 공모전</h1>
+    </div>
+  </header>
+
+  <div class="wrap cal-wrap">
+    <p class="cal-lede">로그인·회원가입 없이 바로 응모할 수 있는 경품과 공모전을 모았어요. 응모한 건은 체크하고 발표일을 챙겨 보세요.</p>
+    <div class="stats" aria-label="전체 요약">
+      <div class="stat">
+        <span class="stat-k">오늘 마감</span>
+        <span class="stat-v" id="statToday">0<span class="unit">건</span></span>
+      </div>
+      <div class="stat">
+        <span class="stat-k">전체 진행 중</span>
+        <span class="stat-v" id="statTotal">0<span class="unit">건</span></span>
+      </div>
+      <div class="stat">
+        <span class="stat-k">무로그인</span>
+        <span class="stat-v" id="statNoLogin">0<span class="unit">건</span></span>
+      </div>
+    </div>
+
+    <section class="controls" aria-label="필터와 검색">
+      <div class="chips" role="group" aria-label="필터">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-filter="today" aria-pressed="false">오늘 마감</button>
+        <button type="button" class="chip" data-filter="nologin" aria-pressed="false">무로그인</button>
+        <button type="button" class="chip" data-filter="event" aria-pressed="false">경품·설문</button>
+        <button type="button" class="chip" data-filter="contest" aria-pressed="false">공모전</button>
+        <button type="button" class="chip" data-filter="high" aria-pressed="false">10만 원+</button>
+        <button type="button" class="chip" data-applied="todo" aria-pressed="false">미응모만</button>
+        <button type="button" class="chip" data-applied="done" aria-pressed="false">내 응모 <span id="appliedCount">(0)</span></button>
+      </div>
+      <div class="tools">
+        <label class="search">
+          <span class="sr-only">키워드 검색</span>
+          <input type="search" id="search" placeholder="키워드 검색 (커피, 퀴즈…)" enterkeyhint="search" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="sort-wrap">
+          <span class="sr-only">정렬</span>
+          <select id="sort">
+            <option value="deadline">마감 임박순</option>
+            <option value="announce">발표 임박순</option>
+            <option value="prize">경품 금액순</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <p class="sr-only" id="resultStatus" aria-live="polite"></p>
+
+    <main id="list" class="list"></main>
+
+    <footer class="foot">
+      <p class="foot-brand">🌾 한톨랩 (HANTOL LAB)</p>
+      <p id="updatedNote"></p>
+      <p>✓ 응모 완료 표시는 내 기기 브라우저에만 저장되고 외부로 전송되지 않아요.</p>
+      <p>게시된 경품·공모전 정보는 주최 측 사정으로 변경될 수 있으니 응모 전 공식 페이지에서 꼭 확인하세요.</p>
+      <p>이 페이지는 광고·제휴를 통해 운영될 수 있습니다.</p>
+    </footer>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sheet-backdrop" id="copySheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="copySheetTitle">
+    <h2 id="copySheetTitle">링크 직접 복사</h2>
+    <p>이 환경에서는 자동 복사가 막혀 있어요. 아래 주소를 길게 눌러 복사해 주세요.</p>
+    <input type="text" id="copySheetUrl" readonly aria-label="응모 페이지 주소">
+    <button type="button" class="sheet-close" id="copySheetClose">닫기</button>
+  </div>
+</div>
+
+<script id="events-data" type="application/json">
+[{"id":12,"category":"event","title":"경기도 온라인 여론조사 연말 신규 패널 가입","organizer":"경기도","prize_text":"GS25 3,000원 (1,000명)","expected_krw":0,"deadline_date":"2026-12-20","announce_date":"","url":"https://survey.gg.go.kr/app/cscenter/view.do?bbsSn=12\u0026bbscttSn=82116","is_no_login":false},{"id":14,"category":"event","title":"「공공디자인 파일럿」 국민수요 발굴 캠페인","organizer":"문체부·공예디자인문화진흥원","prize_text":"편의점 5천원 150명 + 올리브영 5만원 10명","expected_krw":5000,"deadline_date":"2026-12-20","announce_date":"2026-12-24","url":"https://docs.google.com/forms/d/e/1FAIpQLScYElu26Ul6edLGlHMtM34BigwtiXm6VQPHvNdOB5JoGN6fDQ/viewform","is_no_login":true},{"id":15,"category":"event","title":"성평등가족부 대표 누리집 이용 만족도 조사","organizer":"성평등가족부","prize_text":"커피·제과 1만원권 (300명)","expected_krw":10000,"deadline_date":"2026-12-20","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLSdIvNcy4cWzKbQ2arJKsKiT1SoMTA5BWM5B-rzerEYkbArwhQ/viewform","is_no_login":true},{"id":48,"category":"event","title":"도민 목소리 청취 이벤트","organizer":"강원특별자치도","prize_text":"강원더몰 상품권 3만원 (22명) 등","expected_krw":30000,"deadline_date":"2026-12-20","announce_date":"","url":"https://form.naver.com/response/16Lc6DKwgBD","is_no_login":true},{"id":49,"category":"event","title":"2026 중구 소식지 중구광장 구민 만족도 조사","organizer":"서울 중구청","prize_text":"이디야 커피 쿠폰 (100명)","expected_krw":4500,"deadline_date":"2026-12-20","announce_date":"2027-01-01","url":"https://form.naver.com/response/LAkb7Ymy3v9","is_no_login":true},{"id":57,"category":"contest","title":"2026 전 국민 AI 공모전 「AI 불씨」","organizer":"세종사이버대학교","prize_text":"1등 200만원 (14개 시상)","expected_krw":2000000,"deadline_date":"2026-12-20","announce_date":"","url":"https://jjubjjub.com/contest?easy=1","is_no_login":true},{"id":60,"category":"event","title":"교통약자 배려문화 및 임산부 배려석 설문조사","organizer":"서울교통공사","prize_text":"올리브영 모바일상품권 5천원 50명","expected_krw":5000,"deadline_date":"2026-12-20","announce_date":"2026-12-30","url":"https://form.naver.com/response/ILvbAn4zlZu","is_no_login":true},{"id":87,"category":"contest","title":"[YBM] 수능 영어 부스터 AI영상 공모전","organizer":"YBM","prize_text":"대상 100만원·최우수 50만원 3명·우수 30만원 5명·부스터상 10만원 10명","expected_krw":1000000,"deadline_date":"2026-12-20","announce_date":"2027-01-14","url":"https://jjubjjub.com/contest/390","is_no_login":true},{"id":91,"category":"event","title":"ARCHIVE B. 「올해도 고마웠어」 연말 회식비 지원 이벤트","organizer":"반도건설","prize_text":"백화점 상품권 50만원 1명(사연 심사) / 커피 기프티콘 100명(추첨)","expected_krw":500000,"deadline_date":"2026-12-20","announce_date":"2026-12-23","url":"https://docs.google.com/forms/d/e/1FAIpQLScuFI4MGQDfJdeWqIdGJ-hOzA8YGeKpLJfBh0l6h-Wxxwzazg/viewform","is_no_login":true},{"id":125,"category":"event","title":"행안부×다음 「사회연대경제」 능력고사 (이벤트 01)","organizer":"행정안전부·다음","prize_text":"BBQ 치킨 20명·투썸 아메리카노 100명","expected_krw":8000,"deadline_date":"2026-12-20","announce_date":"2026-12-24","url":"https://campaign.daum-kg.net/2026sse/","is_no_login":true},{"id":135,"category":"event","title":"1Q 200커버드콜액티브 ETF 신규 상장 퀴즈 이벤트","organizer":"하나자산운용","prize_text":"메가MGC커피 HOT 아메리카노(100명)","expected_krw":3000,"deadline_date":"2026-12-20","announce_date":"","url":"https://form.naver.com/response/BHYVR6InSQX","is_no_login":true},{"id":136,"category":"event","title":"대구시 금주의 퀴즈 제383회","organizer":"대구광역시","prize_text":"모바일 상품권(10명)","expected_krw":3000,"deadline_date":"2026-12-20","announce_date":"","url":"https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=383","is_no_login":true},{"id":141,"category":"event","title":"2026 인천관광공사 SNS 채널 만족도 조사 이벤트","organizer":"인천관광공사","prize_text":"커피 쿠폰(50명)","expected_krw":3000,"deadline_date":"2026-12-20","announce_date":"","url":"https://form.naver.com/response/ATYFIGQHErI","is_no_login":false},{"id":142,"category":"event","title":"2차 국가어항 인식도 설문조사","organizer":"한국어촌어항공단","prize_text":"커피 쿠폰(35명)","expected_krw":3000,"deadline_date":"2026-12-20","announce_date":"","url":"https://form.naver.com/response/4NCnNLpiDSS","is_no_login":true},{"id":162,"category":"event","title":"2026 전북특별자치도문화관광재단 온라인 매체 만족도조사","organizer":"전북특별자치도문화관광재단","prize_text":"맥도날드 1955버거 세트 50명 + 투썸 아메리카노 100명","expected_krw":9000,"deadline_date":"2026-12-20","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLSdgmb7LtLNmKkeBvEpHH7W7ANFhNcKeysZVlyNDLcAdVyDWwA/viewform","is_no_login":true},{"id":163,"category":"event","title":"[서점ON] 2026 서비스 이용자(일반회원) 만족도 조사","organizer":"한국서점연합회","prize_text":"다이소 모바일상품권 5,000원권 150명(폼 표기 100명)","expected_krw":5000,"deadline_date":"2026-12-20","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLSextsK-IyWnNwUEPnyl4WN-xvSpbR5g2QPeaGyZHaxthWstCg/viewform","is_no_login":true},{"id":164,"category":"event","title":"두근두근 크리스마스 대작전 댓글 이벤트","organizer":"경기관광공사","prize_text":"투썸 떠먹는 화이트 스초생 + 아메리카노 100명","expected_krw":9000,"deadline_date":"2026-12-20","announce_date":"","url":"https://www.instagram.com/p/Dgy_cHYmG-a/","is_no_login":false},{"id":165,"category":"event","title":"반도체 메가클러스터 SNS 질문 이벤트","organizer":"전남광주통합특별시","prize_text":"디지털 온누리상품권 3만원권 100명","expected_krw":30000,"deadline_date":"2026-12-20","announce_date":"","url":"https://form.naver.com/response/98xE7pKoAb0","is_no_login":false},{"id":185,"category":"event","title":"경상북도개발공사 2026 경영혁신 우수사례 경진대회 국민투표","organizer":"경상북도개발공사","prize_text":"커피 쿠폰 (50명)","expected_krw":4500,"deadline_date":"2026-12-20","announce_date":"","url":"https://form.naver.com/response/60VSVfSEzyU","is_no_login":true},{"id":189,"category":"event","title":"2026년 가족친화경영 우수사례 확산 콘텐츠 만족도 설문조사","organizer":"가족친화지원센터","prize_text":"CU 모바일상품권 5,000원 (100명)","expected_krw":5000,"deadline_date":"2026-12-20","announce_date":"","url":"https://form.naver.com/response/EBjpd7nubty","is_no_login":true},{"id":198,"category":"event","title":"가오니의 메뉴판 X 작심닭 이벤트","organizer":"가오니의 메뉴판(작심닭)","prize_text":"다이슨 에어스트레이트 1명·작심닭 세트 10명","expected_krw":700000,"deadline_date":"2026-12-20","announce_date":"2026-12-22","url":"https://www.youtube.com/watch?v=jTrMO9Auo9k","is_no_login":false},{"id":202,"category":"event","title":"멜로디파티 X 아는형님 이벤트","organizer":"멜로디파티","prize_text":"에어팟5 1명·네이버페이 1만원 20명","expected_krw":350000,"deadline_date":"2026-12-20","announce_date":"2026-12-21","url":"https://www.instagram.com/p/Dg2eSWtEtKc/","is_no_login":false},{"id":212,"category":"event","title":"[강남라이프] 가로세로 낱말퀴즈 이벤트","organizer":"서울특별시 강남구","prize_text":"이마트 상품권 3만원권 20명","expected_krw":30000,"deadline_date":"2026-12-20","announce_date":"2027-01-01","url":"https://gangnam.go.kr/gangnamlife/2026/html/vol376/sub02_06.html","is_no_login":true},{"id":214,"category":"event","title":"세종사이버대 AI 불씨 「AI 눈뜸 퀴즈」 4주차","organizer":"세종사이버대학교","prize_text":"","expected_krw":0,"deadline_date":"2026-12-20","announce_date":"","url":"https://www.sjcu.ac.kr/aispark/quiz/quiz.asp","is_no_login":true},{"id":242,"category":"event","title":"안성을 빛낸 10대 뉴스 투표","organizer":"안성시","prize_text":"네이버페이 1만원권 100명","expected_krw":10000,"deadline_date":"2026-12-20","announce_date":"","url":"https://ddalkak.work/events/anseong-top10-news-vote-2612","is_no_login":false},{"id":243,"category":"event","title":"굿모닝 평택 12월호 가로세로 낱말퍼즐","organizer":"평택시","prize_text":"평택사랑상품권 2만원","expected_krw":20000,"deadline_date":"2026-12-20","announce_date":"","url":"https://walla.my/v/dk2hptOjeqBTBJcON33q","is_no_login":true},{"id":245,"category":"event","title":"2027 경기녹색구매지원센터 설문 이벤트","organizer":"경기녹색구매지원센터","prize_text":"5천 원 상당 모바일쿠폰 20명","expected_krw":5000,"deadline_date":"2026-12-20","announce_date":"2026-12-21","url":"https://docs.google.com/forms/d/e/1FAIpQLSdqHc9rLd7MRYJUyvxvSEyrrYYqSjs7Iz3lg8aAPaCeBrm9xw/viewform","is_no_login":true},{"id":116,"category":"event","title":"2026 여수시 청년지원센터 이용 만족도 및 2027년 프로그램 수요조사","organizer":"여수시 청년지원센터","prize_text":"","expected_krw":0,"deadline_date":"2026-12-20 18:00","announce_date":"","url":"https://form.naver.com/response/1k9ymPZcf8g","is_no_login":true},{"id":111,"category":"contest","title":"2026 AMT 크리스마스 AI 음악 챌린지 – 신나는 크리스마스","organizer":"프롬프트뱅크(AI Music Town)","prize_text":"메가커피 쿠폰 (100명)","expected_krw":5000,"deadline_date":"2026-12-20 20:00","announce_date":"2027-01-04","url":"https://jjubjjub.com/contest/1049","is_no_login":false},{"id":70,"category":"event","title":"국립박물관문화재단 뉴스레터 만족도 조사","organizer":"국립박물관문화재단","prize_text":"기프티콘(품목·인원 공지 없음)","expected_krw":3000,"deadline_date":"2026-12-20 23:30","announce_date":"","url":"https://form.naver.com/response/5HP56RXqhUO","is_no_login":true},{"id":78,"category":"event","title":"SNS 만족도 조사","organizer":"새만금개발공사","prize_text":"BBQ 황금올리브치킨+콜라 5명·컴포즈커피 40명","expected_krw":20000,"deadline_date":"2026-12-20 23:30","announce_date":"2026-12-23","url":"https://form.naver.com/response/HZwQYgDCD8g","is_no_login":false},{"id":99,"category":"event","title":"새만금개발공사 2026년 홈페이지 만족도 조사","organizer":"새만금개발공사","prize_text":"이디야커피 아이스 아메리카노 모바일 상품권 (60명)","expected_krw":5000,"deadline_date":"2026-12-20 23:30","announce_date":"2026-12-23","url":"https://form.naver.com/response/JwRc40jOXhC","is_no_login":true},{"id":100,"category":"event","title":"충무로프렌즈 출시 기념 순신의 동작에 한마디 이벤트","organizer":"서울 중구청","prize_text":"투썸플레이스 아메리카노 기프티콘 (500명)","expected_krw":5000,"deadline_date":"2026-12-20 23:30","announce_date":"","url":"https://form.naver.com/response/1LECB8YvJHR","is_no_login":true},{"id":115,"category":"event","title":"2026년 하반기 홈페이지 이용 고객 만족도 조사","organizer":"광주교통공사","prize_text":"커피 기프티콘 40명","expected_krw":5000,"deadline_date":"2026-12-20 23:59","announce_date":"","url":"https://www.grtc.co.kr/subway/poll/poll136","is_no_login":true},{"id":211,"category":"event","title":"2026년 대전시설관리공단 시민참여 이벤트 — 올해의 5대 뉴스 시민투표","organizer":"대전시설관리공단","prize_text":"스타벅스 기프티콘 10명","expected_krw":4500,"deadline_date":"2026-12-20 23:59","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLScr-tGt-EFD78IUS63Uc8-L-0wYa1Z2YDwimwp7WDzdCnXBJg/viewform","is_no_login":true},{"id":9,"category":"event","title":"방송통계포털 12월 방송통계 OX 퀴즈","organizer":"방송미디어통신위원회","prize_text":"상품권·치킨·커피 (204명)","expected_krw":10000,"deadline_date":"2026-12-21","announce_date":"2026-12-23","url":"https://www.mediastat.or.kr/kor/event/EventPage.html","is_no_login":true},{"id":72,"category":"event","title":"10대 사업 선정 및 2027년 사업 수요조사","organizer":"경기도농수산진흥원","prize_text":"메가MGC커피 아메리카노 50명","expected_krw":3000,"deadline_date":"2026-12-21","announce_date":"2026-12-23","url":"https://docs.google.com/forms/d/e/1FAIpQLSf9y29lrsF2QpPkBiu3j5f0kwpPaRRD6vOjMYAcI4tF80yqEg/viewform","is_no_login":true},{"id":93,"category":"event","title":"충청남도 충남TV 콘텐츠 투표 이벤트","organizer":"충청남도","prize_text":"에어팟 프로3 1명 / GS25 5천원권 250명","expected_krw":250000,"deadline_date":"2026-12-21","announce_date":"","url":"https://promotionon.kr","is_no_login":false},{"id":95,"category":"event","title":"농협택배 유튜브 응원댓글 이벤트","organizer":"농협택배(농협물류)","prize_text":"갤럭시 버즈4 3명 / 쿠쿠 에어프라이어 4명 / JBL 스피커 5명 / 미니믹서기 8명","expected_krw":200000,"deadline_date":"2026-12-21","announce_date":"2026-12-28","url":"https://www.youtube.com/watch?v=AD2pyb","is_no_login":false},{"id":96,"category":"event","title":"현대자동차 투싼 퀴즈·견적체험 룰렛 이벤트","organizer":"현대자동차","prize_text":"에어팟5 3명 / 배민 100명 / 커피 300명","expected_krw":200000,"deadline_date":"2026-12-21","announce_date":"","url":"https://www.hyundai.com/kr/ko/event/","is_no_login":false},{"id":121,"category":"event","title":"2026 남원 IC 명칭 변경 시민 의견 수렴 이벤트","organizer":"남원시","prize_text":"모바일 상품권 추첨","expected_krw":5000,"deadline_date":"2026-12-21","announce_date":"2026-12-24","url":"https://docs.google.com/forms/d/e/1FAIpQLSfBu5zyvQTdu1umH9byqRknjWbYyJOuUHhq6Mm-Q6PMef2qoA/viewform","is_no_login":true},{"id":131,"category":"event","title":"2026년 한국잡월드 누리집 만족도 조사","organizer":"한국잡월드","prize_text":"편의점 5천원권 20명","expected_krw":0,"deadline_date":"2026-12-21","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLSe9W_TFhpwSO7SP9OE5DnK8O9bmBKIshc4BiREwvV8GdbrYbg/viewform","is_no_login":false},{"id":138,"category":"event","title":"정원문화힐링센터 누리집 둘러보기 인증 이벤트","organizer":"서울특별시 정원도시국","prize_text":"네이버페이(50명)","expected_krw":5000,"deadline_date":"2026-12-21","announce_date":"","url":"https://form.naver.com/response/IA1tV0IbRxU","is_no_login":false},{"id":168,"category":"event","title":"교육위원회 댓글 이벤트","organizer":"인천광역시의회 교육위원회","prize_text":"크리스피크림 세트 3명 + 메가커피 아메리카노 20명","expected_krw":15000,"deadline_date":"2026-12-21","announce_date":"","url":"https://youtube.com/watch?v=tU3swm","is_no_login":false},{"id":186,"category":"event","title":"2026년 경기도농수산진흥원 10대 사업 선정 및 2027년 사업 수요조사","organizer":"경기도농수산진흥원","prize_text":"모바일 기프티콘 (추첨)","expected_krw":5000,"deadline_date":"2026-12-21","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLSf9y29lrsF2QpPkBiu3j5f0kwpPaRRD6vOjMYAcI4tF80yqEg/viewform","is_no_login":true},{"id":191,"category":"event","title":"\u003c광진문화재단\u003e 2026년 재단 운영 만족도 조사","organizer":"광진문화재단","prize_text":"재단 기념품","expected_krw":5000,"deadline_date":"2026-12-21","announce_date":"","url":"https://form.naver.com/response/89KyPoBzCby","is_no_login":true},{"id":208,"category":"event","title":"[2026] 한국산업인력공단 대국민 소통 만족도 조사","organizer":"한국산업인력공단","prize_text":"스타벅스 아메리카노 추첨","expected_krw":4500,"deadline_date":"2026-12-21","announce_date":"","url":"https://form.naver.com/response/93VwNrsR5CR","is_no_login":true},{"id":220,"category":"event","title":"2026년 재외교육기관포털 서비스 만족도 조사","organizer":"교육부 재외교육기관포털(OKEP)","prize_text":"모바일 상품권 2만원 50명","expected_krw":20000,"deadline_date":"2026-12-21","announce_date":"2026-12-29","url":"https://okep.moe.go.kr/board/view.do?board_manager_seq=1\u0026board_seq=41472\u0026menu_seq=217","is_no_login":true},{"id":233,"category":"event","title":"2026년도 코리안메모리 및 온나루 만족도 조사","organizer":"국립중앙도서관","prize_text":"","expected_krw":0,"deadline_date":"2026-12-21","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLSdT7YffFIISW36CZWUfreNq-c61lbbAt__ii9DI4hh-n9tJfQ/viewform","is_no_login":true},{"id":236,"category":"event","title":"2026 더술닷컴 채널 이용자 만족도 조사","organizer":"한국농수산식품유통공사(더술닷컴)","prize_text":"","expected_krw":0,"deadline_date":"2026-12-21","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLSfS-5HoZ1e7IwYzDIHXnVUz_8XmH5_TPGEI_pfabdebPp3nNA/viewform","is_no_login":true},{"id":210,"category":"event","title":"2026 농정원 EPIS LAB 인스타그램 채널 만족도 조사","organizer":"농림수산식품교육문화정보원","prize_text":"네이버페이 1,000원 300명·케이크 5명","expected_krw":1000,"deadline_date":"2026-12-21 00:00","announce_date":"","url":"https://form.naver.com/response/5Hz0mOuPEx2","is_no_login":true},{"id":235,"category":"event","title":"[BeFM Kids] 유튜브 채널 만족도 조사 이벤트","organizer":"부산영어방송(BeFM)","prize_text":"","expected_krw":0,"deadline_date":"2026-12-21 10:00","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLSevGmzGUZfY7jrhma-7IF3nOha7YJpZ1MGTUp_BwIatFcnBTw/viewform","is_no_login":true},{"id":234,"category":"event","title":"2026 한국건강가정진흥원 온라인 홍보 채널 만족도 조사","organizer":"한국건강가정진흥원","prize_text":"","expected_krw":0,"deadline_date":"2026-12-21 12:00","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLSckTg4P-j-m53CzVL_O4E5pl30ZHOp3b-mGJ0uLkjnYrqIEAQ/viewform","is_no_login":true},{"id":221,"category":"event","title":"2026년 경기주거복지포털 이용자 만족도 조사","organizer":"경기도(경기주거복지포털)","prize_text":"투썸플레이스 1만원권 모바일쿠폰 65명","expected_krw":10000,"deadline_date":"2026-12-21 18:00","announce_date":"2026-12-23","url":"https://housing.gg.go.kr/board/20041300000001/SYS261208-15497669/view?bbsId=SYS200413-00000001","is_no_login":true},{"id":117,"category":"event","title":"경기도 뉴스레터 「나의 경기도 핫」 4주차 초성 퀴즈","organizer":"경기도","prize_text":"","expected_krw":0,"deadline_date":"2026-12-21 23:30","announce_date":"","url":"https://www.gg.go.kr/myggd_hot/user/event26.do","is_no_login":true},{"id":209,"category":"event","title":"장애인과 일터 2026년 12월호 초성퀴즈 이벤트","organizer":"한국장애인고용공단","prize_text":"음료 기프티콘 10명","expected_krw":3000,"deadline_date":"2026-12-21 23:30","announce_date":"","url":"https://form.naver.com/response/5ICuoJLc9MS","is_no_login":true},{"id":222,"category":"event","title":"[EVENT] 비짓부산에게 바란다! 2년 연속 대상 수상 기념 이벤트","organizer":"부산관광공사(비짓부산)","prize_text":"부산 로컬 쿠키세트 30명","expected_krw":0,"deadline_date":"2026-12-21 23:55","announce_date":"2026-12-23","url":"https://naver.me/5B0Lbcmp","is_no_login":true},{"id":86,"category":"contest","title":"양동시장 브랜드슬로건 공모전","organizer":"광주경제진흥상생일자리재단(주관 212디자인)","prize_text":"최우수 온누리상품권 5만원·우수 3만원 2명·장려 1만원 9명","expected_krw":50000,"deadline_date":"2026-12-21 23:59","announce_date":"","url":"https://jjubjjub.com/contest/1023","is_no_login":true},{"id":92,"category":"event","title":"이삭토스트 토스트 리듬게임 랭킹 이벤트","organizer":"이삭토스트","prize_text":"아이패드 / 닌텐도 스위치2 / 이삭토스트 상품권","expected_krw":500000,"deadline_date":"2026-12-22","announce_date":"","url":"https://isaacs5.mycafe24.com","is_no_login":false},{"id":94,"category":"event","title":"제이웍스 체리 MX 10.1 LP 키보드 인스타 이벤트","organizer":"제이웍스","prize_text":"체리 MX 10.1 LP 8K 무선 키보드 2명","expected_krw":300000,"deadline_date":"2026-12-22","announce_date":"","url":"https://www.instagram.com/p/Dgb4t0mvWBW/","is_no_login":false},{"id":101,"category":"event","title":"12월 이달의 수산물 OX 퀴즈 이벤트","organizer":"한국수산회","prize_text":"네이버페이 포인트 쿠폰 1만원권 (10명)","expected_krw":10000,"deadline_date":"2026-12-22","announce_date":"2026-12-31","url":"https://form.naver.com/response/FzLlJamw0qw","is_no_login":false},{"id":118,"category":"event","title":"행정안전부 지진안전 누리집 12월 OX 퀴즈","organizer":"행정안전부·국민안전24","prize_text":"커피 기프티콘 추첨","expected_krw":4500,"deadline_date":"2026-12-22","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLScnKJTToatYfxglWTaU69jjLfalNNb1pIjz6f45ZoZatA93OA/viewform","is_no_login":true},{"id":122,"category":"event","title":"2026년 함께학교 이용자 만족도 조사","organizer":"교육부·함께학교","prize_text":"편의점 5천원권 100명","expected_krw":5000,"deadline_date":"2026-12-22","announce_date":"2026-12-29","url":"https://docs.google.com/forms/d/e/1FAIpQLSdN4V48Uu7FZbzPlMogxyxXrI4RCx31qIGQZ5ve9L1_ZxNAsw/viewform","is_no_login":true},{"id":149,"category":"event","title":"2026 용인문화재단 5대사업을 뽑아주세요!","organizer":"용인문화재단","prize_text":"커피 쿠폰(50명)","expected_krw":3000,"deadline_date":"2026-12-22","announce_date":"","url":"https://forms.gle/dFvjs1QsS3U5oQm39","is_no_login":true},{"id":203,"category":"event","title":"위로보틱스 신규 회원가입 응모 이벤트","organizer":"위로보틱스","prize_text":"갤럭시 버즈4 프로 1명(친구 최다 태그)·투썸 스초생 홀케이크 25명(추첨)","expected_krw":280000,"deadline_date":"2026-12-22","announce_date":"2026-12-24","url":"https://www.instagram.com/p/DgrodLAk4Si/","is_no_login":false},{"id":215,"category":"event","title":"12월 보훈문화 종합 포털 퀴즈 이벤트","organizer":"국가보훈부","prize_text":"","expected_krw":0,"deadline_date":"2026-12-22","announce_date":"","url":"https://form.naver.com/response/CkfCVXOWgEk","is_no_login":false},{"id":218,"category":"event","title":"2026년 ICT 통계포털(ITSTAT) 이용자 만족도 조사","organizer":"정보통신정책연구원","prize_text":"커피 기프티콘 120명","expected_krw":4000,"deadline_date":"2026-12-22","announce_date":"","url":"https://www.itstat.go.kr/itstat/kor/svy/SurveyDetail.html","is_no_login":true},{"id":238,"category":"event","title":"[12월] 평생학습 역량 진단 및 학습 수요조사 참여 이벤트","organizer":"시흥시(시흥교육캠퍼스 쏙)","prize_text":"메가커피 아메리카노 200명","expected_krw":0,"deadline_date":"2026-12-22","announce_date":"","url":"https://siheung.gseek.kr/user/homepage/event/eventView?seq=1240","is_no_login":true},{"id":246,"category":"event","title":"이코노믹리뷰 × MOA · [1343호] 당신의 OTT 취향은?","organizer":"이코노믹리뷰·MOA","prize_text":"MOA 1개월 프리미엄 이용권 30명 + 아메리카노 30명","expected_krw":0,"deadline_date":"2026-12-22","announce_date":"2026-12-28","url":"https://x.com/HGaleudeu79703/status/2134424690206879799","is_no_login":true},{"id":31,"category":"event","title":"인천광역시 공공디자인 시민 설문조사","organizer":"인천광역시","prize_text":"커피 5천원 (100명)","expected_krw":0,"deadline_date":"2026-12-23","announce_date":"","url":"https://form.naver.com/response/DV4mC0KzNFe","is_no_login":false},{"id":97,"category":"event","title":"2026 내가 뽑은 정책소통K 4분기 국민심사","organizer":"문화체육관광부","prize_text":"갤럭시 워치9 / 갤럭시 버즈4 프로 / 아이스아메리카노 700~1,000명","expected_krw":300000,"deadline_date":"2026-12-23","announce_date":"2026-12-29","url":"https://form.naver.com/response/4xuXAnzHhCB","is_no_login":false},{"id":184,"category":"event","title":"[북로그컴퍼니] 기쁜날을 축하하는 책 설문조사 이벤트 (4탄)","organizer":"북로그컴퍼니","prize_text":"네이버페이 포인트 5,000원권 (10명)","expected_krw":5000,"deadline_date":"2026-12-23","announce_date":"2026-12-24","url":"https://form.naver.com/response/2kmTVQDGbw4","is_no_login":false},{"id":188,"category":"event","title":"2026년 KCA 국정과제 국민체감도 설문조사","organizer":"한국방송통신전파진흥원(KCA)","prize_text":"디지털 온누리상품권 2만 원 (50명)","expected_krw":20000,"deadline_date":"2026-12-23","announce_date":"","url":"https://form.naver.com/response/IT7o18tHJUg","is_no_login":true},{"id":190,"category":"event","title":"2026년 KCA 혁신과제 국민 체감도 조사표","organizer":"한국방송통신전파진흥원(KCA)","prize_text":"디지털 온누리상품권 2만 원 (60명)","expected_krw":20000,"deadline_date":"2026-12-23","announce_date":"","url":"https://form.naver.com/response/78Jo0sCkMwQ","is_no_login":true},{"id":85,"category":"contest","title":"1004섬 분재정원 새 이름 공모전","organizer":"신안군","prize_text":"최우수 100만원·우수 50만원·장려 20만원 2명","expected_krw":1000000,"deadline_date":"2026-12-23 18:00","announce_date":"2027-02","url":"https://jjubjjub.com/contest/374","is_no_login":true},{"id":112,"category":"event","title":"2026 국민의 선택 정책 MVP 투표 (기획예산처)","organizer":"기획예산처","prize_text":"커피 2만원 100명","expected_krw":20000,"deadline_date":"2026-12-24","announce_date":"","url":"https://mpb.opentest.kr/","is_no_login":true},{"id":167,"category":"event","title":"제10대 인천광역시의회 시민께 드리는 4가지 약속 댓글 이벤트","organizer":"인천광역시의회","prize_text":"CGV 기프트카드 3만원 3명 + 메가커피 아메리카노 30명","expected_krw":30000,"deadline_date":"2026-12-24","announce_date":"","url":"https://youtube.com/watch?v=bS120O","is_no_login":false},{"id":169,"category":"event","title":"2026 경륜·경정 브랜드 공감도 조사 이벤트","organizer":"국민체육진흥공단 경륜경정총괄본부","prize_text":"네이버페이 포인트 5,000원권 (200명)","expected_krw":5000,"deadline_date":"2026-12-24","announce_date":"2026-12-30","url":"https://form.naver.com/response/JrXZLp8092S","is_no_login":true},{"id":194,"category":"event","title":"루마버텍스 미친 기프트 대전 (썬팅 질문·응모)","organizer":"루마코리아(루마버텍스)","prize_text":"순금 3돈 황금마로·갤럭시 Z폴드8·LG 스탠바이미2·에르메스 카드지갑 등 200여 품목 (12월 매일 1명 추첨, 시공권 포함)","expected_krw":2000000,"deadline_date":"2026-12-24","announce_date":"2026-12-31","url":"https://walla.my/a/YT","is_no_login":true},{"id":68,"category":"event","title":"SH 청렴일보 도전! 시민 팩트체커 퀴즈","organizer":"서울주택도시개발공사","prize_text":"커피 기프티콘 100명","expected_krw":5000,"deadline_date":"2026-12-24 18:00","announce_date":"","url":"https://form.naver.com/response/IMG7wP92VsG","is_no_login":true},{"id":132,"category":"event","title":"동학농민혁명기념재단 소식지 「녹두꽃」 설문","organizer":"동학농민혁명기념재단","prize_text":"모바일 상품권 추첨","expected_krw":0,"deadline_date":"2026-12-25","announce_date":"","url":"https://form.naver.com/response/E0yiMdrUazm","is_no_login":false},{"id":134,"category":"event","title":"\u003cKTX매거진\u003e 독자 설문 조사 이벤트","organizer":"코레일 KTX매거진","prize_text":"경품 미표기(14명)","expected_krw":3000,"deadline_date":"2026-12-25","announce_date":"","url":"https://form.naver.com/response/6eFCHQ72qRf","is_no_login":true},{"id":223,"category":"event","title":"2026년 12월 홈페이지 퀴즈 이벤트 (동학농민혁명기념재단)","organizer":"동학농민혁명기념재단","prize_text":"","expected_krw":0,"deadline_date":"2026-12-25","announce_date":"","url":"https://www.1894.or.kr/main/?menu=346","is_no_login":false},{"id":110,"category":"contest","title":"2026년 제4회 힐링포스팅 공모 「안녕, 나의 2026년」","organizer":"서울시립영등포장애인복지관","prize_text":"순위 시상 없이 추첨 소정 상품","expected_krw":0,"deadline_date":"2026-12-26","announce_date":"","url":"https://jjubjjub.com/contest/1027","is_no_login":true},{"id":71,"category":"event","title":"비짓강원 SNS 만족도 설문조사","organizer":"강원특별자치도","prize_text":"투썸플레이스 아메리카노 20명","expected_krw":5000,"deadline_date":"2026-12-27","announce_date":"2026-12-30","url":"https://form.naver.com/response/12Gs1ftPefJ","is_no_login":true},{"id":74,"category":"event","title":"한국수산자원공단(FIRA) 콘텐츠 만족도 조사","organizer":"한국수산자원공단","prize_text":"커피 쿠폰 30명","expected_krw":3000,"deadline_date":"2026-12-27","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLScEd2wRZv07p-0UR0O0ubrRNfEkvxvEXkItsqRJkCCKVSPQxQ/viewform","is_no_login":true},{"id":89,"category":"event","title":"남북하나재단 만족도 설문 + 유튜브 구독 인증 이벤트","organizer":"남북하나재단","prize_text":"골드바 1.875g 1명 / 네이버페이 5천원 100명","expected_krw":250000,"deadline_date":"2026-12-27","announce_date":"","url":"https://form.naver.com/response/9sali","is_no_login":false},{"id":151,"category":"event","title":"교육부 공익캠페인 「청년의 오늘이 더 빛날 수 있도록」 이벤트","organizer":"교육부·다음","prize_text":"투썸플레이스 아메리카노(100명)","expected_krw":4500,"deadline_date":"2026-12-27","announce_date":"","url":"https://campaign.daum-kg.net/shineyouth/","is_no_login":true},{"id":179,"category":"event","title":"[원-윈도우] 홈페이지 만족도 설문조사","organizer":"국가데이터통합플랫폼(NIA)","prize_text":"모바일 상품권 (100명)","expected_krw":5000,"deadline_date":"2026-12-27","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLScRb7gTeoVK-5d10OwS96I7W-TPrBMXVC0_FqEi05XZP7iPaQ/viewform","is_no_login":true},{"id":183,"category":"event","title":"2026년 12월 제주 관광 데이터 한 판! 퀴즈","organizer":"제주관광공사(제주관광빅데이터플랫폼)","prize_text":"네이버페이 포인트 1만원 (50명)","expected_krw":10000,"deadline_date":"2026-12-27","announce_date":"2026-12-28","url":"https://form.naver.com/response/6HNYBNx9kx1","is_no_login":true},{"id":228,"category":"event","title":"2026년도 군포시청소년재단 온라인 소통채널 2차 만족도 조사","organizer":"군포시청소년재단","prize_text":"","expected_krw":0,"deadline_date":"2026-12-27","announce_date":"","url":"https://www.gpyf.or.kr/front/boardView.do?brd_mgrno=637\u0026menu_no=1033\u0026brd_no=2317614","is_no_login":true},{"id":73,"category":"event","title":"홍보 이벤트 만족도 조사","organizer":"강남문화재단","prize_text":"모바일 기프티콘(인원 공지 없음)","expected_krw":0,"deadline_date":"2026-12-27 23:30","announce_date":"2026-12-28","url":"https://form.naver.com/response/JWE3vkc5d1B","is_no_login":false},{"id":66,"category":"event","title":"2026 EBS 고객만족도 설문조사 이벤트","organizer":"한국교육방송공사(EBS)","prize_text":"네이버페이 포인트 쿠폰 5천원 400명","expected_krw":0,"deadline_date":"2026-12-28","announce_date":"2027-01-13","url":"https://www.ebs.co.kr/customer/service/event/progressionofevent/1354589277556","is_no_login":false},{"id":196,"category":"event","title":"LG유플러스 인스타 댓글 퀴즈 이벤트","organizer":"LG유플러스","prize_text":"LG 스탠바이미2 1명·LG 퓨리케어 공기청정기 2명·교촌치킨 10명·가습기 10명 등 총 63명","expected_krw":1400000,"deadline_date":"2026-12-28","announce_date":"2027-01-07","url":"https://www.instagram.com/p/Dg9jvkWAbIL/","is_no_login":false},{"id":217,"category":"event","title":"2026년 국립호남권생물자원관 SNS 이용 만족도 조사","organizer":"국립호남권생물자원관","prize_text":"","expected_krw":0,"deadline_date":"2026-12-28","announce_date":"","url":"https://form.naver.com/response/FfwrcEo28VW","is_no_login":false},{"id":239,"category":"event","title":"금천하모니축제 구민 의견조사","organizer":"금천문화재단","prize_text":"5,000원 상당 커피쿠폰 100명","expected_krw":5000,"deadline_date":"2026-12-28","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLScABmVp1OgGAXmB6z6nAAXPAvdrS0aFzXOMGoo56AahMK91WA/viewform","is_no_login":true},{"id":84,"category":"contest","title":"코로나 피해 소상공인 특별채무조정 프로그램 명칭 공모전","organizer":"캠코(한국자산관리공사)","prize_text":"최우수 200만원·우수 20만원 3명·참가상 커피쿠폰 100명 추첨 (총 104명 시상)","expected_krw":2000000,"deadline_date":"2026-12-29","announce_date":"2027-01","url":"https://jjubjjub.com/contest/642","is_no_login":true},{"id":219,"category":"event","title":"국가해양환경 온라인 교육센터 이용만족도 및 교육과정 설문조사 이벤트","organizer":"해양환경공단","prize_text":"","expected_krw":0,"deadline_date":"2026-12-29 18:00","announce_date":"","url":"https://form.naver.com/response/AfJ4VwFUBhq","is_no_login":true},{"id":240,"category":"event","title":"구미경찰 치안정책 수립 시민의견 설문조사","organizer":"구미경찰서","prize_text":"","expected_krw":0,"deadline_date":"2026-12-29 18:00","announce_date":"","url":"https://ddalkak.work/events/gumi-police-policy-survey-2612","is_no_login":true},{"id":160,"category":"event","title":"정부24 친구 찾기 팔로우 이벤트","organizer":"행정안전부 정부24","prize_text":"네이버페이 5천원권 200명","expected_krw":5000,"deadline_date":"2026-12-30","announce_date":"","url":"https://www.instagram.com/p/DgzGTRGT6hf/","is_no_login":false},{"id":197,"category":"event","title":"조텍코리아 ZOTAC 20주년 Gleam 이벤트","organizer":"조텍코리아(ZOTAC)","prize_text":"RTX 5080 20주년 한정판 1명·레싱 재킷 2명·한정판 굿즈 등 총 15명","expected_krw":1500000,"deadline_date":"2026-12-30","announce_date":"2027-01-06","url":"https://gleam.io/ffzTL/unwrap-the-power-win-the-legend","is_no_login":false},{"id":38,"category":"event","title":"\u003cTS매거진\u003e 2026년 하반기 만족도 조사","organizer":"한국교통안전공단","prize_text":"커피 교환권 (50명)","expected_krw":4500,"deadline_date":"2026-12-31","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLSesO5I65gNsFNRFlwjDeIJex6XRyUXTjP3SfHuaXVx3AmhFxA/viewform","is_no_login":true},{"id":61,"category":"contest","title":"국민추천제 홍보문구 만들기 (우리가 쓰는 국민추천제 첫 문장)","organizer":"인사혁신처","prize_text":"커피쿠폰 1만원 165명 추첨 / 최우수 10만원 2점·우수 5만원 3점","expected_krw":10000,"deadline_date":"2026-12-31","announce_date":"2027-01","url":"https://form.naver.com/response/8KdmBcTRjYg","is_no_login":true},{"id":67,"category":"event","title":"새로워진 B world 리뉴얼 기념 경품 이벤트","organizer":"SK브로드밴드","prize_text":"맥북 에어 M5 512GB 1명 / 다이슨 에어랩 2명 / 네이버페이 5만원 30명 / 배민 3만원 73명 (총 106명)","expected_krw":1500000,"deadline_date":"2026-12-31","announce_date":"2027-01-05","url":"https://www.bworld.co.kr/benefit/event/bworld-renewal-entry","is_no_login":true},{"id":69,"category":"event","title":"국가정상화 프로젝트 캠페인 만족도 조사 설문 이벤트","organizer":"대한민국 정부","prize_text":"장보기 상품권 1만원 5명·문화상품권 5천원 20명·편의점 2천원 175명","expected_krw":10000,"deadline_date":"2026-12-31","announce_date":"2027-01-08","url":"https://form.naver.com/response/ELzF1DEjgGU","is_no_login":true},{"id":119,"category":"event","title":"국민연금 웹진 「내 곁에 국민연금」 2026 하반기호 초성 퀴즈","organizer":"국민연금공단","prize_text":"모바일 기프티콘 추첨","expected_krw":5000,"deadline_date":"2026-12-31","announce_date":"2026-12-31","url":"https://form.naver.com/response/85CTF0wqK8r","is_no_login":true},{"id":120,"category":"event","title":"국민연금 웹진 「내 곁에 국민연금」 2026 하반기호 OX 퀴즈","organizer":"국민연금공단","prize_text":"모바일 기프티콘 추첨","expected_krw":5000,"deadline_date":"2026-12-31","announce_date":"2026-12-31","url":"https://form.naver.com/response/GPydxAZDVPH","is_no_login":true},{"id":123,"category":"event","title":"성인지통계 시스템 12월 퀴즈","organizer":"한국여성정책연구원","prize_text":"문화상품권 30명","expected_krw":5000,"deadline_date":"2026-12-31","announce_date":"2027-01-05","url":"https://gsis.kwdi.re.kr/gsis/kr/event/EventView.html","is_no_login":true},{"id":124,"category":"event","title":"한전 「전력을 다해 맞혀라」 전력퀴즈 2차","organizer":"한국전력공사","prize_text":"모바일 상품권 추첨","expected_krw":5000,"deadline_date":"2026-12-31","announce_date":"","url":"https://kepcoquiz.kr/","is_no_login":true},{"id":127,"category":"event","title":"서울시×카카오 「오늘밤 서울은」 — 오늘밤 서울 사용법","organizer":"서울특별시·다음","prize_text":"커피 기프티콘 추첨","expected_krw":4500,"deadline_date":"2026-12-31","announce_date":"2027-01-05","url":"https://campaign.daum-kg.net/seoul24open/","is_no_login":true},{"id":150,"category":"event","title":"월간 통상 12월호 퀴즈 이벤트","organizer":"산업통상부","prize_text":"커피 쿠폰","expected_krw":3000,"deadline_date":"2026-12-31","announce_date":"","url":"https://forms.gle/XLTfK7MViU1tvqmx5","is_no_login":true},{"id":170,"category":"event","title":"2026년 \u003cTS 매거진\u003e 겨울호 안전수칙 퀴즈 이벤트","organizer":"한국교통안전공단","prize_text":"TS 여행용 파우치 (50명)","expected_krw":10000,"deadline_date":"2026-12-31","announce_date":"2027-01-05","url":"https://docs.google.com/forms/d/e/1FAIpQLSdgQQPmujJ7KgR00-Dz9VDljWS_rsOFtfe1noVprMLVuCxoXg/viewform","is_no_login":true},{"id":172,"category":"event","title":"「해외한류실태조사」 이용자 만족도 조사","organizer":"한국국제문화교류진흥원(KOFICE)","prize_text":"아메리카노 (100명)","expected_krw":4500,"deadline_date":"2026-12-31","announce_date":"","url":"https://kstat.surveys.kr/2026/P26120804/index.asp?ResType=4D4302D4F0","is_no_login":false},{"id":182,"category":"event","title":"2026 코레일 베스트 서비스 국민투표","organizer":"한국철도공사(코레일)","prize_text":"아메리카노 1잔 (500명)","expected_krw":4500,"deadline_date":"2026-12-31","announce_date":"","url":"https://form.naver.com/response/1sMoU0ZbSt3","is_no_login":true},{"id":192,"category":"event","title":"【재정경제부】 양극화 완화 정책제안 공모","organizer":"재정경제부","prize_text":"문화상품권 2만 원 (200명)","expected_krw":20000,"deadline_date":"2026-12-31","announce_date":"","url":"https://form.naver.com/response/Gd9NxO7tNxg","is_no_login":true},{"id":193,"category":"event","title":"행복한교육 2026년 겨울호 이벤트","organizer":"교육부","prize_text":"모바일 상품권","expected_krw":5000,"deadline_date":"2026-12-31","announce_date":"","url":"https://happyedu.moe.go.kr/happyEduMain.do","is_no_login":true},{"id":195,"category":"event","title":"[NH농협카드] NH pay X 박지훈 광고 온에어 이벤트","organizer":"NH농협카드","prize_text":"iPhone DUO 1명·LG 스탠바이오미2 MAX 1명·닌텐도 스위치2 1명·마샬 윌렌2 블루투스 스피커 20명 (총 23명, 총 1천만원 상당)","expected_krw":2000000,"deadline_date":"2026-12-31","announce_date":"2027-01-08","url":"https://nhpay-action.kr/","is_no_login":true},{"id":199,"category":"event","title":"NVIDIA Reflex Challenge","organizer":"NVIDIA","prize_text":"GeForce RTX 5060 Ti 그래픽카드 10명","expected_krw":800000,"deadline_date":"2026-12-31","announce_date":"","url":"https://www.nvidia.com/ko-kr/geforce/campaigns/reflex-challenge/","is_no_login":false},{"id":200,"category":"event","title":"NH농협은행 연말 감사제 (NH올원뱅크)","organizer":"NH농협은행","prize_text":"반클리프 스위트 알함브라 펜던트 1명·골드바 3돈 1명·닌텐도 스위치2 4명·기프트박스 400명·스초생 케이크 500명·맥도날드 800명","expected_krw":5000000,"deadline_date":"2026-12-31","announce_date":"2027-01-31","url":"https://www.instagram.com/p/DgqxiTFgnDm/","is_no_login":false},{"id":201,"category":"event","title":"카카오맵 내 주변 초정밀 버스·지하철을 찾아라!","organizer":"카카오맵(카카오)","prize_text":"다이슨 헤어드라이어 1명·노이즈캔슬링 헤드폰 20명·카카오프렌즈 고속충전 보조배터리 20명·애플망고 케이크 20명","expected_krw":500000,"deadline_date":"2026-12-31","announce_date":"2027-01-08","url":"https://kakaomap.tistory.com/473","is_no_login":false},{"id":213,"category":"event","title":"2026년 에어코리아 고객만족도 조사","organizer":"한국환경공단","prize_text":"GS25 모바일 상품권 5,000원권 200명","expected_krw":5000,"deadline_date":"2026-12-31","announce_date":"","url":"https://www.airkorea.or.kr/web/eventPopup","is_no_login":true},{"id":216,"category":"event","title":"한국전력기술 SNS 만족도 조사 EVENT","organizer":"한국전력기술","prize_text":"","expected_krw":0,"deadline_date":"2026-12-31","announce_date":"","url":"https://form.naver.com/response/2qAFTy4CL17","is_no_login":false},{"id":224,"category":"event","title":"한국농어촌공사 웹진 《흙사랑 물사랑》 11+12월호 독자 퀴즈 이벤트","organizer":"한국농어촌공사","prize_text":"배달의민족 5만원권 2명·투썸 5천원권 20명","expected_krw":0,"deadline_date":"2026-12-31","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLSdUftMmmyKYg91gt0LIFfMqTEkKqSernbE6g6I6WUxpnVBu0Q/viewform","is_no_login":true},{"id":225,"category":"event","title":"[EVENT] ACE 미국AI TOP6 Plus 초성 퀴즈 이벤트 (12/8~12/31)","organizer":"한국투자신탁운용(ACE ETF)","prize_text":"","expected_krw":0,"deadline_date":"2026-12-31","announce_date":"","url":"https://www.aceetf.co.kr/cs/notice/7544","is_no_login":true},{"id":226,"category":"event","title":"국가철도공단 「철길로 미래로」 11+12월호 OX 퀴즈 이벤트","organizer":"국가철도공단","prize_text":"","expected_krw":0,"deadline_date":"2026-12-31","announce_date":"","url":"https://kr.enewsstory.com/131/sub3_7.html","is_no_login":true},{"id":227,"category":"event","title":"국회예산정책처 2026년 12월 재정퀴즈","organizer":"국회예산정책처","prize_text":"","expected_krw":0,"deadline_date":"2026-12-31","announce_date":"","url":"https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020","is_no_login":true},{"id":230,"category":"event","title":"서울, 모두를 위한 기본교육 — 서울교육비전 집중탐사 (EVENT01)","organizer":"서울특별시교육청·다음(Daum)","prize_text":"","expected_krw":0,"deadline_date":"2026-12-31","announce_date":"","url":"https://campaign.daum-kg.net/edu4all/","is_no_login":true},{"id":231,"category":"event","title":"서울, 모두를 위한 기본교육 — 서울교육지표 관측, 짝꿍 대공개! (EVENT02)","organizer":"서울특별시교육청·다음(Daum)","prize_text":"","expected_krw":0,"deadline_date":"2026-12-31","announce_date":"","url":"https://campaign.daum-kg.net/edu4all/","is_no_login":true},{"id":232,"category":"event","title":"서울, 모두를 위한 기본교육 — 5대 정책방향으로 변화, 용기있는 점프! (EVENT03)","organizer":"서울특별시교육청·다음(Daum)","prize_text":"","expected_krw":0,"deadline_date":"2026-12-31","announce_date":"","url":"https://campaign.daum-kg.net/edu4all/","is_no_login":true},{"id":247,"category":"event","title":"2026년 외교부 공공데이터 대국민 수요조사","organizer":"외교부","prize_text":"모바일 기프티콘 1만원 상당 50명","expected_krw":10000,"deadline_date":"2026-12-31","announce_date":"","url":"https://docs.google.com/forms/d/e/1FAIpQLScQ2TeN1-daJUhCVi9Ss4c9gDHqPTRHJ9nSBr27vkIeovv18g/viewform","is_no_login":true},{"id":109,"category":"contest","title":"남해군 레인보우전망대 새 이름 공모","organizer":"남해군","prize_text":"남해사랑상품권 1등 50만원 외 총 95만원 (10명)","expected_krw":500000,"deadline_date":"2026-12-31 18:00","announce_date":"","url":"https://jjubjjub.com/contest/962","is_no_login":true},{"id":108,"category":"event","title":"올 겨울, 나에게 필요한 부산처방은 이벤트","organizer":"부산관광공사","prize_text":"부산 온기 꾸러미 (150명)","expected_krw":20000,"deadline_date":"2027-01-04","announce_date":"2027-01-07","url":"https://form.naver.com/response/1I1QjQVzdER","is_no_login":false},{"id":80,"category":"event","title":"서울온 엠보팅 오픈 기념 이벤트","organizer":"서울특별시","prize_text":"모바일 커피 쿠폰 1,000명(이벤트별 500명)","expected_krw":5000,"deadline_date":"2027-01-05","announce_date":"2027-01","url":"https://mediahub.seoul.go.kr/archives/2020372","is_no_login":false},{"id":90,"category":"event","title":"유원대학교 인스타그램 팔로우 이벤트","organizer":"유원대학교","prize_text":"아이패드 A16 1명 / 에어팟5 2명 / 편의점 1만원권 20명","expected_krw":600000,"deadline_date":"2027-01-07","announce_date":"2027-01-13","url":"https://www.instagram.com/p/DgoJbFmgd9G/","is_no_login":false},{"id":244,"category":"event","title":"2026년도 한수정 사보 2026년 가을·겨울호 만족도 조사 이벤트","organizer":"한국수목원정원관리원","prize_text":"투썸플레이스 아메리카노 20명","expected_krw":4500,"deadline_date":"2027-01-08","announce_date":"","url":"https://ddalkak.work/events/koagi-webzine-satisfaction-2612","is_no_login":true},{"id":241,"category":"event","title":"평생학습관 야간·주말 및 어린이·청소년 강좌 수요조사 (대덕구)","organizer":"대덕구","prize_text":"모바일 기프티콘 100명","expected_krw":0,"deadline_date":"2027-01-29 12:00","announce_date":"","url":"https://ddalkak.work/events/daedeok-lifelong-course-demand-2612","is_no_login":true},{"id":229,"category":"event","title":"국민추천제 누리집 오류 및 불편사항 제보 이벤트","organizer":"인사혁신처","prize_text":"","expected_krw":0,"deadline_date":"2027-01-31","announce_date":"","url":"https://www.mpm.go.kr/mpm/comm/noti/newsNoitice/index.jsp?boardId=bbs_0000000000000020\u0026category=\u0026cntId=1932\u0026mode=view","is_no_login":true},{"id":237,"category":"event","title":"[인천광역시] 2045년 인천도시기본계획·생활권계획 시민의견 설문","organizer":"인천광역시","prize_text":"","expected_krw":0,"deadline_date":"2027-07-31","announce_date":"","url":"https://www.incheon.go.kr/cool/COOL070002/view?qestnarNo=1298","is_no_login":true}]
+</script>
+<script>
+(function () {
+  'use strict';
+
+  /* ================= 공통 도우미 ================= */
+  function byId(id) { return document.getElementById(id); }
+  function fmtNum(n) { return Math.max(0, Math.round(n)).toLocaleString('ko-KR'); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function kstToday() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date());
+      var y = '', m = '', d = '';
+      parts.forEach(function (p) {
+        if (p.type === 'year') y = p.value;
+        if (p.type === 'month') m = p.value;
+        if (p.type === 'day') d = p.value;
+      });
+      if (y && m && d) return y + '-' + m + '-' + d;
+    } catch (err) { /* fall through */ }
+    var now = new Date();
+    return now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var node = byId('toast');
+    if (!node) return;
+    node.textContent = msg;
+    node.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { node.classList.remove('is-on'); }, 2400);
+  }
+
+  /* 샌드박스 웹뷰 호환: 임시 textarea + execCommand 만 사용 (실패 시 false) */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.setAttribute('aria-hidden', 'true');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.width = '1px';
+    ta.style.height = '1px';
+    ta.style.padding = '0';
+    ta.style.border = '0';
+    ta.style.opacity = '0';
+    ta.style.fontSize = '16px';
+    var active = document.activeElement;
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus({ preventScroll: true });
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    if (active && typeof active.focus === 'function') {
+      try { active.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+    }
+    return ok;
+  }
+
+  /* ================= 라우터 ================= */
+  var calendarRefresh = null;
+  var BASE_TITLE = '한톨랩';
+
+  function setHomeSummary(todayCount, totalCount, nologinCount) {
+    var a = byId('homeToday'), b = byId('homeTotal'), c = byId('homeNologin'), d = byId('homeCardSummary');
+    if (a) a.textContent = fmtNum(todayCount);
+    if (b) b.textContent = fmtNum(totalCount);
+    if (c) c.textContent = fmtNum(nologinCount);
+    if (d) d.textContent = '오늘 마감 ' + todayCount + '건 · 전체 ' + totalCount + '건';
+    var note = byId('mascotNoteText');
+    if (note) {
+      note.textContent = todayCount > 0
+        ? '오늘 마감 ' + todayCount + '건! 5초 컷 응모로 공짜부터 줍고, 새는 돈은 우리가 막아줄게.'
+        : (totalCount > 0
+          ? '오늘 마감은 없어. 진행 중인 공짜가 ' + totalCount + '건 있으니 천천히 둘러봐!'
+          : '지금은 챙길 공짜가 없어. 새는 돈은 우리가 계속 막아줄게.');
+    }
+  }
+
+  function showRoute() {
+    var raw = (location.hash || '#home').replace(/^#/, '');
+    var route = (raw === 'refund' || raw === 'calendar' || raw === 'rent') ? raw : 'home';
+    var views = document.querySelectorAll('.view');
+    for (var i = 0; i < views.length; i++) {
+      views[i].hidden = views[i].getAttribute('data-view') !== route;
+    }
+    document.title = route === 'refund'
+      ? '환불 · 위약금 계산기 · 한톨랩'
+      : route === 'calendar'
+        ? '무로그인 경품 · 공모전 · 한톨랩'
+        : route === 'rent'
+          ? '월세 세액공제 · 복비 계산기 · 한톨랩'
+          : BASE_TITLE;
+    if (route === 'calendar' && calendarRefresh) calendarRefresh();
+    try { window.scrollTo(0, 0); } catch (err) { /* ignore */ }
+  }
+
+  window.addEventListener('hashchange', showRoute);
+
+  /* ================= 환불 · 위약금 계산기 ================= */
+  calendarRefresh = null;
+  var refundApi = (function () {
+    var CATS = ['wedding', 'beauty', 'rental', 'sub'];
+    var state = {
+      cat: 'wedding',
+      doc: 'msg',
+      scProc: 'order',
+      lastRefund: 0
+    };
+    try {
+      var savedCat = localStorage.getItem('rc_cat');
+      if (savedCat && CATS.indexOf(savedCat) !== -1) state.cat = savedCat;
+      var savedProc = localStorage.getItem('rc_sc-proc');
+      if (savedProc === 'small') state.scProc = 'small';
+    } catch (err) { /* ignore */ }
+
+    var defaults = {
+      'w-vendor': '아르베웨딩 (예시)',
+      'w-event-date': '2027-05-19',
+      'w-cancel-date': '2026-12-15',
+      'w-total': '15000000',
+      'w-paid': '3000000',
+      'b-vendor': '뷰티더엘라 (예시)',
+      'b-paid': '1980000',
+      'b-total-cnt': '20',
+      'b-used-cnt': '0',
+      'b-pay-type': 'cash',
+      'r-vendor': '○○렌탈 (예시)',
+      'r-type': 'rental',
+      'r-total': '1200000',
+      'r-paid': '300000',
+      'r-months': '36',
+      'r-used': '5',
+      'r-rate': '10',
+      'r-pay-type': 'cash',
+      's-vendor': '온라인 구독',
+      's-paid': '14900',
+      's-days': '2',
+      's-cycle': '30',
+      'sc-amount': '3000000'
+    };
+    var checkDefaults = {
+      'w-fault': false,
+      'b-fault': false,
+      'r-fault': false,
+      's-unused': true,
+      'sc-electronic': true
+    };
+
+    function loadInputs() {
+      Object.keys(defaults).forEach(function (k) {
+        var el = byId(k);
+        if (!el) return;
+        var saved = null;
+        try { saved = localStorage.getItem('rc_' + k); } catch (err) { /* ignore */ }
+        el.value = saved !== null ? saved : defaults[k];
+      });
+      Object.keys(checkDefaults).forEach(function (k) {
+        var el = byId(k);
+        if (!el) return;
+        var saved = null;
+        try { saved = localStorage.getItem('rc_' + k); } catch (err) { /* ignore */ }
+        el.checked = saved !== null ? saved === '1' : checkDefaults[k];
+      });
+      syncSeg();
+      syncTypeLabels();
+    }
+
+    function persist(el) {
+      if (!el || !el.id) return;
+      try {
+        localStorage.setItem('rc_' + el.id, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value);
+      } catch (err) { /* ignore */ }
+    }
+
+    function bindInputs() {
+      var nodes = document.querySelectorAll('#view-refund input, #view-refund select');
+      Array.prototype.forEach.call(nodes, function (el) {
+        el.addEventListener('input', function () {
+          persist(el);
+          if (el.id === 'r-type') syncTypeLabels();
+          render();
+        });
+        el.addEventListener('change', function () {
+          persist(el);
+          if (el.id === 'r-type') syncTypeLabels();
+          render();
+        });
+      });
+    }
+
+    function syncTypeLabels() {
+      var rt = byId('r-type');
+      if (!rt) return;
+      var interior = rt.value === 'interior';
+      var lm = byId('r-months-label'), lu = byId('r-used-label');
+      if (lm) lm.textContent = interior ? '총 공사 기간 (개월)' : '총 약정 기간 (개월)';
+      if (lu) lu.textContent = interior ? '진행한 기간 (개월)' : '이용한 기간 (개월)';
+    }
+
+    function syncSeg() {
+      var nodes = document.querySelectorAll('.seg-btn');
+      Array.prototype.forEach.call(nodes, function (b) {
+        var val = b.getAttribute('data-sc') === 'small' ? 'small' : 'order';
+        var on = val === state.scProc;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    function setCat(cat) {
+      if (CATS.indexOf(cat) === -1) cat = 'wedding';
+      state.cat = cat;
+      try { localStorage.setItem('rc_cat', cat); } catch (err) { /* ignore */ }
+      var tabs = document.querySelectorAll('.tab-btn');
+      Array.prototype.forEach.call(tabs, function (b) {
+        var on = b.getAttribute('data-cat') === cat;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      CATS.forEach(function (c) {
+        var p = byId('panel-' + c);
+        if (p) p.classList.toggle('hidden', c !== cat);
+      });
+      render();
+    }
+
+    function val(id) { var el = byId(id); return el ? el.value : ''; }
+    function num(id) { return Number(val(id)) || 0; }
+    function checked(id) { var el = byId(id); return !!(el && el.checked); }
+    function vendorOf(id, fallback) { return (val(id) || '').trim() || fallback; }
+
+    function calcWedding() {
+      var vendor = vendorOf('w-vendor', '해당 업체');
+      var eDate = new Date(val('w-event-date'));
+      var cDate = new Date(val('w-cancel-date'));
+      var total = num('w-total');
+      var paid = num('w-paid');
+      var fault = checked('w-fault');
+
+      var diffDays = 150;
+      if (!isNaN(eDate) && !isNaN(cDate)) {
+        diffDays = Math.round((eDate - cDate) / (1000 * 60 * 60 * 24));
+      }
+
+      var rate = 0;
+      var ruleName = '예식 150일 전 이상';
+      if (!fault) {
+        if (diffDays >= 150) { rate = 0; ruleName = '예식 150일 전 이상'; }
+        else if (diffDays >= 90) { rate = 0.10; ruleName = '149~90일 전 (계약금 한도 확인 필요)'; }
+        else if (diffDays >= 60) { rate = 0.10; ruleName = '89~60일 전 (총비용 10%)'; }
+        else if (diffDays >= 30) { rate = 0.20; ruleName = '59~30일 전 (총비용 20%)'; }
+        else { rate = 0.35; ruleName = '29일 전~당일 (총비용 35%)'; }
+      } else {
+        ruleName = '업체 귀책·약관 근거 없음';
+      }
+
+      var penalty = fault ? 0 : (diffDays >= 150 ? 0 : Math.min(paid, total * rate));
+      var refund = Math.max(0, paid - penalty);
+
+      byId('heroBadge').textContent = diffDays >= 0 ? 'D-' + diffDays : '예식일 경과';
+      byId('heroAmount').textContent = fmtNum(refund);
+      byId('heroSub').textContent = fault
+        ? '계약서에 명시된 위약금 구간이 없거나 업체 귀책이라면 계약금 전액 반환을 요구할 수 있어요.'
+        : '공정위 예식업 기준(' + ruleName + ')을 적용한 예상 반환액이에요.';
+      byId('statPaid').textContent = fmtNum(paid) + '원';
+      byId('statUsed').textContent = '0원';
+      byId('statPenalty').textContent = fmtNum(penalty) + '원';
+
+      byId('w-tip').innerHTML = diffDays >= 150 || fault
+        ? '<span class="tip-tag good">전액 환급 유리</span> 예식 <b>' + diffDays + '일 전</b> 취소는 공정위 기준상 계약금 전액 환급 구간입니다. 업체가 계약서에 없는 자체 구간을 주장해도 계약서 문구가 우선합니다.'
+        : '<span class="tip-tag warn">구간 확인</span> 149~90일 전 취소는 계약서상 위약금 조항과 공정위 기준(계약금 환급 또는 총비용 10% 비교) 중 소비자에게 유리한 기준을 따져보세요.';
+
+      var cStr = val('w-cancel-date') || '취소 통보일';
+      var eStr = val('w-event-date') || '예식 예정일';
+
+      var msg = '안녕하세요, ' + vendor + ' 담당자님.\n' + eStr + ' 예식 예정이던 계약자입니다.\n\n' + cStr + ' 자로 계약 해지를 요청드렸으며(예식 ' + diffDays + '일 전), 소비자분쟁해결기준 및 계약서 약관상 위약금 공제 없이 기지급한 계약금 ' + fmtNum(refund) + '원 전액 반환 대상에 해당합니다.\n\n불필요한 분쟁 없이 아래 계좌로 반환 처리 부탁드리며, 처리 일정을 회신해 주시면 감사하겠습니다.';
+
+      var notice = '[내용증명 초안]\n\n수신인: ' + vendor + ' 대표 귀하\n발신인: (성명 / 연락처 입력)\n제목: 예식 계약 해지에 따른 계약금 반환 청구의 건\n\n1. 계약 및 해지 경위\n발신인은 귀사와 ' + eStr + ' 예식 진행을 위해 계약금 ' + fmtNum(paid) + '원을 지급하였으나, ' + cStr + '(예식 ' + diffDays + '일 전) 계약 해지 의사를 명확히 통보하였습니다.\n\n2. 반환 청구 근거 및 금액\n공정거래위원회 소비자분쟁해결기준(예식업) 및 당사자 간 체결한 계약서에 따르면 본 건은 위약금 발생 사유에 해당하지 아니하므로, 기지급한 계약금 ' + fmtNum(refund) + '원 전액을 반환할 의무가 있습니다.\n\n3. 요청 사항\n본 서면 수령일로부터 7일 이내에 아래 계좌로 금 ' + fmtNum(refund) + '원을 반환하여 주시기 바라며, 기한 내 미반환 시 한국소비자원 피해구제 및 소액심판 등 법적 절차를 진행할 예정임을 알려드립니다.\n\n반환 계좌: (은행명 / 계좌번호 / 예금주)';
+
+      return { msg: msg, notice: notice };
+    }
+
+    function calcBeauty() {
+      var vendor = vendorOf('b-vendor', '해당 업체');
+      var paid = num('b-paid');
+      var totalCnt = Math.max(1, num('b-total-cnt') || 1);
+      var usedCnt = Math.max(0, Math.min(totalCnt, num('b-used-cnt')));
+      var payType = val('b-pay-type');
+      var fault = checked('b-fault');
+
+      var unitPrice = paid / totalCnt;
+      var usedAmt = unitPrice * usedCnt;
+      var penalty = fault ? 0 : paid * 0.10;
+      var refund = Math.max(0, paid - usedAmt - penalty);
+
+      byId('heroBadge').textContent = fault ? '위약금 면제' : '위약금 10%';
+      byId('heroAmount').textContent = fmtNum(refund);
+      byId('heroSub').textContent = '1회당 단가 ' + fmtNum(unitPrice) + '원 기준, 이용분과 위약금을 뺀 예상 환급액이에요.';
+      byId('statPaid').textContent = fmtNum(paid) + '원';
+      byId('statUsed').textContent = fmtNum(usedAmt) + '원';
+      byId('statPenalty').textContent = fmtNum(penalty) + '원';
+
+      var tip = '';
+      if (payType === 'cash') {
+        tip = '<span class="tip-tag warn">현금영수증 체크</span> 현금·계좌이체 결제 시 10만 원 이상 현금영수증 의무발행 업종이면 미발행 신고 가능 여부를 함께 확인하세요.';
+      } else if (payType === 'install') {
+        tip = '<span class="tip-tag good">할부항변권 가능</span> 20만 원 이상 3개월 이상 할부 결제라면, 업체가 환불을 거부할 때 카드사에 <b>할부철회·항변권</b>을 행사해 잔여 할부금을 막을 수 있어요.';
+      } else {
+        tip = '<span class="tip-tag good">카드 취소 요청</span> 방문판매법상 계속거래에 해당해 언제든 중도해지가 가능하며, \'할인 전 정가\'가 아닌 실제 결제단가 기준 정산이 원칙입니다.';
+      }
+      byId('b-tip').innerHTML = tip;
+
+      var msg = '안녕하세요, ' + vendor + ' 담당자님.\n결제금액 ' + fmtNum(paid) + '원(' + totalCnt + '회 중 ' + usedCnt + '회 이용)에 대해 중도해지 및 환불 요청드립니다.\n\n방문판매법 및 소비자분쟁해결기준에 따라 이용 금액(' + fmtNum(usedAmt) + '원)' + (fault ? '' : '과 위약금 10%(' + fmtNum(penalty) + '원)') + '를 제외한 잔액 ' + fmtNum(refund) + '원 반환을 요청드립니다.\n확인 후 처리 일정 회신 부탁드립니다.';
+
+      var notice = '[내용증명 초안]\n\n수신인: ' + vendor + ' 대표 귀하\n발신인: (성명 / 연락처 입력)\n제목: 계속거래 계약 중도해지 및 잔여 대금 반환 청구의 건\n\n1. 계약 내용\n발신인은 귀사에 금 ' + fmtNum(paid) + '원(총 ' + totalCnt + '회)을 결제하고 현재까지 ' + usedCnt + '회를 이용하였습니다.\n\n2. 해지 및 정산 금액\n방문판매 등에 관한 법률 제31조에 따라 계약을 중도 해지하며, 소비자분쟁해결기준에 따른 정산 내역은 아래와 같습니다.\n- 기지급 금액: ' + fmtNum(paid) + '원\n- 이용분 공제(' + usedCnt + '회): ' + fmtNum(usedAmt) + '원\n- 위약금: ' + fmtNum(penalty) + '원\n- 반환 청구액: ' + fmtNum(refund) + '원\n\n3. 요청 사항\n수령일로부터 7일 이내에 금 ' + fmtNum(refund) + '원을 아래 계좌로 반환하여 주시기 바랍니다.\n\n반환 계좌: (은행명 / 계좌번호 / 예금주)';
+
+      return { msg: msg, notice: notice };
+    }
+
+    function calcRental() {
+      var vendor = vendorOf('r-vendor', '해당 업체');
+      var type = val('r-type') === 'interior' ? 'interior' : 'rental';
+      var typeLabel = type === 'interior' ? '인테리어 공사' : '가전렌탈';
+      var total = Math.max(0, num('r-total'));
+      var paid = Math.max(0, num('r-paid'));
+      var months = Math.max(1, num('r-months') || 1);
+      var usedMonths = Math.max(0, Math.min(months, num('r-used')));
+      var rate = Math.max(0, Math.min(100, num('r-rate')));
+      var payType = val('r-pay-type');
+      var fault = checked('r-fault');
+
+      var usedAmt = Math.min(paid, total * (usedMonths / months));
+      var remain = Math.max(0, paid - usedAmt);
+      var penalty = fault ? 0 : remain * (rate / 100);
+      if (type === 'interior' && usedMonths === 0) penalty = 0;
+      var refund = Math.max(0, paid - usedAmt - penalty);
+
+      if (fault) {
+        byId('heroBadge').textContent = '위약금 면제';
+      } else if (type === 'interior' && usedMonths === 0) {
+        byId('heroBadge').textContent = '착공 전 · 전액';
+      } else {
+        byId('heroBadge').textContent = '위약금 ' + rate + '%';
+      }
+      byId('heroAmount').textContent = fmtNum(refund);
+      byId('heroSub').textContent = type === 'interior'
+        ? (usedMonths === 0
+          ? '착공 전 해지라면 공정위 소비자분쟁해결기준상 계약금 전액 환급이 원칙이에요.'
+          : '진행한 공정만큼 공제하고 계약서 위약금 조항을 반영한 예상 반환액이에요.')
+        : '약정 ' + months + '개월 중 ' + usedMonths + '개월 이용분을 공제한 예상 환불액이에요.';
+      byId('statPaid').textContent = fmtNum(paid) + '원';
+      byId('statUsed').textContent = fmtNum(usedAmt) + '원';
+      byId('statPenalty').textContent = fmtNum(penalty) + '원';
+
+      var tip = '';
+      if (type === 'interior') {
+        tip = usedMonths === 0
+          ? '<span class="tip-tag good">착공 전 해지</span> 공사 착공 전에는 계약금 전액 반환을 요청할 수 있어요. 업체가 자체 위약금을 주장해도 공정위 기준과 계약서 조항 중 소비자에게 유리한 기준을 따져보세요.'
+          : '<span class="tip-tag warn">공정별 정산</span> 이미 진행된 공사는 실제 공정에 해당하는 대금만 공제하는 것이 원칙이에요. 진행 공정표와 사진을 요구해 두면 분쟁에 유리해요.';
+      } else {
+        tip = '<span class="tip-tag good">방문판매법 계속거래</span> 가전렌탈 같은 계속거래는 언제든지 중도해지할 수 있고, 위약금은 업체의 <b>실제 손해</b>를 넘을 수 없어요. 계약서 위약금률이 과도하면 조정을 요청하세요.';
+      }
+      if (payType === 'install') {
+        tip += '<br><span class="tip-tag good">할부항변권</span> 20만 원 이상 3개월 이상 할부라면 카드사에 할부항변권을 행사해 잔여 할부금을 막을 수 있어요.';
+      } else if (payType === 'cash') {
+        tip += '<br><span class="tip-tag warn">현금영수증</span> 현금·계좌이체 결제분은 입금 내역과 현금영수증을 함께 챙겨 두세요.';
+      }
+      byId('r-tip').innerHTML = tip;
+
+      var msg = '안녕하세요, ' + vendor + ' 담당자님.\n' + typeLabel + ' 계약(' + fmtNum(total) + '원, 총 ' + months + '개월 중 ' + usedMonths + '개월 진행)에 대해 중도해지 및 정산을 요청드립니다.\n\n방문판매 등에 관한 법률에 따라 계속거래는 언제든지 해지할 수 있고, 위약금은 실제 손해를 넘을 수 없습니다. 이용·진행분 ' + fmtNum(usedAmt) + '원' + (fault ? '' : '과 위약금 ' + fmtNum(penalty) + '원') + '을 공제한 ' + fmtNum(refund) + '원의 반환을 요청드립니다.\n확인 후 처리 일정을 회신해 주시면 감사하겠습니다.';
+
+      var notice = '[내용증명 초안]\n\n수신인: ' + vendor + ' 대표 귀하\n발신인: (성명 / 연락처 입력)\n제목: ' + typeLabel + ' 계약 중도해지 및 잔여 대금 반환 청구의 건\n\n1. 계약 내용\n발신인은 귀사와 ' + typeLabel + ' 계약(총 ' + fmtNum(total) + '원, 약정 ' + months + '개월)을 체결하고 금 ' + fmtNum(paid) + '원을 지급하였으며, 현재까지 ' + usedMonths + '개월분이 진행되었습니다.\n\n2. 해지 및 정산 금액\n방문판매 등에 관한 법률 제31조에 따라 계약을 중도 해지하며, 소비자분쟁해결기준에 따른 정산 내역은 아래와 같습니다.\n- 기지급 금액: ' + fmtNum(paid) + '원\n- 이용·진행분 공제: ' + fmtNum(usedAmt) + '원\n- 위약금: ' + fmtNum(penalty) + '원\n- 반환 청구액: ' + fmtNum(refund) + '원\n\n3. 요청 사항\n수령일로부터 7일 이내에 금 ' + fmtNum(refund) + '원을 아래 계좌로 반환하여 주시기 바랍니다.\n\n반환 계좌: (은행명 / 계좌번호 / 예금주)';
+
+      return { msg: msg, notice: notice };
+    }
+
+    function calcSub() {
+      var vendor = vendorOf('s-vendor', '해당 서비스');
+      var paid = num('s-paid');
+      var days = Math.max(0, num('s-days'));
+      var cycle = Math.max(1, num('s-cycle') || 30);
+      var unused = checked('s-unused');
+
+      var usedAmt = 0;
+      var refund = paid;
+      if (unused && days <= 7) {
+        usedAmt = 0;
+        refund = paid;
+        byId('heroBadge').textContent = '7일 이내 전액';
+      } else {
+        usedAmt = Math.min(paid, (paid / cycle) * days);
+        refund = Math.max(0, paid - usedAmt);
+        byId('heroBadge').textContent = '일할 정산';
+      }
+
+      byId('heroAmount').textContent = fmtNum(refund);
+      byId('heroSub').textContent = unused && days <= 7
+        ? '결제 후 7일 이내 미이용 상태는 전자상거래법상 전액 청약철회 대상이에요.'
+        : '경과 ' + days + '일분을 뺀 잔여 기간 기준 예상 환불액이에요.';
+      byId('statPaid').textContent = fmtNum(paid) + '원';
+      byId('statUsed').textContent = fmtNum(usedAmt) + '원';
+      byId('statPenalty').textContent = '0원';
+
+      byId('s-tip').innerHTML = unused && days <= 7
+        ? '<span class="tip-tag good">전액 환불 가능</span> 유료 결제 직후 사용 이력이 없다면 7일 이내 고객센터에 \'청약철회 및 전액 환불\'을 바로 요청하세요.'
+        : '<span class="tip-tag warn">해지 우선</span> 추가 결제를 막기 위해 마이페이지에서 \'자동결제 해지\'를 먼저 누른 뒤 잔여 기간 환불 문의를 넣으세요.';
+
+      var msg = '안녕하세요, ' + vendor + ' 고객센터 담당자님.\n최근 결제된 ' + fmtNum(paid) + '원 건에 대해 이용 의사 철회 및 환불을 요청드립니다.\n' + (unused && days <= 7 ? '결제 후 7일 이내이며 유료 혜택을 전혀 이용하지 않아 전액 환불을 요청드립니다.' : '결제 후 ' + days + '일 경과 기준 잔여분 ' + fmtNum(refund) + '원 환불 및 자동결제 해지 처리를 부탁드립니다.');
+
+      var notice = '[고객센터 / 분쟁조정 요청용 정리]\n\n서비스명: ' + vendor + '\n결제 금액: ' + fmtNum(paid) + '원\n경과 일수: ' + days + '일 (미이용 여부: ' + (unused ? '미이용' : '일부 이용') + ')\n청구 금액: ' + fmtNum(refund) + '원\n\n전자상거래 등에서의 소비자보호에 관한 법률에 따라 청약철회 및 환급 처리를 요청합니다.';
+
+      return { msg: msg, notice: notice };
+    }
+
+    /* ---- 지급명령 · 소액심판 비용 ---- */
+    var POSTAL_UNIT = 5640; /* 2026-07-01 이후 1회 송달료 */
+
+    function roundStamp(v) {
+      if (!(v > 0)) return 0;
+      if (v < 1000) return 1000;
+      return Math.floor(Math.round(v) / 100) * 100;
+    }
+    function baseCourtStamp(soga) {
+      var v;
+      if (soga < 10000000) v = soga * 0.005;
+      else if (soga < 100000000) v = soga * 0.0045 + 5000;
+      else if (soga < 1000000000) v = soga * 0.004 + 55000;
+      else v = soga * 0.0035 + 555000;
+      return roundStamp(v);
+    }
+    function eFileReduce(v) {
+      if (!(v > 0)) return 0;
+      return Math.floor(Math.round(v * 0.9) / 100) * 100;
+    }
+
+    function renderCost() {
+      var soga = Math.max(0, Math.floor(num('sc-amount')));
+      var electronic = checked('sc-electronic');
+      var proc = state.scProc;
+      var actualProc = (proc === 'small' && soga > 30000000) ? 'general' : proc;
+      var stamp = 0, postal = 0, procLabel = '';
+
+      if (soga > 0) {
+        if (actualProc === 'order') {
+          stamp = roundStamp(baseCourtStamp(soga) / 10);
+          if (electronic) stamp = eFileReduce(stamp);
+          postal = 2 * 6 * POSTAL_UNIT; /* 채권자 1 + 채무자 1, 6회분 */
+          procLabel = '지급명령';
+        } else if (actualProc === 'small') {
+          stamp = baseCourtStamp(soga);
+          if (electronic) stamp = eFileReduce(stamp);
+          postal = (electronic ? 1 : 2) * 10 * POSTAL_UNIT; /* 소액사건 10회분 */
+          procLabel = '소액심판';
+        } else {
+          stamp = baseCourtStamp(soga);
+          if (electronic) stamp = eFileReduce(stamp);
+          postal = (electronic ? 1 : 2) * 15 * POSTAL_UNIT; /* 1심 단독 15회분 */
+          procLabel = '일반 민사소송(1심)';
+        }
+      } else {
+        procLabel = proc === 'small' ? '소액심판' : '지급명령';
+      }
+
+      var totalCost = stamp + postal;
+      var net = Math.max(0, soga - totalCost);
+
+      byId('costNet').textContent = fmtNum(net);
+      byId('costStamp').textContent = fmtNum(stamp) + '원';
+      byId('costPostal').textContent = fmtNum(postal) + '원';
+      byId('costTotal').textContent = fmtNum(totalCost) + '원';
+      byId('costProcTag').textContent = procLabel + ' · ' + (electronic ? '전자소송' : '서면');
+
+      if (soga <= 0) {
+        byId('costNetSub').textContent = '청구 금액을 입력하면 소송 비용을 빼고 실제 받을 돈을 보여 드려요.';
+        byId('costTip').innerHTML = '<span class="tip-tag warn">금액 입력</span> 돌려받으려는 청구 금액을 입력하면 인지대와 송달료를 바로 계산해 드려요.';
+        return;
+      }
+
+      byId('costNetSub').textContent = '청구액 ' + fmtNum(soga) + '원에서 소송 비용을 뺀 금액이에요 · 비용이 청구액의 ' + (totalCost / soga * 100).toFixed(1) + '%';
+
+      var tip = '';
+      if (proc === 'small' && soga > 30000000) {
+        tip += '<span class="tip-tag warn">3,000만 원 초과</span> 청구액이 3,000만 원을 넘으면 소액심판 대상이 아니에요. 일반 민사소송(1심 단독 · 송달료 15회분) 기준으로 계산했어요.';
+      } else if (proc === 'small') {
+        tip += '<span class="tip-tag good">소액심판 대상</span> 3,000만 원 이하 청구는 소액사건(송달료 10회분)으로 진행돼요. 변호사 없이 직접 진행할 수 있어요.';
+      } else {
+        var fullStamp = baseCourtStamp(soga);
+        if (electronic) fullStamp = eFileReduce(fullStamp);
+        var diffStamp = Math.max(0, fullStamp - stamp);
+        tip += '<span class="tip-tag warn">이의신청 주의</span> 상대가 2주 안에 이의신청을 하면 일반 소송으로 넘어가며, 소장 인지액 차액(약 ' + fmtNum(diffStamp) + '원)과 송달료를 추가로 내게 돼요.';
+      }
+      if (totalCost / soga > 0.2) {
+        tip += '<br><span class="tip-tag warn">비용 비중 큼</span> 소송 비용이 청구액의 ' + (totalCost / soga * 100).toFixed(0) + '%예요. 금액이 작다면 카드사 할부항변권이나 소비자상담센터(1372) 조정이 더 빠르고 저렴할 수 있어요.';
+      }
+      byId('costTip').innerHTML = tip;
+    }
+
+    function render() {
+      var docs;
+      if (state.cat === 'wedding') docs = calcWedding();
+      else if (state.cat === 'beauty') docs = calcBeauty();
+      else if (state.cat === 'rental') docs = calcRental();
+      else docs = calcSub();
+
+      var txt = state.doc === 'msg' ? docs.msg : docs.notice;
+      byId('docPreview').textContent = txt;
+      byId('btnShareTxt').href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(txt);
+
+      state.lastRefund = Number((byId('heroAmount').textContent || '0').replace(/[^0-9]/g, '')) || 0;
+      byId('refundFillAmt').textContent = fmtNum(state.lastRefund);
+      renderCost();
+    }
+
+    function applySample() {
+      Object.keys(defaults).forEach(function (k) {
+        var el = byId(k);
+        if (!el) return;
+        el.value = defaults[k];
+        persist(el);
+      });
+      Object.keys(checkDefaults).forEach(function (k) {
+        var el = byId(k);
+        if (!el) return;
+        el.checked = checkDefaults[k];
+        persist(el);
+      });
+      syncTypeLabels();
+      render();
+      showToast('예시 값을 채웠어요');
+    }
+
+    function init() {
+      var tabs = document.querySelectorAll('.tab-btn');
+      Array.prototype.forEach.call(tabs, function (b) {
+        b.addEventListener('click', function () { setCat(b.getAttribute('data-cat')); });
+      });
+
+      var docTabs = document.querySelectorAll('.doc-tab');
+      Array.prototype.forEach.call(docTabs, function (b) {
+        b.addEventListener('click', function () {
+          state.doc = b.getAttribute('data-doc') === 'notice' ? 'notice' : 'msg';
+          Array.prototype.forEach.call(docTabs, function (x) {
+            x.classList.toggle('active', x.getAttribute('data-doc') === state.doc);
+          });
+          render();
+        });
+      });
+
+      var segs = document.querySelectorAll('.seg-btn');
+      Array.prototype.forEach.call(segs, function (b) {
+        b.addEventListener('click', function () {
+          state.scProc = b.getAttribute('data-sc') === 'small' ? 'small' : 'order';
+          try { localStorage.setItem('rc_sc-proc', state.scProc); } catch (err) { /* ignore */ }
+          syncSeg();
+          renderCost();
+        });
+      });
+
+      var btnCopy = byId('btnCopyDoc');
+      if (btnCopy) {
+        btnCopy.addEventListener('click', function () {
+          var txt = (byId('docPreview').textContent || '');
+          if (legacyCopy(txt)) {
+            showToast('요청 문구를 복사했어요');
+            return;
+          }
+          try {
+            var range = document.createRange();
+            range.selectNodeContents(byId('docPreview'));
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          } catch (err) { /* ignore */ }
+          showToast('길게 눌러서 복사해 주세요');
+        });
+      }
+
+      var btnUse = byId('btnUseRefund');
+      if (btnUse) {
+        btnUse.addEventListener('click', function () {
+          byId('sc-amount').value = String(state.lastRefund);
+          persist(byId('sc-amount'));
+          renderCost();
+          showToast(fmtNum(state.lastRefund) + '원을 청구 금액에 넣었어요');
+        });
+      }
+
+      var btnSample = byId('btnSample');
+      if (btnSample) btnSample.addEventListener('click', applySample);
+
+      loadInputs();
+      bindInputs();
+      setCat(state.cat);
+    }
+
+    return { init: init, refresh: render };
+  })();
+
+  refundApi.init();
+
+  /* ================= 월세 세액공제 · 복비 계산기 ================= */
+  var rentApi = (function () {
+    var CAP = 10000000; /* 2024년 이후 현행 연간 월세 세액공제 한도 */
+    /* 주택 중개보수 상한요율표 (공인중개사법 시행규칙) — 구간 상한(미만) · 요율 · 한도 */
+    var SALE_TABLE = [
+      { under: 50000000, rate: 0.006, cap: 250000, label: '5천만 원 미만' },
+      { under: 200000000, rate: 0.005, cap: 800000, label: '5천만~2억 원' },
+      { under: 900000000, rate: 0.004, label: '2억~9억 원' },
+      { under: 1200000000, rate: 0.005, label: '9억~12억 원' },
+      { under: 1500000000, rate: 0.006, label: '12억~15억 원' },
+      { under: Infinity, rate: 0.007, label: '15억 원 이상' }
+    ];
+    var LEASE_TABLE = [
+      { under: 50000000, rate: 0.005, cap: 200000, label: '5천만 원 미만' },
+      { under: 100000000, rate: 0.004, cap: 300000, label: '5천만~1억 원' },
+      { under: 600000000, rate: 0.003, label: '1억~6억 원' },
+      { under: 1200000000, rate: 0.004, label: '6억~12억 원' },
+      { under: 1500000000, rate: 0.005, label: '12억~15억 원' },
+      { under: Infinity, rate: 0.006, label: '15억 원 이상' }
+    ];
+
+    var defaults = {
+      'rent-income': '45000000',
+      'rent-bracket': 'auto',
+      'rent-monthly': '700000',
+      'rent-months': '12',
+      'fee-type': 'monthly',
+      'fee-deposit': '10000000',
+      'fee-monthly': '700000'
+    };
+    var checkDefaults = { 'rent-manage': true };
+    var state = { retroOpen: false };
+
+    function val(id) { var el = byId(id); return el ? el.value : ''; }
+    function num(id) { return Number(val(id)) || 0; }
+    function checked(id) { var el = byId(id); return !!(el && el.checked); }
+
+    function loadInputs() {
+      Object.keys(defaults).forEach(function (k) {
+        var el = byId(k);
+        if (!el) return;
+        var saved = null;
+        try { saved = localStorage.getItem('rent_' + k); } catch (err) { /* ignore */ }
+        el.value = saved !== null ? saved : defaults[k];
+      });
+      Object.keys(checkDefaults).forEach(function (k) {
+        var el = byId(k);
+        if (!el) return;
+        var saved = null;
+        try { saved = localStorage.getItem('rent_' + k); } catch (err) { /* ignore */ }
+        el.checked = saved !== null ? saved === '1' : checkDefaults[k];
+      });
+      syncFeeFields();
+    }
+
+    function persist(el) {
+      if (!el || !el.id) return;
+      try {
+        localStorage.setItem('rent_' + el.id, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value);
+      } catch (err) { /* ignore */ }
+    }
+
+    function bindInputs() {
+      var nodes = document.querySelectorAll('#view-rent input, #view-rent select');
+      Array.prototype.forEach.call(nodes, function (el) {
+        el.addEventListener('input', function () {
+          persist(el);
+          if (el.id === 'fee-type') syncFeeFields();
+          render();
+        });
+        el.addEventListener('change', function () {
+          persist(el);
+          if (el.id === 'fee-type') syncFeeFields();
+          render();
+        });
+      });
+    }
+
+    function syncFeeFields() {
+      var type = val('fee-type');
+      var label = byId('fee-deposit-label');
+      var monthlyField = byId('fee-monthly-field');
+      if (label) label.textContent = type === 'sale' ? '매매가 (원)' : (type === 'jeonse' ? '전세금 (원)' : '보증금 (원)');
+      if (monthlyField) monthlyField.classList.toggle('hidden', type !== 'monthly');
+    }
+
+    /* ---- ① 월세 세액공제 ---- */
+    function renderTax() {
+      var income = Math.max(0, num('rent-income'));
+      var bracket = val('rent-bracket');
+      var monthly = Math.max(0, num('rent-monthly'));
+      var months = Math.round(num('rent-months')) || 12;
+      months = Math.max(1, Math.min(12, months));
+      var manage = checked('rent-manage');
+
+      var rate = null;
+      if (bracket === '17') rate = 0.17;
+      else if (bracket === '15') rate = 0.15;
+      else if (bracket === 'none') rate = 0;
+      else if (income > 0) {
+        rate = income <= 55000000 ? 0.17 : (income <= 80000000 ? 0.15 : 0);
+      }
+      var rateLabel = rate === null ? '—' : (rate === 0 ? '비대상' : Math.round(rate * 100) + '%');
+
+      var annual = monthly * months;
+      var base = Math.min(annual, CAP);
+      var refund = rate ? Math.round(base * rate) : 0;
+
+      byId('rentAnnual').textContent = fmtNum(annual) + '원';
+      byId('rentBase').textContent = fmtNum(base) + '원';
+      byId('rentRate').textContent = rateLabel;
+      byId('rentRefund').textContent = fmtNum(refund);
+
+      if (rate === null) {
+        byId('rentBadge').textContent = '총급여 입력';
+        byId('rentSub').textContent = '총급여를 입력하거나 구간을 선택하면 공제율(17%·15%)을 바로 판정해 드려요.';
+      } else if (rate === 0) {
+        byId('rentBadge').textContent = '비대상';
+        byId('rentSub').textContent = '총급여 8,000만 원 초과는 월세 세액공제 대상이 아니에요.';
+      } else {
+        byId('rentBadge').textContent = rateLabel + ' · 1,000만 원 한도';
+        byId('rentSub').textContent = '연간 월세 ' + fmtNum(annual) + '원' + (annual > CAP ? ' 중 1,000만 원 한도 적용' : '') + ' × 공제율 ' + rateLabel + ' 기준이에요.';
+      }
+
+      var tip = '';
+      if (rate === 0) {
+        tip = '<span class="tip-tag warn">비대상</span> 총급여 8,000만 원을 넘으면 월세 세액공제를 받을 수 없어요.';
+      } else if (rate !== null) {
+        if (!manage) {
+          tip += '<span class="tip-tag warn">관리비 주의</span> 월세액에 관리비가 섞여 있으면 관리비를 뺀 <b>순수 월세</b>만 입력하세요. 세액공제는 임대료에만 적용돼요. ';
+        }
+        if (annual > CAP) {
+          tip += '<span class="tip-tag warn">한도 초과</span> 연간 월세 ' + fmtNum(annual) + '원 중 1,000만 원까지만 공제 대상이고, 초과분 ' + fmtNum(annual - CAP) + '원은 빠져요.';
+        } else if (!tip) {
+          tip = '<span class="tip-tag good">' + rateLabel + ' 적용</span> 연간 월세 ' + fmtNum(annual) + '원 전액이 공제 대상액이에요(1,000만 원 한도 이내).';
+        }
+      } else {
+        tip = '<span class="tip-tag good">관리비 안내</span> 세액공제는 관리비를 뺀 순수 월세에만 적용돼요. 관리비가 포함된 금액이라면 빼고 입력하세요.';
+      }
+      byId('rentTip').innerHTML = tip;
+
+      byId('rentRetroAmount').textContent = fmtNum(refund * 5);
+      byId('rentRetroSub').textContent = rate && rate > 0
+        ? '올해 예상 환급액 ' + fmtNum(refund) + '원 × 5년 기준이에요. 연도별 총급여·월세가 달랐다면 해마다 따로 계산해 신청하세요.'
+        : '총급여·월세를 입력해 공제 대상이 되면 5년 치 소급 환급액을 계산해 드려요.';
+    }
+
+    /* ---- ② 복비(중개보수) 상한 ---- */
+    function renderFee() {
+      var type = val('fee-type');
+      if (type !== 'monthly' && type !== 'jeonse' && type !== 'sale') type = 'monthly';
+      var deposit = Math.max(0, Math.floor(num('fee-deposit')));
+      var monthly = Math.max(0, Math.floor(num('fee-monthly')));
+      var conv = 0, mult = 0;
+      if (type === 'monthly') {
+        conv = deposit + monthly * 100;
+        mult = 100;
+        if (conv < 50000000) { conv = deposit + monthly * 70; mult = 70; }
+      } else {
+        conv = deposit;
+      }
+
+      var table = type === 'sale' ? SALE_TABLE : LEASE_TABLE;
+      var tier = null;
+      if (conv > 0) {
+        for (var i = 0; i < table.length; i++) {
+          if (conv < table[i].under) { tier = table[i]; break; }
+        }
+      }
+      var typeLabel = type === 'sale' ? '매매' : (type === 'jeonse' ? '전세' : '월세');
+      var rateStr = '—';
+      var max = 0;
+      var capped = false;
+      if (tier) {
+        rateStr = (tier.rate * 100).toFixed(1) + '%';
+        max = Math.round(conv * tier.rate);
+        if (tier.cap && max > tier.cap) { max = tier.cap; capped = true; }
+      }
+      var maxVat = Math.round(max * 1.1);
+
+      byId('feeMax').textContent = fmtNum(max);
+      byId('feeConverted').textContent = fmtNum(conv) + '원';
+      byId('feeRate').textContent = rateStr;
+      byId('feeVat').textContent = fmtNum(maxVat) + '원';
+      byId('feeTag').textContent = typeLabel + (tier ? ' · ' + rateStr + (capped ? ' · 한도 적용' : '') : '');
+
+      if (!tier) {
+        byId('feeSub').textContent = '보증금·월세(또는 매매가)를 입력하면 법정 상한액을 바로 계산해 드려요.';
+        byId('feeTip').innerHTML = '<span class="tip-tag warn">금액 입력</span> 거래 유형을 고르고 금액을 입력해 주세요. 상한액은 VAT 별도 기준으로 계산해 드려요.';
+        return;
+      }
+
+      var basis = type === 'monthly'
+        ? '환산보증금 ' + fmtNum(conv) + '원(보증금 + 월세 × ' + mult + ') × ' + rateStr
+        : fmtNum(conv) + '원 × ' + rateStr;
+      if (tier.cap) {
+        basis += capped ? ' → 한도 ' + fmtNum(tier.cap) + '원 적용' : ' (한도 ' + fmtNum(tier.cap) + '원)'; 
+      }
+      byId('feeSub').textContent = basis + ' · VAT 별도';
+
+      var tip = '';
+      if (type === 'monthly') {
+        tip += '<span class="tip-tag good">환산보증금</span> 월세는 보증금 + 월세 × 100(환산보증금 5천만 원 미만이면 × 70)으로 환산해 요율을 적용해요. 이번 계산은 ×' + mult + ' 적용.';
+        tip += '<br>';
+      }
+      tip += '<span class="tip-tag warn">VAT 별도</span> 상한액은 VAT 별도 기준이에요. 일반과세 중개업소는 VAT 10%(포함 시 ' + fmtNum(maxVat) + '원)를 따로 받을 수 있어요.';
+      tip += '<br><span class="tip-tag good">협의 가능</span> 실제 중개보수는 법정 상한 이내에서 협의로 정해요. 상한을 넘기면 신고·행정처분 대상이에요.';
+      byId('feeTip').innerHTML = tip;
+    }
+
+    function syncRetro() {
+      var box = byId('rentRetroResult');
+      var btn = byId('rentRetroBtn');
+      if (box) box.hidden = !state.retroOpen;
+      if (btn) {
+        btn.textContent = state.retroOpen ? '5년 치 소급 환급액 숨기기' : '5년 치 소급 환급액 보기';
+        btn.setAttribute('aria-expanded', state.retroOpen ? 'true' : 'false');
+      }
+    }
+
+    function render() {
+      renderTax();
+      renderFee();
+      syncRetro();
+    }
+
+    function applySample() {
+      Object.keys(defaults).forEach(function (k) {
+        var el = byId(k);
+        if (!el) return;
+        el.value = defaults[k];
+        persist(el);
+      });
+      Object.keys(checkDefaults).forEach(function (k) {
+        var el = byId(k);
+        if (!el) return;
+        el.checked = checkDefaults[k];
+        persist(el);
+      });
+      syncFeeFields();
+      render();
+      showToast('예시 값을 채웠어요');
+    }
+
+    function init() {
+      var btnSample = byId('rentSampleBtn');
+      if (btnSample) btnSample.addEventListener('click', applySample);
+      var retroBtn = byId('rentRetroBtn');
+      if (retroBtn) {
+        retroBtn.addEventListener('click', function () {
+          state.retroOpen = !state.retroOpen;
+          syncRetro();
+          if (state.retroOpen) {
+            var box = byId('rentRetroResult');
+            if (box && box.scrollIntoView) {
+              try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (err) { /* ignore */ }
+            }
+          }
+        });
+      }
+      loadInputs();
+      bindInputs();
+      render();
+    }
+
+    return { init: init, refresh: render };
+  })();
+
+  rentApi.init();
+
+  /* ================= 무로그인 경품 · 공모전 캘린더 ================= */
+  (function () {
+    'use strict';
+
+    var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+    var AD_AFTER = [3, 12];
+    var STORE_KEY = 'public-event-calendar:v1';
+    var APPLIED_KEY = 'event_applied_ids';
+    var FILTERS = {
+      all: function () { return true; },
+      today: function (e) { return daysLeft(e.deadline_date) === 0; },
+      nologin: function (e) { return e.is_no_login === true; },
+      event: function (e) { return e.category === 'event'; },
+      contest: function (e) { return e.category === 'contest'; },
+      high: function (e) { return (e.expected_krw || 0) >= 100000; }
+    };
+    var state = { filter: 'all', query: '', sort: 'deadline', applied: 'all' };
+    var allEvents = [];
+    var appliedIds = [];
+    var todayStr = '';
+    var sheetReturnFocus = null;
+
+    function splitDate(str) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(str || '');
+      if (!m) return null;
+      return { y: +m[1], m: +m[2], d: +m[3] };
+    }
+    function dayNumber(parts) {
+      return Math.floor(Date.UTC(parts.y, parts.m - 1, parts.d) / 86400000);
+    }
+    function daysLeft(deadlineStr) {
+      var p = splitDate(deadlineStr);
+      var t = splitDate(todayStr);
+      if (!p || !t) return null;
+      return dayNumber(p) - dayNumber(t);
+    }
+    function deadlineTime(str) {
+      var m = /^\d{4}-\d{2}-\d{2}[ T](\d{2}:\d{2})/.exec(str || '');
+      return m ? m[1] : '';
+    }
+    function hasFullDate(str) { return /^\d{4}-\d{2}-\d{2}/.test(str || ''); }
+    function announceDays(ev) {
+      if (!ev || !hasFullDate(ev.announce_date)) return null;
+      return daysLeft(ev.announce_date);
+    }
+    function announceSortKey(ev) {
+      var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec((ev && ev.announce_date) || '');
+      if (!m) return null;
+      return dayNumber({ y: +m[1], m: +m[2], d: m[3] ? +m[3] : 1 });
+    }
+    function fmtDate(str) {
+      var p = splitDate(str);
+      if (!p) return str || '';
+      var cur = splitDate(todayStr);
+      var prefix = (!cur || p.y !== cur.y) ? p.y + '.' : '';
+      var wd = WEEKDAYS[new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay()];
+      return prefix + p.m + '.' + p.d + '(' + wd + ')';
+    }
+    function fmtDeadline(str) {
+      var t = deadlineTime(str);
+      return fmtDate(str) + (t ? ' ' + t : '');
+    }
+    function fmtAnnounce(str) {
+      if (!str) return '발표일 미정';
+      if (/^\d{4}-\d{2}$/.test(str)) {
+        var p = str.split('-');
+        return p[0] + '년 ' + (+p[1]) + '월 발표';
+      }
+      return fmtDate(str) + ' 발표';
+    }
+    function fmtExported(str) {
+      var p = splitDate(str);
+      if (!p) return '';
+      return p.y + '년 ' + p.m + '월 ' + p.d + '일';
+    }
+    function fmtKrw(n) {
+      if (!n || n <= 0) return '';
+      if (n >= 100000000) {
+        var eok = n / 100000000;
+        return (Number.isInteger(eok) ? eok : eok.toFixed(1)) + '억 원';
+      }
+      if (n >= 10000) {
+        var man = n / 10000;
+        var text = man.toLocaleString('ko-KR', { maximumFractionDigits: 1 });
+        return text + '만 원';
+      }
+      return n.toLocaleString('ko-KR') + '원';
+    }
+    function isHttpUrl(u) {
+      try {
+        var url = new URL(u, location.href);
+        return url.protocol === 'http:' || url.protocol === 'https:';
+      } catch (err) { return false; }
+    }
+    function el(tag, className, text) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text != null) node.textContent = text;
+      return node;
+    }
+    function setStat(id, value, isToday) {
+      var node = byId(id);
+      if (!node) return;
+      node.textContent = '';
+      node.appendChild(document.createTextNode(value.toLocaleString('ko-KR')));
+      node.appendChild(el('span', 'unit', '건'));
+      if (isToday) node.classList.toggle('is-hot', value > 0);
+    }
+    function compareDeadline(a, b) {
+      var da = a.ev.deadline_date || '';
+      var db = b.ev.deadline_date || '';
+      if (da < db) return -1;
+      if (da > db) return 1;
+      var pa = a.ev.expected_krw || 0;
+      var pb = b.ev.expected_krw || 0;
+      if (pa !== pb) return pb - pa;
+      return (a.ev.id || 0) - (b.ev.id || 0);
+    }
+    function compareAnnounce(a, b) {
+      var ka = announceSortKey(a.ev);
+      var kb = announceSortKey(b.ev);
+      if (ka === null && kb !== null) return 1;
+      if (ka !== null && kb === null) return -1;
+      if (ka !== null && kb !== null && ka !== kb) return ka - kb;
+      return compareDeadline(a, b);
+    }
+
+    /* ---- 내 응모(localStorage) ---- */
+    function loadApplied() {
+      var list = [];
+      try {
+        var raw = localStorage.getItem(APPLIED_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            parsed.forEach(function (v) {
+              var n = typeof v === 'number' ? v : parseInt(v, 10);
+              if (!isNaN(n) && list.indexOf(n) === -1) list.push(n);
+            });
+          }
+        }
+      } catch (err) { /* 저장소를 못 쓰면 이번 세션 메모리로만 동작 */ }
+      return list;
+    }
+    function saveApplied() {
+      try { localStorage.setItem(APPLIED_KEY, JSON.stringify(appliedIds)); } catch (err) { /* ignore */ }
+    }
+    function isApplied(id) { return appliedIds.indexOf(id) !== -1; }
+
+    function toggleApplied(id) {
+      var ev = null;
+      for (var i = 0; i < allEvents.length; i++) {
+        if (allEvents[i] && allEvents[i].id === id) { ev = allEvents[i]; break; }
+      }
+      var idx = appliedIds.indexOf(id);
+      if (idx === -1) {
+        appliedIds.push(id);
+        saveApplied();
+        render();
+        var ad = announceDays(ev);
+        var msg = '응모 완료로 표시했어요';
+        if (ad !== null && ad >= 0) {
+          msg = '응모 완료로 표시 · 발표 ' + fmtDate(ev.announce_date) + ' (D-' + ad + ')';
+        } else if (ev && /^\d{4}-\d{2}$/.test(ev.announce_date || '')) {
+          msg = '응모 완료로 표시 · ' + fmtAnnounce(ev.announce_date);
+        }
+        showToast(msg);
+      } else {
+        appliedIds.splice(idx, 1);
+        saveApplied();
+        render();
+        showToast('응모 완료 표시를 취소했어요');
+      }
+    }
+
+    /* ---- 링크 복사 시트 ---- */
+    function openCopySheet(url) {
+      var sheet = byId('copySheet');
+      var input = byId('copySheetUrl');
+      if (!sheet || !input) return;
+      sheetReturnFocus = document.activeElement;
+      input.value = url;
+      sheet.hidden = false;
+      try {
+        input.focus({ preventScroll: true });
+        input.select();
+        input.setSelectionRange(0, url.length);
+      } catch (err) { /* ignore */ }
+    }
+    function closeCopySheet() {
+      var sheet = byId('copySheet');
+      if (!sheet || sheet.hidden) return;
+      sheet.hidden = true;
+      if (sheetReturnFocus && typeof sheetReturnFocus.focus === 'function') {
+        try { sheetReturnFocus.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+      }
+      sheetReturnFocus = null;
+    }
+    function copyLink(url) {
+      if (legacyCopy(url)) {
+        showToast('링크를 복사했어요');
+      } else {
+        openCopySheet(url);
+      }
+    }
+
+    function buildCard(ev, days) {
+      var card = el('article', 'card');
+      var top = el('div', 'card-top');
+
+      var ddayCls = 'badge badge-dday';
+      if (days === 0) ddayCls += ' d-today';
+      else if (days <= 3) ddayCls += ' d-soon';
+      top.appendChild(el('span', ddayCls, 'D-' + days));
+
+      var ad = announceDays(ev);
+      if (ad !== null && ad >= 0) {
+        top.appendChild(el('span', 'badge badge-announce' + (ad === 0 ? ' is-today' : ''), '발표 D-' + ad));
+      }
+
+      var cat = el('span', 'cat');
+      cat.appendChild(el('i', 'dot ' + (ev.category === 'contest' ? 'dot-contest' : 'dot-event')));
+      cat.appendChild(document.createTextNode(ev.category === 'contest' ? '공모전' : '경품·설문'));
+      top.appendChild(cat);
+
+      if (ev.is_no_login === true) {
+        top.appendChild(el('span', 'badge badge-nologin', '무로그인'));
+      } else {
+        top.appendChild(el('span', 'badge badge-cond', '참여 조건 확인'));
+      }
+      card.appendChild(top);
+
+      card.appendChild(el('h3', 'card-title cal-title', ev.title || '제목 없음'));
+      if (ev.organizer) card.appendChild(el('p', 'organizer', ev.organizer));
+
+      var prize = el('div', 'prize');
+      prize.appendChild(el('span', 'prize-label', '경품'));
+      if (ev.prize_text) {
+        prize.appendChild(el('span', 'prize-text', ev.prize_text));
+      } else {
+        prize.appendChild(el('span', 'prize-text prize-empty', '경품 정보는 공식 페이지에서 확인'));
+      }
+      card.appendChild(prize);
+
+      var meta = el('div', 'meta');
+      meta.appendChild(el('span', 'meta-deadline', '마감 ' + fmtDeadline(ev.deadline_date)));
+      meta.appendChild(el('span', '', fmtAnnounce(ev.announce_date)));
+      if (ev.expected_krw > 0) meta.appendChild(el('span', '', '경품가 약 ' + fmtKrw(ev.expected_krw)));
+      card.appendChild(meta);
+
+      var actions = el('div', 'card-actions');
+      var link = document.createElement('a');
+      link.className = 'cta';
+      if (isHttpUrl(ev.url)) {
+        link.href = ev.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.appendChild(document.createTextNode('응모 페이지 열기'));
+        var arrow = el('span', 'arrow', '↗');
+        arrow.setAttribute('aria-hidden', 'true');
+        link.appendChild(arrow);
+      } else {
+        link.classList.add('is-disabled');
+        link.setAttribute('aria-disabled', 'true');
+        link.textContent = '응모 페이지 준비 중';
+      }
+      actions.appendChild(link);
+      if (isHttpUrl(ev.url)) {
+        var copyBtn = el('button', 'copy-btn', '링크 복사');
+        copyBtn.type = 'button';
+        copyBtn.setAttribute('data-copy-url', ev.url);
+        copyBtn.setAttribute('aria-label', '응모 링크 복사: ' + (ev.title || ''));
+        actions.appendChild(copyBtn);
+      }
+      card.appendChild(actions);
+
+      var done = isApplied(ev.id);
+      var applyBtn = el('button', 'apply-btn');
+      applyBtn.type = 'button';
+      applyBtn.setAttribute('data-apply-id', String(ev.id));
+      applyBtn.setAttribute('aria-pressed', done ? 'true' : 'false');
+      applyBtn.setAttribute('aria-label', (done ? '응모 완료 표시 해제: ' : '응모 완료로 표시: ') + (ev.title || ''));
+      var box = el('span', 'box');
+      box.setAttribute('aria-hidden', 'true');
+      applyBtn.appendChild(box);
+      applyBtn.appendChild(el('span', '', '응모 완료'));
+      card.appendChild(applyBtn);
+      return card;
+    }
+
+    function buildAd() {
+      var ad = el('aside', 'ad-card');
+      ad.setAttribute('aria-label', '광고 자리');
+      var top = el('div', 'ad-top');
+      top.appendChild(el('span', 'ad-tag', 'AD'));
+      top.appendChild(el('span', 'ad-title', '애드센스 · 제휴 배너 자리'));
+      ad.appendChild(top);
+      ad.appendChild(el('p', 'ad-desc', '이 위치에 Google AdSense 또는 제휴 배너가 노출될 예정이에요. (프로토타입 미리보기)'));
+      return ad;
+    }
+
+    function render() {
+      todayStr = kstToday();
+      var listEl = byId('list');
+      if (!listEl) return;
+      listEl.textContent = '';
+
+      var active = [];
+      var expiredCount = 0;
+      allEvents.forEach(function (ev) {
+        if (!ev || typeof ev !== 'object') return;
+        var d = daysLeft(ev.deadline_date);
+        if (d === null || d < 0) { expiredCount += 1; return; }
+        active.push({ ev: ev, days: d });
+      });
+
+      var todayCount = active.filter(function (x) { return x.days === 0; }).length;
+      var noLoginCount = active.filter(function (x) { return x.ev.is_no_login === true; }).length;
+      var appliedActive = active.filter(function (x) { return isApplied(x.ev.id); }).length;
+      setStat('statToday', todayCount, true);
+      setStat('statTotal', active.length, false);
+      setStat('statNoLogin', noLoginCount, false);
+      var appliedCountEl = byId('appliedCount');
+      if (appliedCountEl) appliedCountEl.textContent = '(' + appliedActive + ')';
+      setHomeSummary(todayCount, active.length, noLoginCount);
+
+      var q = state.query.trim().toLowerCase();
+      var filterFn = FILTERS[state.filter] || FILTERS.all;
+      var filtered = active.filter(function (x) {
+        if (!filterFn(x.ev)) return false;
+        if (state.applied === 'todo' && isApplied(x.ev.id)) return false;
+        if (state.applied === 'done' && !isApplied(x.ev.id)) return false;
+        if (!q) return true;
+        var hay = ((x.ev.title || '') + ' ' + (x.ev.organizer || '') + ' ' + (x.ev.prize_text || '')).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+      filtered.sort(function (a, b) {
+        if (state.sort === 'prize') {
+          var d = (b.ev.expected_krw || 0) - (a.ev.expected_krw || 0);
+          if (d !== 0) return d;
+          return compareDeadline(a, b);
+        }
+        if (state.sort === 'announce') return compareAnnounce(a, b);
+        return compareDeadline(a, b);
+      });
+
+      var groups;
+      if (state.sort === 'announce') {
+        groups = [
+          { title: '발표 임박순', tag: '가까운 발표일부터', cls: '', test: function (x) { return announceSortKey(x.ev) !== null; } },
+          { title: '발표일 미정', tag: '마감 임박순', cls: '', test: function (x) { return announceSortKey(x.ev) === null; } }
+        ];
+      } else {
+        groups = [
+          { title: '오늘 마감', tag: 'D-0', cls: 'is-today', test: function (x) { return x.days === 0; } },
+          { title: '이번 주 마감', tag: 'D-1 ~ D-7', cls: '', test: function (x) { return x.days >= 1 && x.days <= 7; } },
+          { title: '이후 예정', tag: 'D-8+', cls: '', test: function (x) { return x.days >= 8; } }
+        ];
+      }
+
+      var rendered = 0;
+      var adIndex = 0;
+      var totalShown = 0;
+
+      groups.forEach(function (g) {
+        var items = filtered.filter(function (x) { return g.test(x); });
+        if (!items.length) return;
+        totalShown += items.length;
+
+        var section = el('section', 'group');
+        section.setAttribute('aria-label', g.title);
+
+        var head = el('div', 'group-head');
+        var h2 = el('h2', 'group-title');
+        h2.appendChild(document.createTextNode(g.title));
+        h2.appendChild(el('span', 'group-tag' + (g.cls ? ' ' + g.cls : ''), g.tag));
+        head.appendChild(h2);
+        head.appendChild(el('span', 'group-count', items.length + '건'));
+        section.appendChild(head);
+
+        var grid = el('div', 'cards');
+        items.forEach(function (x) {
+          grid.appendChild(buildCard(x.ev, x.days));
+          rendered += 1;
+          if (adIndex < AD_AFTER.length && rendered === AD_AFTER[adIndex]) {
+            grid.appendChild(buildAd());
+            adIndex += 1;
+          }
+        });
+        section.appendChild(grid);
+        listEl.appendChild(section);
+      });
+
+      if (totalShown === 0) {
+        var empty = el('div', 'empty');
+        var emptyTitle = '조건에 맞는 경품·공모전이 없어요';
+        var emptyDesc = '검색어를 지우거나 다른 필터를 골라 보세요.';
+        if (state.applied === 'done' && appliedActive === 0 && state.filter === 'all' && !q) {
+          emptyTitle = '아직 응모 완료로 표시한 이벤트가 없어요';
+          emptyDesc = '카드의 ‘응모 완료’를 눌러 응모한 이벤트를 체크해 보세요.';
+        } else if (state.applied === 'todo' && active.length > 0 && appliedActive === active.length && state.filter === 'all' && !q) {
+          emptyTitle = '미응모 이벤트가 없어요';
+          emptyDesc = '보이는 이벤트를 모두 응모 완료로 표시했어요. ‘내 응모’에서 발표일을 확인해 보세요.';
+        }
+        empty.appendChild(el('p', 'empty-title', emptyTitle));
+        empty.appendChild(el('p', 'empty-desc', emptyDesc));
+        var reset = el('button', 'reset-btn', '필터 초기화');
+        reset.type = 'button';
+        reset.id = 'resetBtn';
+        empty.appendChild(reset);
+        listEl.appendChild(empty);
+      }
+
+      var status = byId('resultStatus');
+      if (status) status.textContent = totalShown + '건 표시 중';
+
+      var exported = document.body.getAttribute('data-exported') || '';
+      var note = '데이터 기준일 ' + (fmtExported(exported) || exported);
+      note += expiredCount > 0
+        ? ' · 마감일이 지난 ' + expiredCount + '건은 목록에서 숨겼어요.'
+        : ' · 마감일이 지난 항목은 자동으로 목록에서 숨겨져요.';
+      var noteEl = byId('updatedNote');
+      if (noteEl) noteEl.textContent = note;
+    }
+
+    function readInline() {
+      var node = byId('events-data');
+      if (!node) return [];
+      try {
+        var data = JSON.parse(node.textContent || '[]');
+        return Array.isArray(data) ? data : [];
+      } catch (err) { return []; }
+    }
+
+    function loadState() {
+      try {
+        var raw = sessionStorage.getItem(STORE_KEY);
+        if (!raw) return;
+        var saved = JSON.parse(raw);
+        if (saved && FILTERS[saved.filter]) state.filter = saved.filter;
+        if (saved && (saved.sort === 'deadline' || saved.sort === 'announce' || saved.sort === 'prize')) state.sort = saved.sort;
+        if (saved && (saved.applied === 'todo' || saved.applied === 'done')) state.applied = saved.applied;
+      } catch (err) { /* ignore */ }
+    }
+    function saveState() {
+      try {
+        sessionStorage.setItem(STORE_KEY, JSON.stringify({ filter: state.filter, sort: state.sort, applied: state.applied }));
+      } catch (err) { /* ignore */ }
+    }
+    function syncControls() {
+      var chips = document.querySelectorAll('.chip[data-filter]');
+      Array.prototype.forEach.call(chips, function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === state.filter ? 'true' : 'false');
+      });
+      var appliedChips = document.querySelectorAll('.chip[data-applied]');
+      Array.prototype.forEach.call(appliedChips, function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-applied') === state.applied ? 'true' : 'false');
+      });
+      var sortEl = byId('sort');
+      if (sortEl) sortEl.value = state.sort;
+    }
+
+    function init() {
+      calendarRefresh = function () { render(); };
+      loadState();
+      appliedIds = loadApplied();
+      allEvents = readInline();
+      syncControls();
+      render();
+
+      var chips = document.querySelectorAll('#view-calendar .chip');
+      Array.prototype.forEach.call(chips, function (btn) {
+        btn.addEventListener('click', function () {
+          var appliedAttr = btn.getAttribute('data-applied');
+          if (appliedAttr) {
+            state.applied = (state.applied === appliedAttr) ? 'all' : appliedAttr;
+          } else {
+            state.filter = btn.getAttribute('data-filter') || 'all';
+          }
+          syncControls();
+          saveState();
+          render();
+        });
+      });
+
+      var timer = null;
+      var searchEl = byId('search');
+      if (searchEl) {
+        searchEl.addEventListener('input', function () {
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            state.query = searchEl.value || '';
+            render();
+          }, 90);
+        });
+      }
+
+      var sortEl = byId('sort');
+      if (sortEl) {
+        sortEl.addEventListener('change', function () {
+          state.sort = (sortEl.value === 'prize' || sortEl.value === 'announce') ? sortEl.value : 'deadline';
+          saveState();
+          render();
+        });
+      }
+
+      var listEl = byId('list');
+      if (listEl) {
+        listEl.addEventListener('click', function (event) {
+          var target = event.target;
+          var applyBtn = target && target.closest ? target.closest('.apply-btn') : null;
+          if (applyBtn) {
+            var id = parseInt(applyBtn.getAttribute('data-apply-id'), 10);
+            if (!isNaN(id)) toggleApplied(id);
+            return;
+          }
+          var copyBtn = target && target.closest ? target.closest('.copy-btn') : null;
+          if (copyBtn) {
+            var url = copyBtn.getAttribute('data-copy-url') || '';
+            if (url) copyLink(url);
+            return;
+          }
+          if (target && target.id === 'resetBtn') {
+            state.filter = 'all';
+            state.query = '';
+            state.sort = 'deadline';
+            state.applied = 'all';
+            if (searchEl) searchEl.value = '';
+            syncControls();
+            saveState();
+            render();
+          }
+        });
+      }
+
+      var sheet = byId('copySheet');
+      var sheetClose = byId('copySheetClose');
+      if (sheetClose) sheetClose.addEventListener('click', closeCopySheet);
+      if (sheet) {
+        sheet.addEventListener('click', function (event) {
+          if (event.target === sheet) closeCopySheet();
+        });
+      }
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeCopySheet();
+      });
+
+      /* 정적 호스팅(http/https)에서는 같은 폴더의 최신 events.json 이 있으면 조용히 반영 */
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        fetch('./events.json', { cache: 'no-cache' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (Array.isArray(data) && data.length) {
+              allEvents = data;
+              render();
+            }
+          })
+          .catch(function () { /* 인라인 fallback 유지 */ });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+
+  /* ================= 시작 ================= */
+  showRoute();
+})();
+</script>
+</body>
+</html>
