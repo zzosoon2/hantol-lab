@@ -333,7 +333,7 @@
   "deadline_date": "2026-12-20",
   "announce_date": "2026-12-22",
   "url": "https://bukgu.gwangju.kr/policyQuizForm.es?mid=a10202140100&pq_seq=290",
-  "is_no_login": false
+  "is_no_login": true
  },
  {
   "id": 116,
@@ -453,7 +453,7 @@
   "deadline_date": "2026-12-20 24:00",
   "announce_date": "2026-12-23",
   "url": "https://form.naver.com/response/3mOLBTdApJe",
-  "is_no_login": false
+  "is_no_login": true
  },
  {
   "id": 9,
