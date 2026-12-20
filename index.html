@@ -482,6 +482,9 @@
   .primary-btn:hover { background: var(--primary-deep); }
   .primary-btn:active { transform: scale(.97); }
   .ghost-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
     flex: 0 0 auto;
     min-height: 46px;
     border-radius: 14px;
@@ -1088,8 +1091,362 @@
     .stat { padding: 16px 18px; }
     .stat-v { font-size: 26px; }
   }
+  /* ---------- 토스식 인트로 · 스텝 · 결과 ---------- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  .intro {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 8px 2px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: fadeUp .28s ease-out both;
+  }
+  .intro-mascot {
+    margin: 0 0 10px;
+    width: clamp(116px, 34vw, 150px);
+    aspect-ratio: 560 / 598;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #FFF3E3;
+    box-shadow: var(--shadow), 0 0 0 1px rgb(25 31 40 / .05);
+  }
+  .intro-mascot.is-tori { aspect-ratio: 480 / 611; width: clamp(104px, 30vw, 136px); }
+  .intro-mascot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .intro-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--primary-weak);
+    color: var(--blue-txt);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .intro-title {
+    margin-top: 9px;
+    font-size: clamp(21px, 6vw, 26px);
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .intro-desc {
+    margin-top: 7px;
+    max-width: 420px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--quiet);
+  }
+  .intro-hero {
+    width: 100%;
+    margin-top: 13px;
+    padding: 18px 20px;
+    text-align: left;
+  }
+  .intro-hero .hero-amount { font-size: 34px; margin: 2px 0 6px; }
+  .intro-hero .hero-amount .unit { font-size: 19px; }
+  .intro-points {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 11px 14px;
+    width: 100%;
+    border-radius: 16px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: left;
+  }
+  .intro-points li {
+    position: relative;
+    padding-left: 15px;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--text);
+  }
+  .intro-points li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+  .safe-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 12px;
+    padding: 9px 13px;
+    border-radius: 14px;
+    background: var(--green-bg);
+    color: var(--green);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .cta-main {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    min-height: 58px;
+    margin-top: 13px;
+    border: 0;
+    border-radius: 18px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgb(27 100 218 / .24);
+    transition: transform 120ms ease-out, background-color 150ms ease-out;
+  }
+  .cta-main:hover { background: var(--primary-deep); }
+  .cta-main:active { transform: scale(.98); }
+  .intro-foot { margin-top: 9px; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .intro-foot b { color: var(--text); font-weight: 700; }
+
+  .steps { max-width: 560px; margin: 0 auto; animation: fadeUp .26s ease-out both; }
+  .step-head { display: flex; align-items: center; gap: 10px; margin: 4px 2px 16px; }
+  .step-count { flex: 0 0 auto; font-size: 13px; font-weight: 800; color: var(--blue-txt); }
+  .step-progress {
+    flex: 1 1 auto;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--fill-2);
+    overflow: hidden;
+  }
+  .step-progress i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: var(--primary);
+    transition: width 220ms ease-out;
+  }
+  .step-pane { animation: fadeUp .24s ease-out both; }
+  .step-q {
+    margin: 4px 2px 0;
+    font-size: clamp(21px, 6vw, 25px);
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: -0.025em;
+  }
+  .step-hint { margin: 8px 2px 14px; font-size: 14px; line-height: 1.5; color: var(--quiet); }
+  .choice-list { display: flex; flex-direction: column; gap: 10px; }
+  .choice-card {
+    appearance: none;
+    -webkit-appearance: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 76px;
+    padding: 16px 16px 16px 18px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--card);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 120ms ease-out, box-shadow 150ms ease-out;
+  }
+  .choice-card:active { transform: scale(.98); }
+  .choice-card.is-current { box-shadow: inset 0 0 0 2px var(--primary), var(--shadow); }
+  .choice-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .choice-body b { font-size: 17px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; }
+  .choice-body small { font-size: 13px; line-height: 1.45; color: var(--quiet); }
+  .choice-go {
+    flex: 0 0 auto;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--faint);
+    transform: translateY(-1px);
+  }
+  .step-card { padding: 18px; }
+  .step-card .fields { gap: 12px 10px; }
+  .step-card .field input,
+  .step-card .field select { height: 50px; font-size: 16px; border-radius: 14px; }
+  .step-actions { display: flex; gap: 8px; margin-top: 14px; }
+  .step-actions .ghost-btn { flex: 0 0 auto; min-height: 54px; padding: 0 18px; border-radius: 16px; font-size: 15px; }
+  .step-actions .primary-btn { flex: 1 1 auto; min-height: 54px; border-radius: 16px; font-size: 16px; font-weight: 800; }
+  .text-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 6px;
+    padding: 10px 8px;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .text-btn:active { opacity: .6; }
+
+  .result { animation: fadeUp .3s ease-out both; }
+  .result-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 2px 2px 12px;
+  }
+  .pill-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform 120ms ease-out;
+  }
+  .pill-btn:active { transform: scale(.97); }
+
+  /* ---------- 전용 로딩 오버레이 ---------- */
+  .load-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 24px calc(24px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--ground) 94%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .load-overlay[hidden] { display: none !important; }
+  .load-overlay.is-on { animation: load-in .18s ease-out both; }
+  @keyframes load-in { from { opacity: 0; } to { opacity: 1; } }
+  .load-stage {
+    position: relative;
+    width: min(280px, 74vw);
+    aspect-ratio: 600 / 553;
+  }
+  .load-mascot {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 30px;
+    transform-origin: 50% 92%;
+    will-change: transform;
+  }
+  .load-overlay.is-on .load-mascot { animation: load-bounce .9s ease-in-out infinite; }
+  @keyframes load-bounce {
+    0%, 100% { transform: translateY(0) rotate(-1.6deg) scale(1); }
+    25% { transform: translateY(-8px) rotate(1.5deg) scale(1.015, .985); }
+    50% { transform: translateY(0) rotate(-1.6deg) scale(1); }
+    75% { transform: translateY(-5px) rotate(1.5deg) scale(1.01, .99); }
+  }
+  .load-shape { position: absolute; opacity: 0; will-change: transform, opacity; }
+  .load-grain {
+    width: 15px;
+    height: 28px;
+    border-radius: 50% / 60%;
+    background: linear-gradient(145deg, #FFFFFF 0%, #F3E8D5 55%, #DCC8A8 100%);
+    box-shadow: 0 1px 3px rgb(120 90 40 / .25), inset -2px -2px 4px rgb(160 130 80 / .25);
+  }
+  .load-egg {
+    width: 23px;
+    height: 29px;
+    border-radius: 50% 50% 48% 48% / 58% 58% 42% 42%;
+    background: radial-gradient(circle at 34% 28%, #FFF7C2 0%, #FFD84D 42%, #E9A400 100%);
+    box-shadow: 0 0 10px rgb(255 200 40 / .55), inset -2px -3px 5px rgb(160 100 0 / .25);
+  }
+  .load-shape.g1 { left: 0%; top: 74%; --dx: 214px; --dy: -81px; }
+  .load-shape.g2 { left: 8%; top: 2%; --dx: 191px; --dy: 105px; }
+  .load-shape.g3 { left: 20%; top: 94%; --dx: 154px; --dy: -132px; }
+  .load-shape.g4 { left: 58%; top: 98%; --dx: 51px; --dy: -143px; }
+  .load-overlay.is-on .load-shape { animation: load-fly 1.25s cubic-bezier(.45, .05, .35, 1) infinite; }
+  .load-overlay.is-on .load-shape.g1 { animation-delay: 0s; }
+  .load-overlay.is-on .load-shape.g2 { animation-delay: .1s; }
+  .load-overlay.is-on .load-shape.g3 { animation-delay: .18s; }
+  .load-overlay.is-on .load-shape.g4 { animation-delay: .05s; }
+  @keyframes load-fly {
+    0% { opacity: 0; transform: translate(0, 0) scale(.35) rotate(0deg); }
+    10% { opacity: 1; transform: translate(calc(var(--dx) * .08), calc(var(--dy) * .08)) scale(1) rotate(30deg); }
+    68% { opacity: 1; transform: translate(calc(var(--dx) * .92), calc(var(--dy) * .92)) scale(.62) rotate(220deg); }
+    84% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.15) rotate(280deg); }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.15) rotate(280deg); }
+  }
+  .load-save {
+    position: absolute;
+    left: 79%;
+    top: 48%;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: #FFE27A;
+    box-shadow: 0 0 0 4px rgb(255 226 122 / .35), 0 0 14px 4px rgb(255 210 60 / .7);
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .load-overlay.is-on .load-save { animation: load-save 1.25s ease-out infinite; animation-delay: .74s; }
+  @keyframes load-save {
+    0% { opacity: 0; transform: scale(.2); }
+    35% { opacity: 1; transform: scale(1.6); }
+    100% { opacity: 0; transform: scale(.4); }
+  }
+  .load-title {
+    margin-top: 14px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+  .load-sub { margin-top: 4px; font-size: 13px; color: var(--quiet); text-align: center; }
+  .load-bar {
+    margin-top: 16px;
+    width: min(260px, 68vw);
+    height: 8px;
+    border-radius: 999px;
+    background: var(--fill-2);
+    overflow: hidden;
+  }
+  .load-bar i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--blue), var(--primary));
+  }
+  .load-overlay.is-on .load-bar i { animation: load-fill 1.4s cubic-bezier(.25, .6, .3, 1) forwards; }
+  @keyframes load-fill { 0% { width: 4%; } 55% { width: 72%; } 100% { width: 100%; } }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
+    .load-overlay.is-on .load-mascot,
+    .load-overlay.is-on .load-shape,
+    .load-overlay.is-on .load-save { animation: none !important; }
+    .load-overlay.is-on .load-bar i { animation: none !important; width: 100%; }
   }
 </style>
 </head>
@@ -1119,7 +1476,7 @@
           <span class="v"><b id="homeToday">0</b>건</span>
         </div>
         <div class="home-stat">
-          <span class="k">진행 중</span>
+          <span class="k">모집 중</span>
           <span class="v"><b id="homeTotal">0</b>건</span>
         </div>
         <div class="home-stat">
@@ -1132,8 +1489,8 @@
     <nav class="shortcuts" aria-label="바로가기">
       <a class="shortcut" href="#refund" id="cardRefund">
         <span class="shortcut-icon" aria-hidden="true">
-          <img src="_platform/pictures/balance-scale.png" alt="" width="48" height="48" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-          <span class="icon-fallback" hidden>⚖️</span>
+          <img data-platform-src="_platform/pictures/balance-scale.png" alt="" width="48" height="48" hidden onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="icon-fallback">⚖️</span>
         </span>
         <span class="shortcut-body">
           <span class="shortcut-title">환불 · 위약금 계산기</span>
@@ -1144,8 +1501,8 @@
 
       <a class="shortcut" href="#calendar" id="cardCalendar">
         <span class="shortcut-icon" aria-hidden="true">
-          <img src="_platform/pictures/tear-off-calendar.png" alt="" width="48" height="48" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-          <span class="icon-fallback" hidden>📅</span>
+          <img data-platform-src="_platform/pictures/tear-off-calendar.png" alt="" width="48" height="48" hidden onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="icon-fallback">📅</span>
         </span>
         <span class="shortcut-body">
           <span class="shortcut-title">무로그인 경품 · 공모전</span>
@@ -1156,8 +1513,8 @@
 
       <a class="shortcut" href="#rent" id="cardRent">
         <span class="shortcut-icon" aria-hidden="true">
-          <img src="_platform/pictures/house-coin.png" alt="" width="48" height="48" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-          <span class="icon-fallback" hidden>🏠</span>
+          <img data-platform-src="_platform/pictures/house-coin.png" alt="" width="48" height="48" hidden onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="icon-fallback">🏠</span>
         </span>
         <span class="shortcut-body">
           <span class="shortcut-title">월세 세액공제 · 복비 계산기</span>
@@ -1212,46 +1569,84 @@
   </header>
 
   <div class="wrap tool-wrap">
-    <nav class="tabs" role="tablist" aria-label="업종 선택">
-      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-cat="wedding">예식장·웨딩</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="beauty">피부·헬스·필라테스</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="rental">가전렌탈·인테리어</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="sub">정기구독·온라인</button>
-    </nav>
+    <!-- 1) 토스식 인트로 -->
+    <section class="intro" id="refundIntro" aria-labelledby="refundIntroTitle">
+      <figure class="intro-mascot is-refund">
+        <img src="mascot-refund.webp" alt="환불 계산을 도와주는 한톨이" width="560" height="598">
+      </figure>
+      <span class="intro-eyebrow">환불 · 위약금 계산기</span>
+      <h2 class="intro-title" id="refundIntroTitle">해지할 때 돌려받을 돈,<br>10초 만에 계산해 볼까요?</h2>
+      <p class="intro-desc">예식장·피부·헬스·렌탈·구독, 공정위 기준으로 예상 환급액과 요청 문구까지 만들어 드려요.</p>
 
-    <div class="grid">
-      <div class="col">
-        <section class="hero-card" aria-live="polite">
-          <div class="hero-top">
-            <span class="hero-label">예상 돌려받을 금액</span>
-            <span class="hero-badge" id="heroBadge">기준 계산</span>
-          </div>
-          <div class="hero-amount"><span id="heroAmount">0</span><span class="unit">원</span></div>
-          <p class="hero-sub" id="heroSub">조건을 입력하면 공정위 기준 환급액을 바로 계산해 드려요.</p>
-          <div class="hero-breakdown">
-            <div class="hero-stat">
-              <div class="k">이미 낸 돈</div>
-              <div class="v" id="statPaid">0원</div>
-            </div>
-            <div class="hero-stat">
-              <div class="k">공제·이용분</div>
-              <div class="v" id="statUsed">0원</div>
-            </div>
-            <div class="hero-stat">
-              <div class="k">위약금</div>
-              <div class="v" id="statPenalty">0원</div>
-            </div>
-          </div>
-        </section>
+      <div class="hero-card intro-hero">
+        <div class="hero-top">
+          <span class="hero-label">예상 돌려받을 금액</span>
+          <span class="hero-badge">계산 전</span>
+        </div>
+        <div class="hero-amount"><span id="introRefundAmount">0</span><span class="unit">원</span></div>
+        <p class="hero-sub">아직 입력 전이에요. 3단계만 누르면 끝나요.</p>
+      </div>
 
-        <!-- 예식장 입력 -->
-        <section class="card" id="panel-wedding">
-          <h2 class="card-title">예식 계약 조건</h2>
-          <div class="fields">
-            <div class="field full">
-              <label for="w-vendor">업체명 (선택)</label>
-              <input type="text" id="w-vendor" placeholder="예: ○○웨딩홀">
-            </div>
+      <ul class="intro-points">
+        <li>업체명 없이 금액·날짜만으로 계산</li>
+        <li>카톡 요청 문구·내용증명 초안까지</li>
+        <li>지급명령·소액심판 비용도 함께 계산</li>
+      </ul>
+
+      <p class="safe-badge">입력한 정보는 서버에 저장되지 않고 내 기기에서만 계산돼요 🔒</p>
+      <button type="button" class="cta-main" id="refundStartBtn">지금 바로 시작하기!</button>
+      <p class="intro-foot">예시가 궁금하면 오른쪽 위 <b>예시 값</b>을 눌러 바로 확인해 보세요.</p>
+    </section>
+
+    <!-- 2) 부담 없는 스텝 -->
+    <section class="steps" id="refundSteps" hidden>
+      <div class="step-head">
+        <span class="step-count" id="refundStepCount">1 / 3</span>
+        <div class="step-progress" aria-hidden="true"><i id="refundStepBar"></i></div>
+      </div>
+
+      <!-- 1단계: 분야 선택 -->
+      <div class="step-pane" data-rstep="1">
+        <h2 class="step-q">어떤 분야인가요?</h2>
+        <p class="step-hint">해지하려는 계약의 분야를 골라주세요. 바로 다음 단계로 넘어가요.</p>
+        <div class="choice-list">
+          <button type="button" class="choice-card" data-cat-pick="wedding">
+            <span class="choice-body">
+              <b>예식장 · 웨딩</b>
+              <small>계약금 환급 · 위약금 구간 계산</small>
+            </span>
+            <span class="choice-go" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="choice-card" data-cat-pick="beauty">
+            <span class="choice-body">
+              <b>피부 · 헬스 · 필라테스</b>
+              <small>중도해지 잔여 회차 환불 계산</small>
+            </span>
+            <span class="choice-go" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="choice-card" data-cat-pick="rental">
+            <span class="choice-body">
+              <b>가전렌탈 · 인테리어</b>
+              <small>약정 해지 · 공사 중단 정산 계산</small>
+            </span>
+            <span class="choice-go" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="choice-card" data-cat-pick="sub">
+            <span class="choice-body">
+              <b>정기구독 · 온라인</b>
+              <small>7일 이내 전액 환불 · 일할 정산</small>
+            </span>
+            <span class="choice-go" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2단계: 필수 정보 -->
+      <div class="step-pane" data-rstep="2" hidden>
+        <h2 class="step-q" id="refundStep2Title">금액과 날짜를 알려주세요</h2>
+        <p class="step-hint" id="refundStep2Hint">날짜를 비우면 예식 150일 전 기준으로 계산돼요.</p>
+        <div class="card step-card">
+          <div class="fields" data-rfields="wedding" data-rstep-f="2" hidden>
             <div class="field">
               <label for="w-event-date">예식 예정일</label>
               <input type="date" id="w-event-date">
@@ -1268,25 +1663,9 @@
               <label for="w-paid">낸 계약금 (원)</label>
               <input type="number" id="w-paid" inputmode="numeric" placeholder="2000000">
             </div>
-            <label class="toggle-row">
-              <div>
-                <span>업체 귀책 / 계약서 범위 밖 주장</span>
-                <small>예: 계약서에 없는 날짜 구간 위약금을 요구할 때</small>
-              </div>
-              <input type="checkbox" class="switch" id="w-fault">
-            </label>
           </div>
-          <div class="tip-box" id="w-tip"></div>
-        </section>
 
-        <!-- 피부·헬스 입력 -->
-        <section class="card hidden" id="panel-beauty">
-          <h2 class="card-title">중도해지 조건</h2>
-          <div class="fields">
-            <div class="field full">
-              <label for="b-vendor">업체명 (선택)</label>
-              <input type="text" id="b-vendor" placeholder="예: ○○에스테틱 / ○○짐 / ○○필라테스">
-            </div>
+          <div class="fields" data-rfields="beauty" data-rstep-f="2" hidden>
             <div class="field">
               <label for="b-paid">총 결제금액 (원)</label>
               <input type="number" id="b-paid" inputmode="numeric" placeholder="1500000">
@@ -1299,33 +1678,9 @@
               <label for="b-used-cnt">실제 이용 횟수 (회/일)</label>
               <input type="number" id="b-used-cnt" inputmode="numeric" placeholder="2">
             </div>
-            <div class="field">
-              <label for="b-pay-type">결제 수단</label>
-              <select id="b-pay-type">
-                <option value="cash">현금 · 계좌이체</option>
-                <option value="card">카드 일시불</option>
-                <option value="install">카드 할부 (3개월 이상)</option>
-              </select>
-            </div>
-            <label class="toggle-row">
-              <div>
-                <span>업체 귀책사유로 해지</span>
-                <small>약속 미이행·휴폐업 등 (위약금 10% 면제)</small>
-              </div>
-              <input type="checkbox" class="switch" id="b-fault">
-            </label>
           </div>
-          <div class="tip-box" id="b-tip"></div>
-        </section>
 
-        <!-- 가전렌탈·인테리어 입력 -->
-        <section class="card hidden" id="panel-rental">
-          <h2 class="card-title">가전렌탈 · 인테리어 중도해지</h2>
-          <div class="fields">
-            <div class="field full">
-              <label for="r-vendor">업체명 (선택)</label>
-              <input type="text" id="r-vendor" placeholder="예: ○○렌탈 / ○○인테리어">
-            </div>
+          <div class="fields" data-rfields="rental" data-rstep-f="2" hidden>
             <div class="field full">
               <label for="r-type">계약 유형</label>
               <select id="r-type">
@@ -1353,33 +1708,9 @@
               <label for="r-rate">계약서 위약금률 (%)</label>
               <input type="number" id="r-rate" inputmode="numeric" placeholder="10">
             </div>
-            <div class="field">
-              <label for="r-pay-type">결제 수단</label>
-              <select id="r-pay-type">
-                <option value="cash">현금 · 계좌이체</option>
-                <option value="card">카드 일시불</option>
-                <option value="install">카드 할부 (3개월 이상)</option>
-              </select>
-            </div>
-            <label class="toggle-row">
-              <div>
-                <span>업체 귀책사유로 해지</span>
-                <small>설치 지연·기기 불량·약속 미이행 등 (위약금 면제)</small>
-              </div>
-              <input type="checkbox" class="switch" id="r-fault">
-            </label>
           </div>
-          <div class="tip-box" id="r-tip"></div>
-        </section>
 
-        <!-- 정기구독 입력 -->
-        <section class="card hidden" id="panel-sub">
-          <h2 class="card-title">정기구독·온라인 결제</h2>
-          <div class="fields">
-            <div class="field full">
-              <label for="s-vendor">서비스명</label>
-              <input type="text" id="s-vendor" placeholder="예: 포스타입 / 유튜브 / 어도비">
-            </div>
+          <div class="fields" data-rfields="sub" data-rstep-f="2" hidden>
             <div class="field">
               <label for="s-paid">결제된 금액 (원)</label>
               <input type="number" id="s-paid" inputmode="numeric" placeholder="14900">
@@ -1395,6 +1726,82 @@
                 <option value="365">연간 구독 (365일 기준)</option>
               </select>
             </div>
+          </div>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="ghost-btn" data-rstep-prev="1">이전</button>
+          <button type="button" class="primary-btn" id="refundNextBtn">다음</button>
+        </div>
+      </div>
+
+      <!-- 3단계: 선택 정보 -->
+      <div class="step-pane" data-rstep="3" hidden>
+        <h2 class="step-q">마지막으로, 선택 정보만<br>알려주세요</h2>
+        <p class="step-hint">업체명·결제 수단 같은 항목은 비워둬도 결과를 바로 볼 수 있어요.</p>
+        <div class="card step-card">
+          <div class="fields" data-rfields="wedding" data-rstep-f="3" hidden>
+            <div class="field full">
+              <label for="w-vendor">업체명 (선택)</label>
+              <input type="text" id="w-vendor" placeholder="예: ○○웨딩홀">
+            </div>
+            <label class="toggle-row">
+              <div>
+                <span>업체 귀책 / 계약서 범위 밖 주장</span>
+                <small>예: 계약서에 없는 날짜 구간 위약금을 요구할 때</small>
+              </div>
+              <input type="checkbox" class="switch" id="w-fault">
+            </label>
+          </div>
+
+          <div class="fields" data-rfields="beauty" data-rstep-f="3" hidden>
+            <div class="field full">
+              <label for="b-vendor">업체명 (선택)</label>
+              <input type="text" id="b-vendor" placeholder="예: ○○에스테틱 / ○○짐 / ○○필라테스">
+            </div>
+            <div class="field full">
+              <label for="b-pay-type">결제 수단</label>
+              <select id="b-pay-type">
+                <option value="cash">현금 · 계좌이체</option>
+                <option value="card">카드 일시불</option>
+                <option value="install">카드 할부 (3개월 이상)</option>
+              </select>
+            </div>
+            <label class="toggle-row">
+              <div>
+                <span>업체 귀책사유로 해지</span>
+                <small>약속 미이행·휴폐업 등 (위약금 10% 면제)</small>
+              </div>
+              <input type="checkbox" class="switch" id="b-fault">
+            </label>
+          </div>
+
+          <div class="fields" data-rfields="rental" data-rstep-f="3" hidden>
+            <div class="field full">
+              <label for="r-vendor">업체명 (선택)</label>
+              <input type="text" id="r-vendor" placeholder="예: ○○렌탈 / ○○인테리어">
+            </div>
+            <div class="field full">
+              <label for="r-pay-type">결제 수단</label>
+              <select id="r-pay-type">
+                <option value="cash">현금 · 계좌이체</option>
+                <option value="card">카드 일시불</option>
+                <option value="install">카드 할부 (3개월 이상)</option>
+              </select>
+            </div>
+            <label class="toggle-row">
+              <div>
+                <span>업체 귀책사유로 해지</span>
+                <small>설치 지연·기기 불량·약속 미이행 등 (위약금 면제)</small>
+              </div>
+              <input type="checkbox" class="switch" id="r-fault">
+            </label>
+          </div>
+
+          <div class="fields" data-rfields="sub" data-rstep-f="3" hidden>
+            <div class="field full">
+              <label for="s-vendor">서비스명 (선택)</label>
+              <input type="text" id="s-vendor" placeholder="예: 포스타입 / 유튜브 / 어도비">
+            </div>
             <label class="toggle-row">
               <div>
                 <span>결제 후 콘텐츠·혜택 전혀 미이용</span>
@@ -1403,70 +1810,117 @@
               <input type="checkbox" class="switch" id="s-unused" checked>
             </label>
           </div>
-          <div class="tip-box" id="s-tip"></div>
-        </section>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="ghost-btn" data-rstep-prev="2">이전</button>
+          <button type="button" class="primary-btn" id="refundCalcBtn">결과 보기</button>
+        </div>
+        <button type="button" class="text-btn" id="refundSkipBtn">선택 항목 건너뛰고 결과 보기</button>
       </div>
+    </section>
 
-      <div class="col">
-        <section class="card">
-          <h2 class="card-title">바로 보내는 요청 문구</h2>
-          <div class="doc-tabs">
-            <button type="button" class="doc-tab active" data-doc="msg">카톡·문자 1차 요청</button>
-            <button type="button" class="doc-tab" data-doc="notice">내용증명 초안</button>
-          </div>
-          <div class="doc-preview" id="docPreview"></div>
-          <div class="btn-row">
-            <button type="button" class="primary-btn" id="btnCopyDoc">복사</button>
-            <a class="ghost-btn" id="btnShareTxt" download="환불요청_초안.txt" href="#">.txt 저장</a>
-          </div>
-        </section>
-
-        <section class="card" id="costCard">
-          <h2 class="card-title">지급명령 · 소액심판 비용 계산기</h2>
-          <div class="fields">
-            <div class="field full">
-              <label for="sc-amount">청구 금액 (원)</label>
-              <input type="number" id="sc-amount" inputmode="numeric" placeholder="2000000">
-              <button type="button" class="fill-btn" id="btnUseRefund">계산된 환급액 불러오기 (<span id="refundFillAmt">0</span>원)</button>
+    <!-- 3) 결과 -->
+    <section class="result" id="refundResult" hidden aria-label="환불 계산 결과">
+      <div class="result-bar">
+        <button type="button" class="pill-btn" id="refundEditBtn">← 조건 수정하기</button>
+        <button type="button" class="pill-btn" id="refundResetBtn">처음부터 다시</button>
+      </div>
+      <div class="grid">
+        <div class="col">
+          <section class="hero-card" id="refundHeroCard" aria-live="polite">
+            <div class="hero-top">
+              <span class="hero-label">예상 돌려받을 금액</span>
+              <span class="hero-badge" id="heroBadge">기준 계산</span>
             </div>
-            <div class="field full">
-              <span class="field-label" id="sc-proc-label">절차</span>
-              <div class="seg" role="group" aria-labelledby="sc-proc-label">
-                <button type="button" class="seg-btn active" data-sc="order" aria-pressed="true">지급명령</button>
-                <button type="button" class="seg-btn" data-sc="small" aria-pressed="false">소액심판</button>
+            <div class="hero-amount"><span id="heroAmount">0</span><span class="unit">원</span></div>
+            <p class="hero-sub" id="heroSub">조건을 입력하면 공정위 기준 환급액을 바로 계산해 드려요.</p>
+            <div class="hero-breakdown">
+              <div class="hero-stat">
+                <div class="k">이미 낸 돈</div>
+                <div class="v" id="statPaid">0원</div>
+              </div>
+              <div class="hero-stat">
+                <div class="k">공제·이용분</div>
+                <div class="v" id="statUsed">0원</div>
+              </div>
+              <div class="hero-stat">
+                <div class="k">위약금</div>
+                <div class="v" id="statPenalty">0원</div>
               </div>
             </div>
-            <label class="toggle-row">
-              <div>
-                <span>전자소송으로 제출</span>
-                <small>인지대 10% 할인 (송달료는 그대로)</small>
-              </div>
-              <input type="checkbox" class="switch" id="sc-electronic" checked>
-            </label>
-          </div>
+          </section>
 
-          <div class="cost-net" aria-live="polite">
-            <div class="cost-head">
-              <span class="cost-net-label">실제 돌려받을 돈</span>
-              <span class="cost-tag" id="costProcTag">지급명령 · 전자소송</span>
+          <section class="card" id="refundTipCard">
+            <h2 class="card-title">놓치면 아까운 팁</h2>
+            <div class="tip-box" id="w-tip"></div>
+            <div class="tip-box" id="b-tip"></div>
+            <div class="tip-box" id="r-tip"></div>
+            <div class="tip-box" id="s-tip"></div>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card">
+            <h2 class="card-title">바로 보내는 요청 문구</h2>
+            <div class="doc-tabs">
+              <button type="button" class="doc-tab active" data-doc="msg">카톡·문자 1차 요청</button>
+              <button type="button" class="doc-tab" data-doc="notice">내용증명 초안</button>
             </div>
-            <div class="cost-net-amount"><span id="costNet">0</span><span class="unit">원</span></div>
-            <p class="cost-net-sub" id="costNetSub">청구 금액을 입력하면 소송 비용을 빼고 실제 받을 돈을 보여 드려요.</p>
-          </div>
-          <div class="cost-rows">
-            <div class="cost-row"><div class="k">인지대</div><div class="v" id="costStamp">0원</div></div>
-            <div class="cost-row"><div class="k">송달료</div><div class="v" id="costPostal">0원</div></div>
-            <div class="cost-row"><div class="k">합계</div><div class="v" id="costTotal">0원</div></div>
-          </div>
-          <div class="tip-box" id="costTip"></div>
-          <p class="cost-note">인지액은 민사소송 등 인지법 기준(지급명령은 소장의 1/10, 전자소송은 9/10 · 100원 미만 절사), 송달료는 2026년 7월 기준 1회 5,640원으로 계산한 대략치예요. 실제 금액은 법원 전자소송의 계산 화면을 확인하세요.</p>
-        </section>
-      </div>
-    </div>
+            <div class="doc-preview" id="docPreview"></div>
+            <div class="btn-row">
+              <button type="button" class="primary-btn" id="btnCopyDoc">복사</button>
+              <a class="ghost-btn" id="btnShareTxt" download="환불요청_초안.txt" href="#">.txt 저장</a>
+            </div>
+          </section>
 
-    <p class="disclaimer">
-      본 도구는 공정거래위원회 소비자분쟁해결기준과 방문판매법 등에 따른 참고용 자가 계산기이며, 개별 약관 및 사실관계에 따라 실제 금액은 달라질 수 있습니다.
-    </p>
+          <section class="card" id="costCard">
+            <h2 class="card-title">지급명령 · 소액심판 비용 계산기</h2>
+            <div class="fields">
+              <div class="field full">
+                <label for="sc-amount">청구 금액 (원)</label>
+                <input type="number" id="sc-amount" inputmode="numeric" placeholder="2000000">
+                <button type="button" class="fill-btn" id="btnUseRefund">계산된 환급액 불러오기 (<span id="refundFillAmt">0</span>원)</button>
+              </div>
+              <div class="field full">
+                <span class="field-label" id="sc-proc-label">절차</span>
+                <div class="seg" role="group" aria-labelledby="sc-proc-label">
+                  <button type="button" class="seg-btn active" data-sc="order" aria-pressed="true">지급명령</button>
+                  <button type="button" class="seg-btn" data-sc="small" aria-pressed="false">소액심판</button>
+                </div>
+              </div>
+              <label class="toggle-row">
+                <div>
+                  <span>전자소송으로 제출</span>
+                  <small>인지대 10% 할인 (송달료는 그대로)</small>
+                </div>
+                <input type="checkbox" class="switch" id="sc-electronic" checked>
+              </label>
+            </div>
+
+            <div class="cost-net" aria-live="polite">
+              <div class="cost-head">
+                <span class="cost-net-label">실제 돌려받을 돈</span>
+                <span class="cost-tag" id="costProcTag">지급명령 · 전자소송</span>
+              </div>
+              <div class="cost-net-amount"><span id="costNet">0</span><span class="unit">원</span></div>
+              <p class="cost-net-sub" id="costNetSub">청구 금액을 입력하면 소송 비용을 빼고 실제 받을 돈을 보여 드려요.</p>
+            </div>
+            <div class="cost-rows">
+              <div class="cost-row"><div class="k">인지대</div><div class="v" id="costStamp">0원</div></div>
+              <div class="cost-row"><div class="k">송달료</div><div class="v" id="costPostal">0원</div></div>
+              <div class="cost-row"><div class="k">합계</div><div class="v" id="costTotal">0원</div></div>
+            </div>
+            <div class="tip-box" id="costTip"></div>
+            <p class="cost-note">인지액은 민사소송 등 인지법 기준(지급명령은 소장의 1/10, 전자소송은 9/10 · 100원 미만 절사), 송달료는 2026년 7월 기준 1회 5,640원으로 계산한 대략치예요. 실제 금액은 법원 전자소송의 계산 화면을 확인하세요.</p>
+          </section>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        본 도구는 공정거래위원회 소비자분쟁해결기준과 방문판매법 등에 따른 참고용 자가 계산기이며, 개별 약관 및 사실관계에 따라 실제 금액은 달라질 수 있습니다.
+      </p>
+    </section>
+
     <p class="foot-brand is-center">🌾 한톨랩 (HANTOL LAB)</p>
   </div>
 </section>
@@ -1482,153 +1936,255 @@
   </header>
 
   <div class="wrap tool-wrap">
-    <div class="grid">
-      <div class="col">
-        <section class="hero-card" aria-live="polite">
-          <div class="hero-top">
-            <span class="hero-label">예상 세액공제 환급액</span>
-            <span class="hero-badge" id="rentBadge">17% · 1,000만 원 한도</span>
-          </div>
-          <div class="hero-amount"><span id="rentRefund">0</span><span class="unit">원</span></div>
-          <p class="hero-sub" id="rentSub">총급여와 월세를 입력하면 예상 환급액을 바로 계산해 드려요.</p>
-          <div class="hero-breakdown">
-            <div class="hero-stat">
-              <div class="k">연간 월세액</div>
-              <div class="v" id="rentAnnual">0원</div>
-            </div>
-            <div class="hero-stat">
-              <div class="k">공제 대상액</div>
-              <div class="v" id="rentBase">0원</div>
-            </div>
-            <div class="hero-stat">
-              <div class="k">적용 공제율</div>
-              <div class="v" id="rentRate">17%</div>
-            </div>
-          </div>
-        </section>
+    <!-- 1) 토스식 인트로 -->
+    <section class="intro" id="rentIntro" aria-labelledby="rentIntroTitle">
+      <figure class="intro-mascot is-tori">
+        <img src="mascot-tori.webp" alt="한톨랩 마스코트 토리" width="480" height="611">
+      </figure>
+      <span class="intro-eyebrow">월세 세액공제 · 복비 계산기</span>
+      <h2 class="intro-title" id="rentIntroTitle">월세 세액공제·복비,<br>돌려받을 돈 계산해 볼까요?</h2>
+      <p class="intro-desc">연봉과 월세만 알면 최대 17% 환급액, 복비 법정 상한까지 10초면 확인해요.</p>
 
-        <section class="card" id="rentTaxCard">
-          <h2 class="card-title">월세 세액공제 조건</h2>
-          <div class="fields">
-            <div class="field full">
-              <label for="rent-income">총급여 (연봉, 원)</label>
-              <input type="number" id="rent-income" inputmode="numeric" placeholder="45000000" min="0" step="1000000">
-            </div>
-            <div class="field full">
-              <label for="rent-bracket">또는 공제 구간 직접 선택</label>
-              <select id="rent-bracket">
-                <option value="auto">총급여로 자동 판정</option>
-                <option value="17">5,500만 원 이하 · 17%</option>
-                <option value="15">5,500만 원 초과 ~ 8,000만 원 이하 · 15%</option>
-                <option value="none">8,000만 원 초과 · 비대상</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="rent-monthly">월세액 (원/월)</label>
-              <input type="number" id="rent-monthly" inputmode="numeric" placeholder="700000" min="0" step="10000">
-            </div>
-            <div class="field">
-              <label for="rent-months">거주 개월 수 (1~12)</label>
-              <input type="number" id="rent-months" inputmode="numeric" placeholder="12" min="1" max="12">
-            </div>
-            <label class="toggle-row">
-              <div>
-                <span>관리비는 뺀 순수 월세만 입력했어요</span>
-                <small>관리비는 세액공제 대상이 아니에요 — 월세액에 관리비를 섞으면 환급액이 줄어요</small>
-              </div>
-              <input type="checkbox" class="switch" id="rent-manage" checked>
-            </label>
-          </div>
-          <div class="tip-box" id="rentTip"></div>
-        </section>
-
-        <section class="card" id="rentRetroCard">
-          <h2 class="card-title">5년 치 소급 환급 · 경정청구</h2>
-          <button type="button" class="fill-btn" id="rentRetroBtn" aria-expanded="false" aria-controls="rentRetroResult">5년 치 소급 환급액 보기</button>
-          <div class="cost-net" id="rentRetroResult" hidden aria-live="polite">
-            <div class="cost-head">
-              <span class="cost-net-label">최근 5년 치 최대 소급 환급액</span>
-              <span class="cost-tag">경정청구</span>
-            </div>
-            <div class="cost-net-amount"><span id="rentRetroAmount">0</span><span class="unit">원</span></div>
-            <p class="cost-net-sub" id="rentRetroSub">올해 예상 환급액 × 5년 기준이에요.</p>
-          </div>
-          <div class="tip-box">
-            <span class="tip-tag good">소급 가능</span> 지난 5년(2021~2025년 귀속)도 같은 조건이었다면 <b>경정청구</b>로 돌려받을 수 있어요. 홈택스(손택스) → 세금신고 → 경정청구에서 신청하며, 기한은 5년(2026년에는 2021년 귀속분까지)이에요.
-          </div>
-        </section>
+      <div class="hero-card intro-hero">
+        <div class="hero-top">
+          <span class="hero-label">예상 세액공제 환급액</span>
+          <span class="hero-badge">계산 전</span>
+        </div>
+        <div class="hero-amount"><span id="introRentAmount">0</span><span class="unit">원</span></div>
+        <p class="hero-sub">아직 입력 전이에요. 2단계만 누르면 끝나요.</p>
       </div>
 
-      <div class="col">
-        <section class="card" id="rentCondCard">
-          <h2 class="card-title">필수 조건 3가지</h2>
-          <ol class="cond-list">
-            <li>
-              <span class="cond-num" aria-hidden="true">1</span>
-              <div>
-                <b>무주택 세대주 또는 세대원</b>
-                <small>본인·배우자·세대원 모두 무주택이어야 해요. 본인 명의 계약이고 세대주가 아니라도 세대원이면 받을 수 있어요.</small>
-              </div>
-            </li>
-            <li>
-              <span class="cond-num" aria-hidden="true">2</span>
-              <div>
-                <b>85㎡ 이하 또는 기준시가 4억 원 이하 주택</b>
-                <small>국민주택규모(전용면적 85㎡ 이하)이거나 매매·전세 기준시가 4억 원 이하인 주택이어야 해요.</small>
-              </div>
-            </li>
-            <li>
-              <span class="cond-num" aria-hidden="true">3</span>
-              <div>
-                <b>집주인 동의 없이 신청 가능</b>
-                <small>전입신고와 월세 계좌이체 내역만 있으면 돼요. 임대인이 확정일자나 동의서를 거절해도 신청할 수 있어요.</small>
-              </div>
-            </li>
-          </ol>
-        </section>
+      <ul class="intro-points">
+        <li>총급여로 17%·15% 공제율 자동 판정</li>
+        <li>최근 5년 치 소급 환급액(경정청구)까지</li>
+        <li>중개보수 법정 상한도 한 번에 확인</li>
+      </ul>
 
-        <section class="card" id="feeCard">
-          <h2 class="card-title">복비(중개보수) 상한 계산기</h2>
-          <div class="fields">
-            <div class="field full">
-              <label for="fee-type">거래 유형</label>
-              <select id="fee-type">
-                <option value="monthly">월세</option>
-                <option value="jeonse">전세</option>
-                <option value="sale">매매</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="fee-deposit" id="fee-deposit-label">보증금 (원)</label>
-              <input type="number" id="fee-deposit" inputmode="numeric" placeholder="10000000" min="0" step="1000000">
-            </div>
-            <div class="field" id="fee-monthly-field">
-              <label for="fee-monthly">월세 (원/월)</label>
-              <input type="number" id="fee-monthly" inputmode="numeric" placeholder="700000" min="0" step="10000">
-            </div>
-          </div>
-          <div class="cost-net" aria-live="polite">
-            <div class="cost-head">
-              <span class="cost-net-label">법정 중개보수 상한액</span>
-              <span class="cost-tag" id="feeTag">월세 · 0.4%</span>
-            </div>
-            <div class="cost-net-amount"><span id="feeMax">0</span><span class="unit">원</span></div>
-            <p class="cost-net-sub" id="feeSub">보증금과 월세를 입력하면 법정 상한액을 바로 계산해 드려요.</p>
-          </div>
-          <div class="cost-rows">
-            <div class="cost-row"><div class="k">환산보증금</div><div class="v" id="feeConverted">0원</div></div>
-            <div class="cost-row"><div class="k">상한요율</div><div class="v" id="feeRate">—</div></div>
-            <div class="cost-row"><div class="k">VAT 포함 시</div><div class="v" id="feeVat">0원</div></div>
-          </div>
-          <div class="tip-box" id="feeTip"></div>
-          <p class="cost-note">주택 중개보수 상한요율표(매매 0.6~0.7% · 임대차 0.3~0.6%) 기준이에요. 표시한 상한액은 VAT 별도 기준이며, 실제 중개보수는 이 이내에서 협의로 정해요.</p>
-        </section>
+      <p class="safe-badge">입력한 정보는 서버에 저장되지 않고 내 기기에서만 계산돼요 🔒</p>
+      <button type="button" class="cta-main" id="rentStartBtn">지금 바로 시작하기!</button>
+      <p class="intro-foot">예시가 궁금하면 오른쪽 위 <b>예시 값</b>을 눌러 바로 확인해 보세요.</p>
+    </section>
+
+    <!-- 2) 부담 없는 스텝 -->
+    <section class="steps" id="rentSteps" hidden>
+      <div class="step-head">
+        <span class="step-count" id="rentStepCount">1 / 3</span>
+        <div class="step-progress" aria-hidden="true"><i id="rentStepBar"></i></div>
       </div>
-    </div>
 
-    <p class="disclaimer">
-      본 도구는 소득세법(월세 세액공제)과 공인중개사법 시행규칙(주택 중개보수 상한요율)을 바탕으로 한 참고용 자가 계산기이며, 실제 환급액·중개보수는 결정세액, 주택 요건, 지자체 조례와 협의에 따라 달라질 수 있습니다.
-    </p>
+      <!-- 1단계: 계산 선택 -->
+      <div class="step-pane" data-rent-step="1">
+        <h2 class="step-q">어떤 계산이 필요하세요?</h2>
+        <p class="step-hint">둘 다 골라도, 하나만 골라도 괜찮아요.</p>
+        <div class="choice-list">
+          <button type="button" class="choice-card" data-rent-mode="tax">
+            <span class="choice-body">
+              <b>월세 세액공제 환급액</b>
+              <small>연봉·월세로 17%·15% 환급 계산</small>
+            </span>
+            <span class="choice-go" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="choice-card" data-rent-mode="fee">
+            <span class="choice-body">
+              <b>복비(중개보수) 상한</b>
+              <small>보증금·월세로 법정 상한 확인</small>
+            </span>
+            <span class="choice-go" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="choice-card" data-rent-mode="both">
+            <span class="choice-body">
+              <b>둘 다 확인할게요</b>
+              <small>세액공제 환급액과 복비 상한을 한 번에</small>
+            </span>
+            <span class="choice-go" aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2단계: 조건 입력 (세액공제 또는 복비) -->
+      <div class="step-pane" data-rent-step="2" hidden>
+        <h2 class="step-q" id="rentStep2Title">월세 세액공제 조건을 알려주세요</h2>
+        <p class="step-hint" id="rentStep2Hint">총급여를 알면 공제율(17%·15%)을 자동으로 판정해 드려요. 구간을 직접 골라도 돼요.</p>
+        <div class="card step-card">
+          <div id="rentStep2Fields">
+            <div class="fields" id="rentTaxFields">
+              <div class="field full">
+                <label for="rent-income">총급여 (연봉, 원)</label>
+                <input type="number" id="rent-income" inputmode="numeric" placeholder="45000000" min="0" step="1000000">
+              </div>
+              <div class="field full">
+                <label for="rent-bracket">또는 공제 구간 직접 선택</label>
+                <select id="rent-bracket">
+                  <option value="auto">총급여로 자동 판정</option>
+                  <option value="17">5,500만 원 이하 · 17%</option>
+                  <option value="15">5,500만 원 초과 ~ 8,000만 원 이하 · 15%</option>
+                  <option value="none">8,000만 원 초과 · 비대상</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rent-monthly">월세액 (원/월)</label>
+                <input type="number" id="rent-monthly" inputmode="numeric" placeholder="700000" min="0" step="10000">
+              </div>
+              <div class="field">
+                <label for="rent-months">거주 개월 수 (1~12)</label>
+                <input type="number" id="rent-months" inputmode="numeric" placeholder="12" min="1" max="12">
+              </div>
+              <label class="toggle-row">
+                <div>
+                  <span>관리비는 뺀 순수 월세만 입력했어요</span>
+                  <small>관리비는 세액공제 대상이 아니에요 — 월세액에 관리비를 섞으면 환급액이 줄어요</small>
+                </div>
+                <input type="checkbox" class="switch" id="rent-manage" checked>
+              </label>
+            </div>
+            <div class="fields" id="rentFeeFields" hidden>
+              <div class="field full">
+                <label for="fee-type">거래 유형</label>
+                <select id="fee-type">
+                  <option value="monthly">월세</option>
+                  <option value="jeonse">전세</option>
+                  <option value="sale">매매</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fee-deposit" id="fee-deposit-label">보증금 (원)</label>
+                <input type="number" id="fee-deposit" inputmode="numeric" placeholder="10000000" min="0" step="1000000">
+              </div>
+              <div class="field" id="fee-monthly-field">
+                <label for="fee-monthly">월세 (원/월)</label>
+                <input type="number" id="fee-monthly" inputmode="numeric" placeholder="700000" min="0" step="10000">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="ghost-btn" data-rent-prev="1">이전</button>
+          <button type="button" class="primary-btn" id="rentNextBtn">다음</button>
+        </div>
+      </div>
+
+      <!-- 3단계: 둘 다 골랐을 때 복비 조건 -->
+      <div class="step-pane" data-rent-step="3" hidden>
+        <h2 class="step-q">복비(중개보수) 조건도<br>알려주세요</h2>
+        <p class="step-hint">거래 유형과 금액을 알려주면 법정 상한액을 계산해 드려요.</p>
+        <div class="card step-card">
+          <div id="rentStep3Fields"></div>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="ghost-btn" data-rent-prev="2">이전</button>
+          <button type="button" class="primary-btn" id="rentCalcBtn">결과 보기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) 결과 -->
+    <section class="result" id="rentResult" hidden aria-label="월세 세액공제 · 복비 계산 결과">
+      <div class="result-bar">
+        <button type="button" class="pill-btn" id="rentEditBtn">← 조건 수정하기</button>
+        <button type="button" class="pill-btn" id="rentResetBtn">처음부터 다시</button>
+      </div>
+      <div class="grid">
+        <div class="col">
+          <section class="hero-card" id="rentHeroCard" aria-live="polite">
+            <div class="hero-top">
+              <span class="hero-label">예상 세액공제 환급액</span>
+              <span class="hero-badge" id="rentBadge">17% · 1,000만 원 한도</span>
+            </div>
+            <div class="hero-amount"><span id="rentRefund">0</span><span class="unit">원</span></div>
+            <p class="hero-sub" id="rentSub">총급여와 월세를 입력하면 예상 환급액을 바로 계산해 드려요.</p>
+            <div class="hero-breakdown">
+              <div class="hero-stat">
+                <div class="k">연간 월세액</div>
+                <div class="v" id="rentAnnual">0원</div>
+              </div>
+              <div class="hero-stat">
+                <div class="k">공제 대상액</div>
+                <div class="v" id="rentBase">0원</div>
+              </div>
+              <div class="hero-stat">
+                <div class="k">적용 공제율</div>
+                <div class="v" id="rentRate">17%</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" id="rentTaxCard">
+            <h2 class="card-title">월세 세액공제 계산 메모</h2>
+            <div class="tip-box" id="rentTip"></div>
+            <p class="cost-note">조건을 바꾸고 싶다면 위의 <b>조건 수정하기</b>를 눌러 다시 입력할 수 있어요.</p>
+          </section>
+
+          <section class="card" id="rentRetroCard">
+            <h2 class="card-title">5년 치 소급 환급 · 경정청구</h2>
+            <button type="button" class="fill-btn" id="rentRetroBtn" aria-expanded="false" aria-controls="rentRetroResult">5년 치 소급 환급액 보기</button>
+            <div class="cost-net" id="rentRetroResult" hidden aria-live="polite">
+              <div class="cost-head">
+                <span class="cost-net-label">최근 5년 치 최대 소급 환급액</span>
+                <span class="cost-tag">경정청구</span>
+              </div>
+              <div class="cost-net-amount"><span id="rentRetroAmount">0</span><span class="unit">원</span></div>
+              <p class="cost-net-sub" id="rentRetroSub">올해 예상 환급액 × 5년 기준이에요.</p>
+            </div>
+            <div class="tip-box">
+              <span class="tip-tag good">소급 가능</span> 지난 5년(2021~2025년 귀속)도 같은 조건이었다면 <b>경정청구</b>로 돌려받을 수 있어요. 홈택스(손택스) → 세금신고 → 경정청구에서 신청하며, 기한은 5년(2026년에는 2021년 귀속분까지)이에요.
+            </div>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card" id="rentCondCard">
+            <h2 class="card-title">필수 조건 3가지</h2>
+            <ol class="cond-list">
+              <li>
+                <span class="cond-num" aria-hidden="true">1</span>
+                <div>
+                  <b>무주택 세대주 또는 세대원</b>
+                  <small>본인·배우자·세대원 모두 무주택이어야 해요. 본인 명의 계약이고 세대주가 아니라도 세대원이면 받을 수 있어요.</small>
+                </div>
+              </li>
+              <li>
+                <span class="cond-num" aria-hidden="true">2</span>
+                <div>
+                  <b>85㎡ 이하 또는 기준시가 4억 원 이하 주택</b>
+                  <small>국민주택규모(전용면적 85㎡ 이하)이거나 매매·전세 기준시가 4억 원 이하인 주택이어야 해요.</small>
+                </div>
+              </li>
+              <li>
+                <span class="cond-num" aria-hidden="true">3</span>
+                <div>
+                  <b>집주인 동의 없이 신청 가능</b>
+                  <small>전입신고와 월세 계좌이체 내역만 있으면 돼요. 임대인이 확정일자나 동의서를 거절해도 신청할 수 있어요.</small>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="card" id="feeCard">
+            <h2 class="card-title">복비(중개보수) 상한 계산기</h2>
+            <div class="cost-net" aria-live="polite">
+              <div class="cost-head">
+                <span class="cost-net-label">법정 중개보수 상한액</span>
+                <span class="cost-tag" id="feeTag">월세 · 0.4%</span>
+              </div>
+              <div class="cost-net-amount"><span id="feeMax">0</span><span class="unit">원</span></div>
+              <p class="cost-net-sub" id="feeSub">보증금과 월세를 입력하면 법정 상한액을 바로 계산해 드려요.</p>
+            </div>
+            <div class="cost-rows">
+              <div class="cost-row"><div class="k">환산보증금</div><div class="v" id="feeConverted">0원</div></div>
+              <div class="cost-row"><div class="k">상한요율</div><div class="v" id="feeRate">—</div></div>
+              <div class="cost-row"><div class="k">VAT 포함 시</div><div class="v" id="feeVat">0원</div></div>
+            </div>
+            <div class="tip-box" id="feeTip"></div>
+            <p class="cost-note">주택 중개보수 상한요율표(매매 0.6~0.7% · 임대차 0.3~0.6%) 기준이에요. 표시한 상한액은 VAT 별도 기준이며, 실제 중개보수는 이 이내에서 협의로 정해요.</p>
+          </section>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        본 도구는 소득세법(월세 세액공제)과 공인중개사법 시행규칙(주택 중개보수 상한요율)을 바탕으로 한 참고용 자가 계산기이며, 실제 환급액·중개보수는 결정세액, 주택 요건, 지자체 조례와 협의에 따라 달라질 수 있습니다.
+      </p>
+    </section>
+
     <p class="foot-brand is-center">🌾 한톨랩 (HANTOL LAB)</p>
   </div>
 </section>
@@ -1650,7 +2206,7 @@
         <span class="stat-v" id="statToday">0<span class="unit">건</span></span>
       </div>
       <div class="stat">
-        <span class="stat-k">전체 진행 중</span>
+        <span class="stat-k">전체 모집 중</span>
         <span class="stat-v" id="statTotal">0<span class="unit">건</span></span>
       </div>
       <div class="stat">
@@ -1699,6 +2255,21 @@
     </footer>
   </div>
 </section>
+
+<!-- 전용 로딩 오버레이 -->
+<div class="load-overlay" id="loadOverlay" role="status" aria-live="polite" hidden>
+  <div class="load-stage" aria-hidden="true">
+    <img class="load-mascot" src="mascot-duo.webp" alt="" width="600" height="553">
+    <span class="load-shape load-grain g1"></span>
+    <span class="load-shape load-grain g2"></span>
+    <span class="load-shape load-egg g3"></span>
+    <span class="load-shape load-grain g4"></span>
+    <span class="load-save"></span>
+  </div>
+  <p class="load-title">지금 한톨 한톨 모으고 있습니다!</p>
+  <p class="load-sub">잠깐만 기다려 주세요</p>
+  <div class="load-bar" aria-hidden="true"><i></i></div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sheet-backdrop" id="copySheet" hidden>
@@ -1795,12 +2366,13 @@
       note.textContent = todayCount > 0
         ? '오늘 마감 ' + todayCount + '건! 5초 컷 응모로 공짜부터 줍고, 새는 돈은 우리가 막아줄게.'
         : (totalCount > 0
-          ? '오늘 마감은 없어. 진행 중인 공짜가 ' + totalCount + '건 있으니 천천히 둘러봐!'
+          ? '오늘 마감은 없어. 모집 중인 공짜가 ' + totalCount + '건 있으니 천천히 둘러봐!'
           : '지금은 챙길 공짜가 없어. 새는 돈은 우리가 계속 막아줄게.');
     }
   }
 
   function showRoute() {
+    hideLoading();
     var raw = (location.hash || '#home').replace(/^#/, '');
     var route = (raw === 'refund' || raw === 'calendar' || raw === 'rent') ? raw : 'home';
     var views = document.querySelectorAll('.view');
@@ -1820,6 +2392,33 @@
 
   window.addEventListener('hashchange', showRoute);
 
+  /* ================= 전용 로딩 오버레이 ================= */
+  var loadTimer = null;
+  var LOAD_MS = 1400;
+  function playLoading(done) {
+    var overlay = byId('loadOverlay');
+    if (!overlay) { done(); return; }
+    if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
+    overlay.hidden = false;
+    overlay.classList.remove('is-on');
+    void overlay.offsetWidth;
+    overlay.classList.add('is-on');
+    loadTimer = setTimeout(function () {
+      loadTimer = null;
+      overlay.hidden = true;
+      overlay.classList.remove('is-on');
+      done();
+    }, LOAD_MS);
+  }
+  function hideLoading() {
+    if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; }
+    var overlay = byId('loadOverlay');
+    if (overlay) {
+      overlay.hidden = true;
+      overlay.classList.remove('is-on');
+    }
+  }
+
   /* ================= 환불 · 위약금 계산기 ================= */
   calendarRefresh = null;
   var refundApi = (function () {
@@ -1837,7 +2436,33 @@
       if (savedProc === 'small') state.scProc = 'small';
     } catch (err) { /* ignore */ }
 
-    var defaults = {
+    /* 처음에는 예시값 없이 0원 상태로 시작 */
+    var initial = {
+      'w-vendor': '',
+      'w-event-date': '',
+      'w-cancel-date': '',
+      'w-total': '',
+      'w-paid': '',
+      'b-vendor': '',
+      'b-paid': '',
+      'b-total-cnt': '',
+      'b-used-cnt': '',
+      'b-pay-type': 'cash',
+      'r-vendor': '',
+      'r-type': 'rental',
+      'r-total': '',
+      'r-paid': '',
+      'r-months': '',
+      'r-used': '',
+      'r-rate': '',
+      'r-pay-type': 'cash',
+      's-vendor': '',
+      's-paid': '',
+      's-days': '',
+      's-cycle': '30',
+      'sc-amount': ''
+    };
+    var samples = {
       'w-vendor': '○○웨딩홀 (예시)',
       'w-event-date': '2027-06-20',
       'w-cancel-date': '2026-12-01',
@@ -1869,46 +2494,53 @@
       's-unused': true,
       'sc-electronic': true
     };
+    var STEP_TEXT = {
+      wedding: { title: '예식 날짜와 계약금을 알려주세요', hint: '날짜를 비우면 예식 150일 전 기준으로 계산돼요.' },
+      beauty: { title: '결제 금액과 이용 횟수를 알려주세요', hint: '총 약정 횟수와 실제 이용한 횟수를 알려주세요.' },
+      rental: { title: '계약 금액과 이용 기간을 알려주세요', hint: '약정 기간과 이용한 기간을 개월 수로 알려주세요.' },
+      sub: { title: '결제 금액과 경과일을 알려주세요', hint: '결제 후 며칠이 지났는지 알려주세요.' }
+    };
+    var REQUIRED = {
+      wedding: { ids: ['w-total', 'w-paid'], msg: '총 예식비용과 낸 계약금을 입력해 주세요' },
+      beauty: { ids: ['b-paid', 'b-total-cnt'], msg: '총 결제금액과 총 약정 횟수를 입력해 주세요' },
+      rental: { ids: ['r-total', 'r-paid'], msg: '총 계약금액과 실제 낸 금액을 입력해 주세요' },
+      sub: { ids: ['s-paid'], msg: '결제된 금액을 입력해 주세요' }
+    };
+    var TIP_IDS = { wedding: 'w-tip', beauty: 'b-tip', rental: 'r-tip', sub: 's-tip' };
+    var stage = 'intro';
+    var step = 1;
 
-    function loadInputs() {
-      Object.keys(defaults).forEach(function (k) {
+    function applyMap(map) {
+      Object.keys(map).forEach(function (k) {
         var el = byId(k);
         if (!el) return;
-        var saved = null;
-        try { saved = localStorage.getItem('rc_' + k); } catch (err) { /* ignore */ }
-        el.value = saved !== null ? saved : defaults[k];
+        el.value = map[k];
       });
-      Object.keys(checkDefaults).forEach(function (k) {
-        var el = byId(k);
-        if (!el) return;
-        var saved = null;
-        try { saved = localStorage.getItem('rc_' + k); } catch (err) { /* ignore */ }
-        el.checked = saved !== null ? saved === '1' : checkDefaults[k];
-      });
-      syncSeg();
-      syncTypeLabels();
     }
 
-    function persist(el) {
-      if (!el || !el.id) return;
-      try {
-        localStorage.setItem('rc_' + el.id, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value);
-      } catch (err) { /* ignore */ }
+    function applyChecks() {
+      Object.keys(checkDefaults).forEach(function (k) {
+        var el = byId(k);
+        if (el) el.checked = checkDefaults[k];
+      });
+    }
+
+    function loadInputs() {
+      applyMap(initial);
+      applyChecks();
+      syncSeg();
+      syncTypeLabels();
     }
 
     function bindInputs() {
       var nodes = document.querySelectorAll('#view-refund input, #view-refund select');
       Array.prototype.forEach.call(nodes, function (el) {
-        el.addEventListener('input', function () {
-          persist(el);
+        var onChange = function () {
           if (el.id === 'r-type') syncTypeLabels();
           render();
-        });
-        el.addEventListener('change', function () {
-          persist(el);
-          if (el.id === 'r-type') syncTypeLabels();
-          render();
-        });
+        };
+        el.addEventListener('input', onChange);
+        el.addEventListener('change', onChange);
       });
     }
 
@@ -1931,21 +2563,84 @@
       });
     }
 
+    function syncChoiceCards() {
+      var cards = document.querySelectorAll('#refundSteps [data-cat-pick]');
+      Array.prototype.forEach.call(cards, function (b) {
+        b.classList.toggle('is-current', b.getAttribute('data-cat-pick') === state.cat);
+      });
+    }
+
     function setCat(cat) {
       if (CATS.indexOf(cat) === -1) cat = 'wedding';
       state.cat = cat;
       try { localStorage.setItem('rc_cat', cat); } catch (err) { /* ignore */ }
-      var tabs = document.querySelectorAll('.tab-btn');
-      Array.prototype.forEach.call(tabs, function (b) {
-        var on = b.getAttribute('data-cat') === cat;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      CATS.forEach(function (c) {
-        var p = byId('panel-' + c);
-        if (p) p.classList.toggle('hidden', c !== cat);
-      });
+      syncChoiceCards();
       render();
+    }
+
+    /* ---- 토스식 스텝 진행 ---- */
+    function syncStepFields() {
+      var nodes = document.querySelectorAll('#refundSteps [data-rfields]');
+      Array.prototype.forEach.call(nodes, function (n) {
+        var show = n.getAttribute('data-rfields') === state.cat && n.getAttribute('data-rstep-f') === String(step);
+        n.hidden = !show;
+      });
+      var text = STEP_TEXT[state.cat] || STEP_TEXT.wedding;
+      var t = byId('refundStep2Title'), h = byId('refundStep2Hint');
+      if (t) t.textContent = text.title;
+      if (h) h.textContent = text.hint;
+    }
+
+    function setStage(next) {
+      stage = next;
+      var intro = byId('refundIntro'), steps = byId('refundSteps'), result = byId('refundResult');
+      if (intro) intro.hidden = next !== 'intro';
+      if (steps) steps.hidden = next !== 'steps';
+      if (result) result.hidden = next !== 'result';
+      try { window.scrollTo(0, 0); } catch (err) { /* ignore */ }
+    }
+
+    function goStep(n) {
+      step = Math.max(1, Math.min(3, n));
+      var panes = document.querySelectorAll('#refundSteps .step-pane');
+      Array.prototype.forEach.call(panes, function (p) {
+        p.hidden = p.getAttribute('data-rstep') !== String(step);
+      });
+      var count = byId('refundStepCount'), bar = byId('refundStepBar');
+      if (count) count.textContent = step + ' / 3';
+      if (bar) bar.style.width = (step / 3 * 100) + '%';
+      syncStepFields();
+      try { window.scrollTo(0, 0); } catch (err) { /* ignore */ }
+    }
+
+    function validateStep2() {
+      var req = REQUIRED[state.cat] || REQUIRED.wedding;
+      for (var i = 0; i < req.ids.length; i++) {
+        var id = req.ids[i];
+        if (num(id) <= 0) {
+          showToast(req.msg);
+          var el = byId(id);
+          if (el && el.focus) { try { el.focus(); } catch (err) { /* ignore */ } }
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function runCalc() {
+      if (!validateStep2()) { goStep(2); return; }
+      playLoading(function () {
+        render();
+        setStage('result');
+      });
+    }
+
+    function resetAll() {
+      applyMap(initial);
+      applyChecks();
+      syncTypeLabels();
+      render();
+      setStage('intro');
     }
 
     function val(id) { var el = byId(id); return el ? el.value : ''; }
@@ -2232,32 +2927,56 @@
 
       state.lastRefund = Number((byId('heroAmount').textContent || '0').replace(/[^0-9]/g, '')) || 0;
       byId('refundFillAmt').textContent = fmtNum(state.lastRefund);
+      CATS.forEach(function (c) {
+        var tip = byId(TIP_IDS[c]);
+        if (tip) tip.hidden = c !== state.cat;
+      });
       renderCost();
     }
 
     function applySample() {
-      Object.keys(defaults).forEach(function (k) {
-        var el = byId(k);
-        if (!el) return;
-        el.value = defaults[k];
-        persist(el);
-      });
-      Object.keys(checkDefaults).forEach(function (k) {
-        var el = byId(k);
-        if (!el) return;
-        el.checked = checkDefaults[k];
-        persist(el);
-      });
+      applyMap(samples);
+      applyChecks();
       syncTypeLabels();
       render();
+      setStage('result');
       showToast('예시 값을 채웠어요');
     }
 
     function init() {
-      var tabs = document.querySelectorAll('.tab-btn');
-      Array.prototype.forEach.call(tabs, function (b) {
-        b.addEventListener('click', function () { setCat(b.getAttribute('data-cat')); });
+      var picks = document.querySelectorAll('#refundSteps [data-cat-pick]');
+      Array.prototype.forEach.call(picks, function (b) {
+        b.addEventListener('click', function () {
+          setCat(b.getAttribute('data-cat-pick'));
+          goStep(2);
+        });
       });
+
+      var prevs = document.querySelectorAll('#refundSteps [data-rstep-prev]');
+      Array.prototype.forEach.call(prevs, function (b) {
+        b.addEventListener('click', function () {
+          goStep(parseInt(b.getAttribute('data-rstep-prev'), 10) || 1);
+        });
+      });
+
+      var startBtn = byId('refundStartBtn');
+      if (startBtn) startBtn.addEventListener('click', function () { setStage('steps'); goStep(1); });
+
+      var nextBtn = byId('refundNextBtn');
+      if (nextBtn) nextBtn.addEventListener('click', function () {
+        if (!validateStep2()) return;
+        goStep(3);
+      });
+
+      var calcBtn = byId('refundCalcBtn');
+      if (calcBtn) calcBtn.addEventListener('click', runCalc);
+      var skipBtn = byId('refundSkipBtn');
+      if (skipBtn) skipBtn.addEventListener('click', runCalc);
+
+      var editBtn = byId('refundEditBtn');
+      if (editBtn) editBtn.addEventListener('click', function () { setStage('steps'); goStep(2); });
+      var resetBtn = byId('refundResetBtn');
+      if (resetBtn) resetBtn.addEventListener('click', resetAll);
 
       var docTabs = document.querySelectorAll('.doc-tab');
       Array.prototype.forEach.call(docTabs, function (b) {
@@ -2303,7 +3022,6 @@
       if (btnUse) {
         btnUse.addEventListener('click', function () {
           byId('sc-amount').value = String(state.lastRefund);
-          persist(byId('sc-amount'));
           renderCost();
           showToast(fmtNum(state.lastRefund) + '원을 청구 금액에 넣었어요');
         });
@@ -2314,7 +3032,8 @@
 
       loadInputs();
       bindInputs();
-      setCat(state.cat);
+      syncChoiceCards();
+      render();
     }
 
     return { init: init, refresh: render };
@@ -2343,7 +3062,17 @@
       { under: Infinity, rate: 0.006, label: '15억 원 이상' }
     ];
 
-    var defaults = {
+    /* 처음에는 예시값 없이 0원 상태로 시작 */
+    var initial = {
+      'rent-income': '',
+      'rent-bracket': 'auto',
+      'rent-monthly': '',
+      'rent-months': '',
+      'fee-type': 'monthly',
+      'fee-deposit': '',
+      'fee-monthly': ''
+    };
+    var samples = {
       'rent-income': '45000000',
       'rent-bracket': 'auto',
       'rent-monthly': '700000',
@@ -2353,50 +3082,42 @@
       'fee-monthly': '700000'
     };
     var checkDefaults = { 'rent-manage': true };
-    var state = { retroOpen: false };
+    var state = { retroOpen: false, mode: null, step: 1 };
 
     function val(id) { var el = byId(id); return el ? el.value : ''; }
     function num(id) { return Number(val(id)) || 0; }
     function checked(id) { var el = byId(id); return !!(el && el.checked); }
 
-    function loadInputs() {
-      Object.keys(defaults).forEach(function (k) {
+    function applyMap(map) {
+      Object.keys(map).forEach(function (k) {
         var el = byId(k);
         if (!el) return;
-        var saved = null;
-        try { saved = localStorage.getItem('rent_' + k); } catch (err) { /* ignore */ }
-        el.value = saved !== null ? saved : defaults[k];
+        el.value = map[k];
       });
-      Object.keys(checkDefaults).forEach(function (k) {
-        var el = byId(k);
-        if (!el) return;
-        var saved = null;
-        try { saved = localStorage.getItem('rent_' + k); } catch (err) { /* ignore */ }
-        el.checked = saved !== null ? saved === '1' : checkDefaults[k];
-      });
-      syncFeeFields();
     }
 
-    function persist(el) {
-      if (!el || !el.id) return;
-      try {
-        localStorage.setItem('rent_' + el.id, el.type === 'checkbox' ? (el.checked ? '1' : '0') : el.value);
-      } catch (err) { /* ignore */ }
+    function applyChecks() {
+      Object.keys(checkDefaults).forEach(function (k) {
+        var el = byId(k);
+        if (el) el.checked = checkDefaults[k];
+      });
+    }
+
+    function loadInputs() {
+      applyMap(initial);
+      applyChecks();
+      syncFeeFields();
     }
 
     function bindInputs() {
       var nodes = document.querySelectorAll('#view-rent input, #view-rent select');
       Array.prototype.forEach.call(nodes, function (el) {
-        el.addEventListener('input', function () {
-          persist(el);
+        var onChange = function () {
           if (el.id === 'fee-type') syncFeeFields();
           render();
-        });
-        el.addEventListener('change', function () {
-          persist(el);
-          if (el.id === 'fee-type') syncFeeFields();
-          render();
-        });
+        };
+        el.addEventListener('input', onChange);
+        el.addEventListener('change', onChange);
       });
     }
 
@@ -2548,27 +3269,169 @@
       syncRetro();
     }
 
+    /* ---- 토스식 스텝 진행 ---- */
+    function totalSteps() { return state.mode === 'both' ? 3 : (state.mode ? 2 : 3); }
+
+    function layoutRentFields() {
+      var host2 = byId('rentStep2Fields');
+      var host3 = byId('rentStep3Fields');
+      var tax = byId('rentTaxFields');
+      var fee = byId('rentFeeFields');
+      if (!host2 || !host3 || !tax || !fee) return;
+      var mode = state.mode || 'both';
+      tax.hidden = !(mode === 'tax' || mode === 'both');
+      fee.hidden = !(mode === 'fee' || mode === 'both');
+      if (mode === 'both') {
+        host2.appendChild(tax);
+        host3.appendChild(fee);
+      } else {
+        host2.appendChild(tax);
+        host2.appendChild(fee);
+      }
+    }
+
+    function layoutRentResult() {
+      var mode = state.mode || 'both';
+      var showTax = (mode === 'tax' || mode === 'both');
+      var showFee = (mode === 'fee' || mode === 'both');
+      ['rentHeroCard', 'rentTaxCard', 'rentRetroCard', 'rentCondCard'].forEach(function (id) {
+        var el = byId(id);
+        if (el) el.hidden = !showTax;
+      });
+      var feeCard = byId('feeCard');
+      if (feeCard) feeCard.hidden = !showFee;
+    }
+
+    function syncRentChoices() {
+      var cards = document.querySelectorAll('#rentSteps [data-rent-mode]');
+      Array.prototype.forEach.call(cards, function (b) {
+        b.classList.toggle('is-current', b.getAttribute('data-rent-mode') === state.mode);
+      });
+    }
+
+    function setRentStage(next) {
+      state.stage = next;
+      var intro = byId('rentIntro'), steps = byId('rentSteps'), result = byId('rentResult');
+      if (intro) intro.hidden = next !== 'intro';
+      if (steps) steps.hidden = next !== 'steps';
+      if (result) result.hidden = next !== 'result';
+      if (next === 'result') layoutRentResult();
+      try { window.scrollTo(0, 0); } catch (err) { /* ignore */ }
+    }
+
+    function goRentStep(n) {
+      var total = totalSteps();
+      state.step = Math.max(1, Math.min(total, n));
+      var panes = document.querySelectorAll('#rentSteps .step-pane');
+      Array.prototype.forEach.call(panes, function (p) {
+        p.hidden = p.getAttribute('data-rent-step') !== String(state.step);
+      });
+      var count = byId('rentStepCount'), bar = byId('rentStepBar');
+      if (count) count.textContent = state.step + ' / ' + total;
+      if (bar) bar.style.width = (state.step / total * 100) + '%';
+      var nextBtn = byId('rentNextBtn');
+      if (nextBtn) nextBtn.textContent = (state.mode === 'both' && state.step === 2) ? '다음' : '결과 보기';
+      var title = byId('rentStep2Title'), hint = byId('rentStep2Hint');
+      if (title && hint) {
+        if (state.mode === 'fee') {
+          title.textContent = '복비(중개보수) 조건을 알려주세요';
+          hint.textContent = '거래 유형과 금액을 알려주면 법정 상한액을 계산해 드려요.';
+        } else {
+          title.textContent = '월세 세액공제 조건을 알려주세요';
+          hint.textContent = '총급여를 알면 공제율(17%·15%)을 자동으로 판정해 드려요. 구간을 직접 골라도 돼요.';
+        }
+      }
+      layoutRentFields();
+      syncRentChoices();
+      try { window.scrollTo(0, 0); } catch (err) { /* ignore */ }
+    }
+
+    function validateTax() {
+      if (val('rent-bracket') === 'auto' && num('rent-income') <= 0) {
+        showToast('총급여를 입력하거나 공제 구간을 골라 주세요');
+        var inc = byId('rent-income');
+        if (inc) { try { inc.focus(); } catch (err) { /* ignore */ } }
+        return false;
+      }
+      if (num('rent-monthly') <= 0) {
+        showToast('월세액을 입력해 주세요');
+        var m = byId('rent-monthly');
+        if (m) { try { m.focus(); } catch (err) { /* ignore */ } }
+        return false;
+      }
+      return true;
+    }
+
+    function validateFee() {
+      var type = val('fee-type');
+      if (type === 'monthly') {
+        if (num('fee-monthly') <= 0) {
+          showToast('월세를 입력해 주세요');
+          var fm = byId('fee-monthly');
+          if (fm) { try { fm.focus(); } catch (err) { /* ignore */ } }
+          return false;
+        }
+      } else if (num('fee-deposit') <= 0) {
+        showToast(type === 'jeonse' ? '전세금을 입력해 주세요' : '매매가를 입력해 주세요');
+        var fd = byId('fee-deposit');
+        if (fd) { try { fd.focus(); } catch (err) { /* ignore */ } }
+        return false;
+      }
+      return true;
+    }
+
+    function finishLoading() {
+      playLoading(function () {
+        render();
+        setRentStage('result');
+      });
+    }
+
+    function onRentNext() {
+      if (state.mode === 'both') {
+        if (!validateTax()) return;
+        goRentStep(3);
+        return;
+      }
+      if (state.mode === 'tax') {
+        if (!validateTax()) return;
+      } else if (!validateFee()) {
+        return;
+      }
+      finishLoading();
+    }
+
+    function onRentCalc() {
+      if (!validateFee()) return;
+      finishLoading();
+    }
+
     function applySample() {
-      Object.keys(defaults).forEach(function (k) {
-        var el = byId(k);
-        if (!el) return;
-        el.value = defaults[k];
-        persist(el);
-      });
-      Object.keys(checkDefaults).forEach(function (k) {
-        var el = byId(k);
-        if (!el) return;
-        el.checked = checkDefaults[k];
-        persist(el);
-      });
+      applyMap(samples);
+      applyChecks();
       syncFeeFields();
+      if (!state.mode) state.mode = 'both';
       render();
+      setRentStage('result');
       showToast('예시 값을 채웠어요');
+    }
+
+    function resetAll() {
+      applyMap(initial);
+      applyChecks();
+      state.retroOpen = false;
+      state.mode = null;
+      syncFeeFields();
+      layoutRentFields();
+      syncRentChoices();
+      render();
+      setRentStage('intro');
     }
 
     function init() {
       var btnSample = byId('rentSampleBtn');
       if (btnSample) btnSample.addEventListener('click', applySample);
+
       var retroBtn = byId('rentRetroBtn');
       if (retroBtn) {
         retroBtn.addEventListener('click', function () {
@@ -2582,8 +3445,41 @@
           }
         });
       }
+
+      var startBtn = byId('rentStartBtn');
+      if (startBtn) startBtn.addEventListener('click', function () { setRentStage('steps'); goRentStep(1); });
+
+      var picks = document.querySelectorAll('#rentSteps [data-rent-mode]');
+      Array.prototype.forEach.call(picks, function (b) {
+        b.addEventListener('click', function () {
+          state.mode = b.getAttribute('data-rent-mode');
+          syncRentChoices();
+          layoutRentFields();
+          goRentStep(2);
+        });
+      });
+
+      var prevs = document.querySelectorAll('#rentSteps [data-rent-prev]');
+      Array.prototype.forEach.call(prevs, function (b) {
+        b.addEventListener('click', function () {
+          goRentStep(parseInt(b.getAttribute('data-rent-prev'), 10) || 1);
+        });
+      });
+
+      var nextBtn = byId('rentNextBtn');
+      if (nextBtn) nextBtn.addEventListener('click', onRentNext);
+      var calcBtn = byId('rentCalcBtn');
+      if (calcBtn) calcBtn.addEventListener('click', onRentCalc);
+
+      var editBtn = byId('rentEditBtn');
+      if (editBtn) editBtn.addEventListener('click', function () { setRentStage('steps'); goRentStep(2); });
+      var resetBtn = byId('rentResetBtn');
+      if (resetBtn) resetBtn.addEventListener('click', resetAll);
+
       loadInputs();
       bindInputs();
+      layoutRentFields();
+      syncRentChoices();
       render();
     }
 
@@ -3161,6 +4057,19 @@
     } else {
       init();
     }
+  })();
+
+  /* 플랫폼(앱)에서만 _platform 아이콘을 시도 — 정적 웹 배포본에서는 404 콘솔 에러를 만들지 않는다 */
+  (function () {
+    if (location.protocol === 'http:' || location.protocol === 'https:') return;
+    var imgs = document.querySelectorAll('img[data-platform-src]');
+    Array.prototype.forEach.call(imgs, function (img) {
+      img.onload = function () {
+        img.hidden = false;
+        if (img.nextElementSibling) img.nextElementSibling.hidden = true;
+      };
+      img.src = img.getAttribute('data-platform-src');
+    });
   })();
 
   /* ================= 시작 ================= */
