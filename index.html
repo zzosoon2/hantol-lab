@@ -1538,6 +1538,47 @@
     transition: transform 120ms ease-out;
   }
   .missing-fix:active { transform: scale(.96); }
+
+  /* 대체 증빙 4종 체크리스트 */
+  .evidence-card .card-title { margin-bottom: 6px; }
+  .evidence-lede { margin-bottom: 10px; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .evidence-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .evidence-item { background: var(--fill); border-radius: 14px; }
+  .evidence-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 10px 12px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .evidence-check {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    border-radius: 8px;
+    border: 2px solid var(--faint);
+    background: var(--card);
+    cursor: pointer;
+    transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 120ms ease-out;
+  }
+  .evidence-check:active { transform: scale(.94); }
+  .evidence-check:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .evidence-check:checked {
+    border-color: var(--primary);
+    background: var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  }
+  .evidence-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .evidence-body b { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+  .evidence-body small { font-size: 12px; line-height: 1.45; color: var(--quiet); }
+  .evidence-check:checked ~ .evidence-body b { color: var(--quiet); }
+  .evidence-foot { margin-top: 10px; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
+  .evidence-foot b { color: var(--blue-txt); font-weight: 800; }
 </style>
 </head>
 <body data-exported="2026-12-20">
@@ -2079,6 +2120,50 @@
             <ul class="missing-list" id="missingList"></ul>
           </section>
 
+          <section class="card evidence-card" id="evidenceCard" aria-labelledby="evidenceTitle">
+            <h2 class="card-title" id="evidenceTitle">계약서가 없다면? 이 4가지만 모으세요</h2>
+            <p class="evidence-lede">정식 계약서가 없거나 구두로 약속한 거래도 이 4가지가 있으면 환불을 요청할 수 있어요. 모은 항목은 눌러서 체크해 두세요.</p>
+            <ul class="evidence-list" id="evidenceList">
+              <li class="evidence-item">
+                <label class="evidence-row">
+                  <input type="checkbox" class="evidence-check" data-evidence="1" aria-label="결제 증빙 모음">
+                  <span class="evidence-body">
+                    <b>결제 증빙</b>
+                    <small>계좌이체 내역, 입금 메모, 카드 매출전표</small>
+                  </span>
+                </label>
+              </li>
+              <li class="evidence-item">
+                <label class="evidence-row">
+                  <input type="checkbox" class="evidence-check" data-evidence="2" aria-label="합의 증빙 모음">
+                  <span class="evidence-body">
+                    <b>합의 증빙</b>
+                    <small>카톡·문자 대화, 견적서, 당시 안내·상품페이지 캡처</small>
+                  </span>
+                </label>
+              </li>
+              <li class="evidence-item">
+                <label class="evidence-row">
+                  <input type="checkbox" class="evidence-check" data-evidence="3" aria-label="이행·피해 증빙 모음">
+                  <span class="evidence-body">
+                    <b>이행·피해 증빙</b>
+                    <small>현장 사진·영상, 시술·공사 기록</small>
+                  </span>
+                </label>
+              </li>
+              <li class="evidence-item">
+                <label class="evidence-row">
+                  <input type="checkbox" class="evidence-check" data-evidence="4" aria-label="거절 증빙 모음">
+                  <span class="evidence-body">
+                    <b>거절 증빙</b>
+                    <small>환불을 요청하고 거절당한 카톡·문자·통화 녹취</small>
+                  </span>
+                </label>
+              </li>
+            </ul>
+            <p class="evidence-foot" id="evidenceFoot" aria-live="polite">4가지 중 <b id="evidenceCount">0</b>가지 모음 · <span id="evidenceHint">모은 항목을 눌러 체크해 두세요</span></p>
+          </section>
+
           <section class="card" id="refundTipCard">
             <h2 class="card-title">놓치면 아까운 팁</h2>
             <div class="tip-box" id="refundTip"></div>
@@ -2091,6 +2176,7 @@
             <div class="doc-tabs">
               <button type="button" class="doc-tab active" data-doc="msg">카톡·문자 1차 요청</button>
               <button type="button" class="doc-tab" data-doc="notice">내용증명 초안</button>
+              <button type="button" class="doc-tab" data-doc="fact">사실확인 톡 (계약서 없을 때)</button>
             </div>
             <div class="doc-preview" id="docPreview"></div>
             <div class="btn-row">
@@ -2970,6 +3056,62 @@
     function hasVal(id) { return String(val(id)).trim() !== ''; }
 
     /* ---- ① 예식장 · 웨딩 ---- */
+    function buildFactMsg(vendor, paid, what, details) {
+      var amt = paid > 0 ? fmtNum(paid) + '원' : '○○원';
+      var out = '안녕하세요, ' + vendor + ' 담당자님.\n'
+        + '지난 ○월 ○일 ' + amt + ' 입금하고 ' + what + ' 진행하기로 한 건 맞으시죠?\n'
+        + '일정·내역 확인차 여쭤봅니다.\n';
+      if (details && details.length) {
+        out += '\n제가 기억하고 있는 내용은 아래와 같아요.\n';
+        details.forEach(function (d) { out += '- ' + d + '\n'; });
+      }
+      out += '\n혹시 다른 내용이 있으면 편하게 말씀해 주세요. 맞는지 회신 부탁드리고, 당시 안내받은 견적서나 계약서 사본이 있으면 함께 보내 주시면 감사하겠습니다.';
+      return out;
+    }
+
+    function factFor(cat) {
+      var vendor, paid = 0, what = '', details = [];
+      if (cat === 'wedding') {
+        vendor = vendorOf('w-vendor', '해당 업체');
+        paid = Math.max(0, num('w-paid'));
+        what = '예식';
+        if (val('w-event-date')) details.push('예식 예정일: ' + val('w-event-date'));
+        var wTotal = Math.max(0, num('w-total'));
+        if (wTotal > 0) details.push('총 예식비용: ' + fmtNum(wTotal) + '원');
+        if (val('w-cancel-date')) details.push('해지 통보일: ' + val('w-cancel-date'));
+      } else if (cat === 'beauty') {
+        vendor = vendorOf('b-vendor', '해당 업체');
+        paid = Math.max(0, num('b-paid'));
+        what = '이용권 이용';
+        var bTotal = Math.max(0, Math.floor(num('b-total-cnt')));
+        if (bTotal > 0) details.push('약정 횟수: 총 ' + bTotal + '회');
+        if (hasVal('b-used-cnt')) details.push('이용 횟수: ' + Math.max(0, Math.floor(num('b-used-cnt'))) + '회');
+      } else if (cat === 'rental') {
+        vendor = vendorOf('r-vendor', '해당 업체');
+        paid = Math.max(0, num('r-paid'));
+        what = '가전렌탈 계약';
+        var rTotal = Math.max(0, num('r-total'));
+        if (rTotal > 0) details.push('총 계약금액: ' + fmtNum(rTotal) + '원');
+        var rMonths = Math.floor(num('r-months'));
+        if (rMonths > 0) details.push('약정 기간: ' + rMonths + '개월');
+        if (hasVal('r-used')) details.push('진행 기간: ' + Math.max(0, Math.floor(num('r-used'))) + '개월');
+      } else if (cat === 'interior') {
+        vendor = vendorOf('i-vendor', '해당 업체');
+        paid = Math.max(0, num('i-paid'));
+        what = '인테리어 공사';
+        var c = val('i-case');
+        details.push('진행 상황: ' + (c === 'during' ? '공사 중' : (c === 'delay' ? '완공 지연' : '착공 전')));
+        var iTotal = Math.max(0, num('i-total'));
+        if (iTotal > 0) details.push('총 공사금액: ' + fmtNum(iTotal) + '원');
+      } else {
+        vendor = vendorOf('s-vendor', '해당 서비스');
+        paid = Math.max(0, num('s-paid'));
+        what = '서비스 이용';
+        if (hasVal('s-days')) details.push('결제 후 경과일: ' + Math.max(0, Math.floor(num('s-days'))) + '일');
+      }
+      return buildFactMsg(vendor, paid, what, details);
+    }
+
     function calcWedding() {
       var vendor = vendorOf('w-vendor', '해당 업체');
       var eStr = val('w-event-date'), cStr = val('w-cancel-date');
@@ -3653,9 +3795,11 @@
       byId('refundTip').innerHTML = res.tip || '';
       renderMissing(res.missing);
 
-      var txt = state.doc === 'msg' ? res.msg : res.notice;
+      var factTxt = factFor(state.cat);
+      var txt = state.doc === 'msg' ? res.msg : (state.doc === 'fact' ? factTxt : res.notice);
       byId('docPreview').textContent = txt;
       byId('btnShareTxt').href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(txt);
+      byId('btnShareTxt').setAttribute('download', state.doc === 'fact' ? '사실확인_톡.txt' : '환불요청_초안.txt');
 
       state.lastRefund = res.amount === null ? 0 : res.amount;
       byId('refundFillAmt').textContent = fmtNum(state.lastRefund);
@@ -3724,7 +3868,8 @@
       var docTabs = document.querySelectorAll('.doc-tab');
       Array.prototype.forEach.call(docTabs, function (b) {
         b.addEventListener('click', function () {
-          state.doc = b.getAttribute('data-doc') === 'notice' ? 'notice' : 'msg';
+          var dv2 = b.getAttribute('data-doc');
+          state.doc = dv2 === 'notice' ? 'notice' : (dv2 === 'fact' ? 'fact' : 'msg');
           Array.prototype.forEach.call(docTabs, function (x) {
             x.classList.toggle('active', x.getAttribute('data-doc') === state.doc);
           });
@@ -3786,9 +3931,36 @@
         });
       }
 
+      loadEvidence();
       loadInputs();
       bindInputs();
       render();
+    }
+
+    function updateEvidence() {
+      var checks = document.querySelectorAll('#evidenceList .evidence-check');
+      var n = 0;
+      Array.prototype.forEach.call(checks, function (c) { if (c.checked) n++; });
+      var cnt = byId('evidenceCount'), hint = byId('evidenceHint');
+      if (cnt) cnt.textContent = String(n);
+      if (hint) {
+        hint.textContent = n === 4
+          ? '4가지 증빙이 모두 준비됐어요. 요청 문구와 함께 보내 보세요'
+          : (n === 0 ? '모은 항목을 눌러 체크해 두세요' : '모은 증빙은 캡처해 따로 보관해 두세요');
+      }
+    }
+
+    function loadEvidence() {
+      var checks = document.querySelectorAll('#evidenceList .evidence-check');
+      Array.prototype.forEach.call(checks, function (c) {
+        var k = 'rc_ev_' + c.getAttribute('data-evidence');
+        try { c.checked = localStorage.getItem(k) === '1'; } catch (err) { /* ignore */ }
+        c.addEventListener('change', function () {
+          try { localStorage.setItem(k, c.checked ? '1' : '0'); } catch (err) { /* ignore */ }
+          updateEvidence();
+        });
+      });
+      updateEvidence();
     }
 
     return { init: init, refresh: render };
