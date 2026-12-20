@@ -324,6 +324,18 @@
   "is_no_login": true
  },
  {
+  "id": 250,
+  "category": "event",
+  "title": "전남광주통합특별시 북구 정책퀴즈 제45회(연말연시 이벤트)",
+  "organizer": "전남광주통합특별시 북구",
+  "prize_text": "메가MGC커피 5,000원권 30명",
+  "expected_krw": 5000,
+  "deadline_date": "2026-12-20",
+  "announce_date": "2026-12-22",
+  "url": "https://bukgu.gwangju.kr/policyQuizForm.es?mid=a10202140100&pq_seq=290",
+  "is_no_login": false
+ },
+ {
   "id": 116,
   "category": "event",
   "title": "2026 여수시 청년지원센터 이용 만족도 및 2027년 프로그램 수요조사",
@@ -418,6 +430,30 @@
   "announce_date": "",
   "url": "https://docs.google.com/forms/d/e/1FAIpQLScr-tGt-EFD78IUS63Uc8-L-0wYa1Z2YDwimwp7WDzdCnXBJg/viewform",
   "is_no_login": true
+ },
+ {
+  "id": 248,
+  "category": "event",
+  "title": "2026 농정원 페이스북(EPIS ZIP) 만족도 조사",
+  "organizer": "농림수산식품교육문화정보원",
+  "prize_text": "네이버페이 1,000원권 300명·롯데리아 리아 불고기 세트 30명",
+  "expected_krw": 1000,
+  "deadline_date": "2026-12-20 23:59",
+  "announce_date": "2026-12-23",
+  "url": "https://form.naver.com/response/6aQ2GTzYtb2",
+  "is_no_login": true
+ },
+ {
+  "id": 249,
+  "category": "event",
+  "title": "한국산업기술시험원(KTL) 2027년 새해 목표 이벤트",
+  "organizer": "한국산업기술시험원(KTL)",
+  "prize_text": "맘스터치 후라이드치킨 반마리 20명",
+  "expected_krw": 10000,
+  "deadline_date": "2026-12-20 24:00",
+  "announce_date": "2026-12-23",
+  "url": "https://form.naver.com/response/3mOLBTdApJe",
+  "is_no_login": false
  },
  {
   "id": 9,
@@ -996,6 +1032,18 @@
   "is_no_login": false
  },
  {
+  "id": 251,
+  "category": "event",
+  "title": "〈내 곁에 국민연금〉 2026년 하반기호 독자 목소리",
+  "organizer": "국민연금공단",
+  "prize_text": "베이커리 기프티콘 10명",
+  "expected_krw": 20000,
+  "deadline_date": "2026-12-25 23:30",
+  "announce_date": "2026-12-31",
+  "url": "https://form.naver.com/response/Hm4WTfHaRAH",
+  "is_no_login": false
+ },
+ {
   "id": 110,
   "category": "contest",
   "title": "2026년 제4회 힐링포스팅 공모 「안녕, 나의 2026년」",
@@ -1089,6 +1137,30 @@
   "deadline_date": "2026-12-27",
   "announce_date": "",
   "url": "https://www.gpyf.or.kr/front/boardView.do?brd_mgrno=637&menu_no=1033&brd_no=2317614",
+  "is_no_login": true
+ },
+ {
+  "id": 252,
+  "category": "event",
+  "title": "2026년 마약청정 대한민국 정보시스템 만족도 조사",
+  "organizer": "식품의약품안전처·한국의약품안전관리원",
+  "prize_text": "3,000원 상당 기프티콘 40명",
+  "expected_krw": 3000,
+  "deadline_date": "2026-12-27",
+  "announce_date": "",
+  "url": "https://form.drugsafe.or.kr/v/lPACrd9aG38LAVw86CJQ",
+  "is_no_login": false
+ },
+ {
+  "id": 253,
+  "category": "event",
+  "title": "제11회 뉴스민 어워즈 2026 '올해의 좋은 기사' 투표",
+  "organizer": "뉴스민",
+  "prize_text": "커피 쿠폰 30명·도서 10명",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-27",
+  "announce_date": "2026-12-28",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSeSlLE-1vvtmiibKz3KdaGo_nnvn5nK6UT7SMPJJo0XHsz3kw/viewform",
   "is_no_login": true
  },
  {
@@ -1641,6 +1713,18 @@
   "deadline_date": "2027-01-31",
   "announce_date": "",
   "url": "https://www.mpm.go.kr/mpm/comm/noti/newsNoitice/index.jsp?boardId=bbs_0000000000000020&category=&cntId=1932&mode=view",
+  "is_no_login": true
+ },
+ {
+  "id": 254,
+  "category": "event",
+  "title": "가스앱 마이데이터 서비스 오픈 알림 신청 이벤트",
+  "organizer": "가스앱",
+  "prize_text": "신세계 상품권 등 총 4,961명(신세계 상품권·치킨·다이소 상품권·네이버페이·캐시)",
+  "expected_krw": 300000,
+  "deadline_date": "2027-01-31",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/2pXUL1tmU8h",
   "is_no_login": true
  },
  {
