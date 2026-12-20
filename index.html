@@ -1262,11 +1262,11 @@
             </div>
             <div class="field">
               <label for="w-total">총 예식비용 (원)</label>
-              <input type="number" id="w-total" inputmode="numeric" placeholder="15000000">
+              <input type="number" id="w-total" inputmode="numeric" placeholder="20000000">
             </div>
             <div class="field">
               <label for="w-paid">낸 계약금 (원)</label>
-              <input type="number" id="w-paid" inputmode="numeric" placeholder="3000000">
+              <input type="number" id="w-paid" inputmode="numeric" placeholder="2000000">
             </div>
             <label class="toggle-row">
               <div>
@@ -1289,7 +1289,7 @@
             </div>
             <div class="field">
               <label for="b-paid">총 결제금액 (원)</label>
-              <input type="number" id="b-paid" inputmode="numeric" placeholder="1980000">
+              <input type="number" id="b-paid" inputmode="numeric" placeholder="1500000">
             </div>
             <div class="field">
               <label for="b-total-cnt">총 약정 횟수 (회/일)</label>
@@ -1426,7 +1426,7 @@
           <div class="fields">
             <div class="field full">
               <label for="sc-amount">청구 금액 (원)</label>
-              <input type="number" id="sc-amount" inputmode="numeric" placeholder="3000000">
+              <input type="number" id="sc-amount" inputmode="numeric" placeholder="2000000">
               <button type="button" class="fill-btn" id="btnUseRefund">계산된 환급액 불러오기 (<span id="refundFillAmt">0</span>원)</button>
             </div>
             <div class="field full">
@@ -1838,13 +1838,13 @@
     } catch (err) { /* ignore */ }
 
     var defaults = {
-      'w-vendor': '아르베웨딩 (예시)',
-      'w-event-date': '2027-05-19',
-      'w-cancel-date': '2026-12-15',
-      'w-total': '15000000',
-      'w-paid': '3000000',
-      'b-vendor': '뷰티더엘라 (예시)',
-      'b-paid': '1980000',
+      'w-vendor': '○○웨딩홀 (예시)',
+      'w-event-date': '2027-06-20',
+      'w-cancel-date': '2026-12-01',
+      'w-total': '20000000',
+      'w-paid': '2000000',
+      'b-vendor': '○○피부샵 (예시)',
+      'b-paid': '1500000',
       'b-total-cnt': '20',
       'b-used-cnt': '0',
       'b-pay-type': 'cash',
@@ -1860,7 +1860,7 @@
       's-paid': '14900',
       's-days': '2',
       's-cycle': '30',
-      'sc-amount': '3000000'
+      'sc-amount': '2000000'
     };
     var checkDefaults = {
       'w-fault': false,
