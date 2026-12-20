@@ -1448,6 +1448,96 @@
     .load-overlay.is-on .load-save { animation: none !important; }
     .load-overlay.is-on .load-bar i { animation: none !important; width: 100%; }
   }
+  /* ---------- 빈칸 허용 · 잘 모르겠어요 스킵 UX ---------- */
+  .field-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    min-height: 22px;
+  }
+  .field-head label { flex: 0 1 auto; }
+  .unknown-btn {
+    position: relative;
+    appearance: none;
+    -webkit-appearance: none;
+    margin-left: auto;
+    border: 0;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    padding: 5px 9px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 120ms ease-out, color 120ms ease-out, transform 120ms ease-out;
+  }
+  .unknown-btn::after { content: ""; position: absolute; inset: -8px -4px; }
+  .unknown-btn:active { transform: scale(.96); }
+  .unknown-btn[aria-pressed="true"] { background: var(--primary-weak); color: var(--blue-txt); }
+  .field.is-unknown input,
+  .field.is-unknown select { box-shadow: inset 0 0 0 1.5px var(--fill-2); color: var(--quiet); }
+  .skip-note {
+    margin-top: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 11px 13px;
+    border-radius: 14px;
+    background: var(--primary-weak);
+    color: var(--blue-txt);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .skip-note b { font-weight: 800; }
+  .i-case-hint { grid-column: 1 / -1; margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .seg-3 .seg-btn { font-size: 13px; padding: 0 4px; }
+  .hero-range {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .missing-card .card-title { margin-bottom: 6px; }
+  .missing-lede { margin-bottom: 10px; font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+  .missing-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .missing-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--fill);
+  }
+  .missing-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .missing-body b { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+  .missing-body small { font-size: 12px; line-height: 1.45; color: var(--quiet); }
+  .missing-fix {
+    flex: 0 0 auto;
+    appearance: none;
+    -webkit-appearance: none;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--primary-weak);
+    color: var(--blue-txt);
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .missing-fix:active { transform: scale(.96); }
 </style>
 </head>
 <body data-exported="2026-12-20">
@@ -1494,7 +1584,7 @@
         </span>
         <span class="shortcut-body">
           <span class="shortcut-title">환불 · 위약금 계산기</span>
-          <span class="shortcut-desc">예식장·피부·헬스·렌탈·구독<br>내 환급액과 내용증명 초안 10초 계산</span>
+          <span class="shortcut-desc">예식장·피부·헬스·렌탈·인테리어·구독<br>내 환급액과 내용증명 초안 10초 계산</span>
         </span>
         <span class="shortcut-go" aria-hidden="true">›</span>
       </a>
@@ -1576,7 +1666,7 @@
       </figure>
       <span class="intro-eyebrow">환불 · 위약금 계산기</span>
       <h2 class="intro-title" id="refundIntroTitle">해지할 때 돌려받을 돈,<br>10초 만에 계산해 볼까요?</h2>
-      <p class="intro-desc">예식장·피부·헬스·렌탈·구독, 공정위 기준으로 예상 환급액과 요청 문구까지 만들어 드려요.</p>
+      <p class="intro-desc">예식장·피부·헬스·가전렌탈·인테리어·구독, 공정위 기준으로 예상 환급액과 요청 문구까지 만들어 드려요.</p>
 
       <div class="hero-card intro-hero">
         <div class="hero-top">
@@ -1589,6 +1679,7 @@
 
       <ul class="intro-points">
         <li>업체명 없이 금액·날짜만으로 계산</li>
+        <li>인테리어 착공 전 해지 · 공사 중 정산 · 완공 지연 지체상금</li>
         <li>카톡 요청 문구·내용증명 초안까지</li>
         <li>지급명령·소액심판 비용도 함께 계산</li>
       </ul>
@@ -1608,7 +1699,7 @@
       <!-- 1단계: 분야 선택 -->
       <div class="step-pane" data-rstep="1">
         <h2 class="step-q">어떤 분야인가요?</h2>
-        <p class="step-hint">해지하려는 계약의 분야를 골라주세요. 바로 다음 단계로 넘어가요.</p>
+        <p class="step-hint">해지·분쟁 상황에 맞는 분야를 골라주세요. 바로 다음 단계로 넘어가요.</p>
         <div class="choice-list">
           <button type="button" class="choice-card" data-cat-pick="wedding">
             <span class="choice-body">
@@ -1626,8 +1717,15 @@
           </button>
           <button type="button" class="choice-card" data-cat-pick="rental">
             <span class="choice-body">
-              <b>가전렌탈 · 인테리어</b>
-              <small>약정 해지 · 공사 중단 정산 계산</small>
+              <b>📺 가전렌탈</b>
+              <small>약정 기간 중도해지 · 위약금 정산</small>
+            </span>
+            <span class="choice-go" aria-hidden="true">›</span>
+          </button>
+          <button type="button" class="choice-card" data-cat-pick="interior">
+            <span class="choice-body">
+              <b>🪑 인테리어 · 리모델링</b>
+              <small>착공 전 해지 · 공사 중 정산 · 완공 지연 지체상금</small>
             </span>
             <span class="choice-go" aria-hidden="true">›</span>
           </button>
@@ -1648,78 +1746,183 @@
         <div class="card step-card">
           <div class="fields" data-rfields="wedding" data-rstep-f="2" hidden>
             <div class="field">
-              <label for="w-event-date">예식 예정일</label>
+              <div class="field-head">
+                <label for="w-event-date">예식 예정일</label>
+                <button type="button" class="unknown-btn" data-unknown-for="w-event-date" aria-pressed="false">잘 모르겠어요</button>
+              </div>
               <input type="date" id="w-event-date">
             </div>
             <div class="field">
-              <label for="w-cancel-date">취소 통보일</label>
+              <div class="field-head">
+                <label for="w-cancel-date">취소 통보일</label>
+                <button type="button" class="unknown-btn" data-unknown-for="w-cancel-date" aria-pressed="false">잘 모르겠어요</button>
+              </div>
               <input type="date" id="w-cancel-date">
             </div>
             <div class="field">
-              <label for="w-total">총 예식비용 (원)</label>
+              <div class="field-head">
+                <label for="w-total">총 예식비용 (원)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="w-total" aria-pressed="false">잘 모르겠어요</button>
+              </div>
               <input type="number" id="w-total" inputmode="numeric" placeholder="20000000">
             </div>
             <div class="field">
-              <label for="w-paid">낸 계약금 (원)</label>
+              <div class="field-head">
+                <label for="w-paid">낸 계약금 (원)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="w-paid" aria-pressed="false">잘 모르겠어요</button>
+              </div>
               <input type="number" id="w-paid" inputmode="numeric" placeholder="2000000">
             </div>
           </div>
 
           <div class="fields" data-rfields="beauty" data-rstep-f="2" hidden>
-            <div class="field">
-              <label for="b-paid">총 결제금액 (원)</label>
+            <div class="field full">
+              <div class="field-head">
+                <label for="b-paid">총 결제금액 (원)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="b-paid" aria-pressed="false">잘 모르겠어요</button>
+              </div>
               <input type="number" id="b-paid" inputmode="numeric" placeholder="1500000">
             </div>
             <div class="field">
-              <label for="b-total-cnt">총 약정 횟수 (회/일)</label>
+              <div class="field-head">
+                <label for="b-total-cnt">총 약정 횟수 (회/일)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="b-total-cnt" aria-pressed="false">잘 모르겠어요</button>
+              </div>
               <input type="number" id="b-total-cnt" inputmode="numeric" placeholder="20">
             </div>
             <div class="field">
-              <label for="b-used-cnt">실제 이용 횟수 (회/일)</label>
+              <div class="field-head">
+                <label for="b-used-cnt">실제 이용 횟수 (회/일)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="b-used-cnt" aria-pressed="false">잘 모르겠어요</button>
+              </div>
               <input type="number" id="b-used-cnt" inputmode="numeric" placeholder="2">
             </div>
           </div>
 
           <div class="fields" data-rfields="rental" data-rstep-f="2" hidden>
-            <div class="field full">
-              <label for="r-type">계약 유형</label>
-              <select id="r-type">
-                <option value="rental">가전렌탈 (약정 기간 이용)</option>
-                <option value="interior">인테리어·리모델링 (공사 진행)</option>
-              </select>
-            </div>
             <div class="field">
-              <label for="r-total">총 계약금액 (원)</label>
+              <div class="field-head">
+                <label for="r-total">총 계약금액 (원)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="r-total" aria-pressed="false">잘 모르겠어요</button>
+              </div>
               <input type="number" id="r-total" inputmode="numeric" placeholder="1200000">
             </div>
             <div class="field">
-              <label for="r-paid">실제 낸 금액 (원)</label>
+              <div class="field-head">
+                <label for="r-paid">실제 낸 금액 (원)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="r-paid" aria-pressed="false">잘 모르겠어요</button>
+              </div>
               <input type="number" id="r-paid" inputmode="numeric" placeholder="300000">
             </div>
             <div class="field">
-              <label for="r-months" id="r-months-label">총 약정 기간 (개월)</label>
+              <div class="field-head">
+                <label for="r-months">총 약정 기간 (개월)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="r-months" aria-pressed="false">잘 모르겠어요</button>
+              </div>
               <input type="number" id="r-months" inputmode="numeric" placeholder="36">
             </div>
             <div class="field">
-              <label for="r-used" id="r-used-label">이용한 기간 (개월)</label>
+              <div class="field-head">
+                <label for="r-used">이용한 기간 (개월)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="r-used" aria-pressed="false">잘 모르겠어요</button>
+              </div>
               <input type="number" id="r-used" inputmode="numeric" placeholder="5">
             </div>
-            <div class="field">
-              <label for="r-rate">계약서 위약금률 (%)</label>
+            <div class="field full">
+              <div class="field-head">
+                <label for="r-rate">계약서 위약금률 (%)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="r-rate" aria-pressed="false">잘 모르겠어요</button>
+              </div>
               <input type="number" id="r-rate" inputmode="numeric" placeholder="10">
             </div>
           </div>
 
+          <div class="fields" data-rfields="interior" data-rstep-f="2" hidden>
+            <input type="hidden" id="i-case" value="before">
+            <div class="field full">
+              <span class="field-label" id="i-case-label">어떤 상황인가요?</span>
+              <div class="seg seg-3" role="group" aria-labelledby="i-case-label">
+                <button type="button" class="seg-btn active" data-int-case="before" aria-pressed="true">착공 전 해지</button>
+                <button type="button" class="seg-btn" data-int-case="during" aria-pressed="false">공사 중 중단</button>
+                <button type="button" class="seg-btn" data-int-case="delay" aria-pressed="false">완공 지연</button>
+              </div>
+            </div>
+            <p class="i-case-hint" id="i-case-hint"></p>
+
+            <div class="field" data-icase-only="before during">
+              <div class="field-head">
+                <label for="i-paid">낸 금액 (계약금·기성금, 원)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="i-paid" aria-pressed="false">잘 모르겠어요</button>
+              </div>
+              <input type="number" id="i-paid" inputmode="numeric" placeholder="3000000">
+            </div>
+            <div class="field" data-icase-only="during delay">
+              <div class="field-head">
+                <label for="i-total">총 공사 계약금액 (원)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="i-total" aria-pressed="false">잘 모르겠어요</button>
+              </div>
+              <input type="number" id="i-total" inputmode="numeric" placeholder="20000000">
+            </div>
+            <div class="field" data-icase-only="before">
+              <div class="field-head">
+                <label for="i-survey">실측·설계비 등 실비 (원)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="i-survey" aria-pressed="false">잘 모르겠어요</button>
+              </div>
+              <input type="number" id="i-survey" inputmode="numeric" placeholder="500000">
+            </div>
+            <div class="field" data-icase-only="during">
+              <div class="field-head">
+                <label for="i-progress">현재 공정 진행률 (%)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="i-progress" aria-pressed="false">잘 모르겠어요</button>
+              </div>
+              <input type="number" id="i-progress" inputmode="numeric" placeholder="40" min="0" max="100">
+            </div>
+            <div class="field" data-icase-only="delay">
+              <div class="field-head">
+                <label for="i-days">완공 지체일수 (일)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="i-days" aria-pressed="false">잘 모르겠어요</button>
+              </div>
+              <input type="number" id="i-days" inputmode="numeric" placeholder="15" min="0">
+            </div>
+            <div class="field" data-icase-only="delay">
+              <div class="field-head">
+                <label for="i-delay-rate">지체상금률 (1일당 ‰)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="i-delay-rate" aria-pressed="false">잘 모르겠어요</button>
+              </div>
+              <input type="number" id="i-delay-rate" inputmode="decimal" placeholder="1" min="0" step="0.1">
+            </div>
+            <div class="field" data-icase-only="before during">
+              <div class="field-head">
+                <label for="i-rate">계약서 위약금률 (%)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="i-rate" aria-pressed="false">잘 모르겠어요</button>
+              </div>
+              <input type="number" id="i-rate" inputmode="numeric" placeholder="10">
+            </div>
+            <label class="toggle-row" data-icase-only="before during">
+              <div>
+                <span>업체 귀책사유로 해지</span>
+                <small>공사 중단·약속 위반·부당 해지 등 (위약금·실비 공제 면제)</small>
+              </div>
+              <input type="checkbox" class="switch" id="i-fault">
+            </label>
+          </div>
+
           <div class="fields" data-rfields="sub" data-rstep-f="2" hidden>
-            <div class="field">
-              <label for="s-paid">결제된 금액 (원)</label>
+            <div class="field full">
+              <div class="field-head">
+                <label for="s-paid">결제된 금액 (원)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="s-paid" aria-pressed="false">잘 모르겠어요</button>
+              </div>
               <input type="number" id="s-paid" inputmode="numeric" placeholder="14900">
             </div>
             <div class="field">
-              <label for="s-days">결제 후 경과일 (일)</label>
+              <div class="field-head">
+                <label for="s-days">결제 후 경과일 (일)</label>
+                <button type="button" class="unknown-btn" data-unknown-for="s-days" aria-pressed="false">잘 모르겠어요</button>
+              </div>
               <input type="number" id="s-days" inputmode="numeric" placeholder="2">
             </div>
-            <div class="field full">
+            <div class="field">
               <label for="s-cycle">이용 주기</label>
               <select id="s-cycle">
                 <option value="30">월간 구독 (30일 기준)</option>
@@ -1727,6 +1930,10 @@
               </select>
             </div>
           </div>
+        </div>
+        <div class="skip-note" role="note">
+          <span aria-hidden="true">💡</span>
+          <span>기억나지 않는 칸은 <b>잘 모르겠어요</b>를 누르거나 <b>비워 둔 채</b> 다음을 눌러도 돼요. 결과 화면에서 “확인하면 정확해지는 항목”을 알려드려요.</span>
         </div>
         <div class="step-actions">
           <button type="button" class="ghost-btn" data-rstep-prev="1">이전</button>
@@ -1778,7 +1985,7 @@
           <div class="fields" data-rfields="rental" data-rstep-f="3" hidden>
             <div class="field full">
               <label for="r-vendor">업체명 (선택)</label>
-              <input type="text" id="r-vendor" placeholder="예: ○○렌탈 / ○○인테리어">
+              <input type="text" id="r-vendor" placeholder="예: ○○렌탈">
             </div>
             <div class="field full">
               <label for="r-pay-type">결제 수단</label>
@@ -1795,6 +2002,21 @@
               </div>
               <input type="checkbox" class="switch" id="r-fault">
             </label>
+          </div>
+
+          <div class="fields" data-rfields="interior" data-rstep-f="3" hidden>
+            <div class="field full">
+              <label for="i-vendor">업체명 (선택)</label>
+              <input type="text" id="i-vendor" placeholder="예: ○○인테리어">
+            </div>
+            <div class="field full">
+              <label for="i-pay-type">결제 수단</label>
+              <select id="i-pay-type">
+                <option value="cash">현금 · 계좌이체</option>
+                <option value="card">카드 일시불</option>
+                <option value="install">카드 할부 (3개월 이상)</option>
+              </select>
+            </div>
           </div>
 
           <div class="fields" data-rfields="sub" data-rstep-f="3" hidden>
@@ -1829,33 +2051,37 @@
         <div class="col">
           <section class="hero-card" id="refundHeroCard" aria-live="polite">
             <div class="hero-top">
-              <span class="hero-label">예상 돌려받을 금액</span>
+              <span class="hero-label" id="heroLabel">예상 돌려받을 금액</span>
               <span class="hero-badge" id="heroBadge">기준 계산</span>
             </div>
-            <div class="hero-amount"><span id="heroAmount">0</span><span class="unit">원</span></div>
+            <div class="hero-amount"><span id="heroAmount">0</span><span class="unit" id="heroUnit">원</span></div>
             <p class="hero-sub" id="heroSub">조건을 입력하면 공정위 기준 환급액을 바로 계산해 드려요.</p>
+            <p class="hero-range" id="heroRange" hidden></p>
             <div class="hero-breakdown">
               <div class="hero-stat">
-                <div class="k">이미 낸 돈</div>
-                <div class="v" id="statPaid">0원</div>
+                <div class="k" id="statLabel1">이미 낸 돈</div>
+                <div class="v" id="statVal1">0원</div>
               </div>
               <div class="hero-stat">
-                <div class="k">공제·이용분</div>
-                <div class="v" id="statUsed">0원</div>
+                <div class="k" id="statLabel2">공제·이용분</div>
+                <div class="v" id="statVal2">0원</div>
               </div>
               <div class="hero-stat">
-                <div class="k">위약금</div>
-                <div class="v" id="statPenalty">0원</div>
+                <div class="k" id="statLabel3">위약금</div>
+                <div class="v" id="statVal3">0원</div>
               </div>
             </div>
           </section>
 
+          <section class="card missing-card" id="missingCard" hidden>
+            <h2 class="card-title">확인하면 정확해지는 항목</h2>
+            <p class="missing-lede">계약서 · 카톡 · 계좌이체 내역에서 아래 항목만 확인해 채우면 계산이 정확해져요.</p>
+            <ul class="missing-list" id="missingList"></ul>
+          </section>
+
           <section class="card" id="refundTipCard">
             <h2 class="card-title">놓치면 아까운 팁</h2>
-            <div class="tip-box" id="w-tip"></div>
-            <div class="tip-box" id="b-tip"></div>
-            <div class="tip-box" id="r-tip"></div>
-            <div class="tip-box" id="s-tip"></div>
+            <div class="tip-box" id="refundTip"></div>
           </section>
         </div>
 
@@ -1917,7 +2143,7 @@
       </div>
 
       <p class="disclaimer">
-        본 도구는 공정거래위원회 소비자분쟁해결기준과 방문판매법 등에 따른 참고용 자가 계산기이며, 개별 약관 및 사실관계에 따라 실제 금액은 달라질 수 있습니다.
+        본 도구는 공정거래위원회 소비자분쟁해결기준·실내건축·창호 공사 표준계약서(표준약관 제10079호)·방문판매법 등에 따른 참고용 자가 계산기이며, 개별 약관 및 사실관계에 따라 실제 금액은 달라질 수 있습니다. 모르는 항목을 비워 두고 계산한 금액은 입력된 정보만으로 추정한 참고 범위입니다.
       </p>
     </section>
 
@@ -2004,12 +2230,15 @@
       <!-- 2단계: 조건 입력 (세액공제 또는 복비) -->
       <div class="step-pane" data-rent-step="2" hidden>
         <h2 class="step-q" id="rentStep2Title">월세 세액공제 조건을 알려주세요</h2>
-        <p class="step-hint" id="rentStep2Hint">총급여를 알면 공제율(17%·15%)을 자동으로 판정해 드려요. 구간을 직접 골라도 돼요.</p>
+        <p class="step-hint" id="rentStep2Hint">총급여를 알면 공제율(17%·15%)을 자동으로 판정해 드려요. 모르는 항목은 비워 두고 다음을 눌러도 돼요.</p>
         <div class="card step-card">
           <div id="rentStep2Fields">
             <div class="fields" id="rentTaxFields">
               <div class="field full">
-                <label for="rent-income">총급여 (연봉, 원)</label>
+                <div class="field-head">
+                  <label for="rent-income">총급여 (연봉, 원)</label>
+                  <button type="button" class="unknown-btn" data-unknown-for="rent-income" aria-pressed="false">잘 모르겠어요</button>
+                </div>
                 <input type="number" id="rent-income" inputmode="numeric" placeholder="45000000" min="0" step="1000000">
               </div>
               <div class="field full">
@@ -2022,11 +2251,17 @@
                 </select>
               </div>
               <div class="field">
-                <label for="rent-monthly">월세액 (원/월)</label>
+                <div class="field-head">
+                  <label for="rent-monthly">월세액 (원/월)</label>
+                  <button type="button" class="unknown-btn" data-unknown-for="rent-monthly" aria-pressed="false">잘 모르겠어요</button>
+                </div>
                 <input type="number" id="rent-monthly" inputmode="numeric" placeholder="700000" min="0" step="10000">
               </div>
               <div class="field">
-                <label for="rent-months">거주 개월 수 (1~12)</label>
+                <div class="field-head">
+                  <label for="rent-months">거주 개월 수 (1~12)</label>
+                  <button type="button" class="unknown-btn" data-unknown-for="rent-months" aria-pressed="false">잘 모르겠어요</button>
+                </div>
                 <input type="number" id="rent-months" inputmode="numeric" placeholder="12" min="1" max="12">
               </div>
               <label class="toggle-row">
@@ -2047,15 +2282,25 @@
                 </select>
               </div>
               <div class="field">
-                <label for="fee-deposit" id="fee-deposit-label">보증금 (원)</label>
+                <div class="field-head">
+                  <label for="fee-deposit" id="fee-deposit-label">보증금 (원)</label>
+                  <button type="button" class="unknown-btn" data-unknown-for="fee-deposit" aria-pressed="false">잘 모르겠어요</button>
+                </div>
                 <input type="number" id="fee-deposit" inputmode="numeric" placeholder="10000000" min="0" step="1000000">
               </div>
               <div class="field" id="fee-monthly-field">
-                <label for="fee-monthly">월세 (원/월)</label>
+                <div class="field-head">
+                  <label for="fee-monthly">월세 (원/월)</label>
+                  <button type="button" class="unknown-btn" data-unknown-for="fee-monthly" aria-pressed="false">잘 모르겠어요</button>
+                </div>
                 <input type="number" id="fee-monthly" inputmode="numeric" placeholder="700000" min="0" step="10000">
               </div>
             </div>
           </div>
+        </div>
+        <div class="skip-note" role="note">
+          <span aria-hidden="true">💡</span>
+          <span>기억나지 않는 항목은 <b>잘 모르겠어요</b>를 누르거나 <b>비워 둔 채</b> 다음을 눌러도 돼요. 결과 화면에서 확인할 항목을 알려드려요.</span>
         </div>
         <div class="step-actions">
           <button type="button" class="ghost-btn" data-rent-prev="1">이전</button>
@@ -2066,9 +2311,13 @@
       <!-- 3단계: 둘 다 골랐을 때 복비 조건 -->
       <div class="step-pane" data-rent-step="3" hidden>
         <h2 class="step-q">복비(중개보수) 조건도<br>알려주세요</h2>
-        <p class="step-hint">거래 유형과 금액을 알려주면 법정 상한액을 계산해 드려요.</p>
+        <p class="step-hint">거래 유형과 금액을 알려주면 법정 상한액을 계산해 드려요. 모르는 항목은 비워 두어도 돼요.</p>
         <div class="card step-card">
           <div id="rentStep3Fields"></div>
+        </div>
+        <div class="skip-note" role="note">
+          <span aria-hidden="true">💡</span>
+          <span>금액이 기억나지 않으면 <b>잘 모르겠어요</b>를 누르거나 비워 둔 채 결과를 볼 수 있어요.</span>
         </div>
         <div class="step-actions">
           <button type="button" class="ghost-btn" data-rent-prev="2">이전</button>
@@ -2090,8 +2339,9 @@
               <span class="hero-label">예상 세액공제 환급액</span>
               <span class="hero-badge" id="rentBadge">17% · 1,000만 원 한도</span>
             </div>
-            <div class="hero-amount"><span id="rentRefund">0</span><span class="unit">원</span></div>
+            <div class="hero-amount"><span id="rentRefund">0</span><span class="unit" id="rentUnit">원</span></div>
             <p class="hero-sub" id="rentSub">총급여와 월세를 입력하면 예상 환급액을 바로 계산해 드려요.</p>
+            <p class="hero-range" id="rentRange" hidden></p>
             <div class="hero-breakdown">
               <div class="hero-stat">
                 <div class="k">연간 월세액</div>
@@ -2106,6 +2356,12 @@
                 <div class="v" id="rentRate">17%</div>
               </div>
             </div>
+          </section>
+
+          <section class="card missing-card" id="rentMissingCard" hidden>
+            <h2 class="card-title">확인하면 정확해지는 항목</h2>
+            <p class="missing-lede">계약서 · 카톡 · 계좌이체 내역에서 아래 항목만 확인해 채우면 계산이 정확해져요.</p>
+            <ul class="missing-list" id="rentMissingList"></ul>
           </section>
 
           <section class="card" id="rentTaxCard">
@@ -2166,7 +2422,7 @@
                 <span class="cost-net-label">법정 중개보수 상한액</span>
                 <span class="cost-tag" id="feeTag">월세 · 0.4%</span>
               </div>
-              <div class="cost-net-amount"><span id="feeMax">0</span><span class="unit">원</span></div>
+              <div class="cost-net-amount"><span id="feeMax">0</span><span class="unit" id="feeMaxUnit">원</span></div>
               <p class="cost-net-sub" id="feeSub">보증금과 월세를 입력하면 법정 상한액을 바로 계산해 드려요.</p>
             </div>
             <div class="cost-rows">
@@ -2181,7 +2437,7 @@
       </div>
 
       <p class="disclaimer">
-        본 도구는 소득세법(월세 세액공제)과 공인중개사법 시행규칙(주택 중개보수 상한요율)을 바탕으로 한 참고용 자가 계산기이며, 실제 환급액·중개보수는 결정세액, 주택 요건, 지자체 조례와 협의에 따라 달라질 수 있습니다.
+        본 도구는 소득세법(월세 세액공제)과 공인중개사법 시행규칙(주택 중개보수 상한요율)을 바탕으로 한 참고용 자가 계산기이며, 실제 환급액·중개보수는 결정세액, 주택 요건, 지자체 조례와 협의에 따라 달라질 수 있습니다. 모르는 항목을 비워 두고 계산한 금액은 입력된 정보만으로 추정한 참고 범위입니다.
       </p>
     </section>
 
@@ -2351,6 +2607,48 @@
     return ok;
   }
 
+  /* ============ 빈칸 허용: '잘 모르겠어요 / 건너뛰기' 공통 처리 ============ */
+  function clearUnknownIn(rootId) {
+    var root = byId(rootId);
+    if (!root) return;
+    var btns = root.querySelectorAll('.unknown-btn');
+    Array.prototype.forEach.call(btns, function (b) {
+      b.setAttribute('aria-pressed', 'false');
+      b.textContent = '잘 모르겠어요';
+      var f = b.closest ? b.closest('.field') : null;
+      if (f) f.classList.remove('is-unknown');
+    });
+  }
+  (function initUnknownControls() {
+    function setUnknown(btn, on) {
+      var field = btn.closest ? btn.closest('.field') : null;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '건너뜀 ✓' : '잘 모르겠어요';
+      if (field) field.classList.toggle('is-unknown', on);
+    }
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.unknown-btn[data-unknown-for]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-unknown-for');
+      var input = byId(id);
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      if (pressed) { setUnknown(btn, false); return; }
+      if (input) {
+        input.value = '';
+        try { input.dispatchEvent(new Event('input', { bubbles: true })); } catch (err) { /* ignore */ }
+        try { input.dispatchEvent(new Event('change', { bubbles: true })); } catch (err) { /* ignore */ }
+      }
+      setUnknown(btn, true);
+    });
+    function resetFor(el) {
+      if (!el || !el.id) return;
+      var btn = document.querySelector('.unknown-btn[data-unknown-for="' + el.id + '"]');
+      if (btn && btn.getAttribute('aria-pressed') === 'true' && el.value !== '') setUnknown(btn, false);
+    }
+    document.addEventListener('input', function (e) { resetFor(e.target); });
+    document.addEventListener('change', function (e) { resetFor(e.target); });
+  })();
+
   /* ================= 라우터 ================= */
   var calendarRefresh = null;
   var BASE_TITLE = '한톨랩';
@@ -2422,7 +2720,7 @@
   /* ================= 환불 · 위약금 계산기 ================= */
   calendarRefresh = null;
   var refundApi = (function () {
-    var CATS = ['wedding', 'beauty', 'rental', 'sub'];
+    var CATS = ['wedding', 'beauty', 'rental', 'interior', 'sub'];
     var state = {
       cat: 'wedding',
       doc: 'msg',
@@ -2436,7 +2734,7 @@
       if (savedProc === 'small') state.scProc = 'small';
     } catch (err) { /* ignore */ }
 
-    /* 처음에는 예시값 없이 0원 상태로 시작 */
+    /* 처음에는 예시값 없이 빈 상태로 시작 */
     var initial = {
       'w-vendor': '',
       'w-event-date': '',
@@ -2449,13 +2747,22 @@
       'b-used-cnt': '',
       'b-pay-type': 'cash',
       'r-vendor': '',
-      'r-type': 'rental',
       'r-total': '',
       'r-paid': '',
       'r-months': '',
       'r-used': '',
       'r-rate': '',
       'r-pay-type': 'cash',
+      'i-vendor': '',
+      'i-case': 'before',
+      'i-total': '',
+      'i-paid': '',
+      'i-survey': '',
+      'i-rate': '',
+      'i-progress': '',
+      'i-days': '',
+      'i-delay-rate': '',
+      'i-pay-type': 'cash',
       's-vendor': '',
       's-paid': '',
       's-days': '',
@@ -2474,13 +2781,22 @@
       'b-used-cnt': '0',
       'b-pay-type': 'cash',
       'r-vendor': '○○렌탈 (예시)',
-      'r-type': 'rental',
       'r-total': '1200000',
       'r-paid': '300000',
       'r-months': '36',
       'r-used': '5',
       'r-rate': '10',
       'r-pay-type': 'cash',
+      'i-vendor': '○○인테리어 (예시)',
+      'i-case': 'during',
+      'i-total': '30000000',
+      'i-paid': '15000000',
+      'i-survey': '500000',
+      'i-rate': '10',
+      'i-progress': '40',
+      'i-days': '15',
+      'i-delay-rate': '1',
+      'i-pay-type': 'cash',
       's-vendor': '온라인 구독',
       's-paid': '14900',
       's-days': '2',
@@ -2491,22 +2807,17 @@
       'w-fault': false,
       'b-fault': false,
       'r-fault': false,
+      'i-fault': false,
       's-unused': true,
       'sc-electronic': true
     };
     var STEP_TEXT = {
-      wedding: { title: '예식 날짜와 계약금을 알려주세요', hint: '날짜를 비우면 예식 150일 전 기준으로 계산돼요.' },
-      beauty: { title: '결제 금액과 이용 횟수를 알려주세요', hint: '총 약정 횟수와 실제 이용한 횟수를 알려주세요.' },
-      rental: { title: '계약 금액과 이용 기간을 알려주세요', hint: '약정 기간과 이용한 기간을 개월 수로 알려주세요.' },
-      sub: { title: '결제 금액과 경과일을 알려주세요', hint: '결제 후 며칠이 지났는지 알려주세요.' }
+      wedding: { title: '예식 날짜와 계약금을 알려주세요', hint: '날짜를 비우면 예식 150일 전 기준으로 계산돼요. 모르는 항목은 비워 두어도 돼요.' },
+      beauty: { title: '결제 금액과 이용 횟수를 알려주세요', hint: '총 약정 횟수와 실제 이용 횟수를 알려주세요. 모르는 항목은 비워 두어도 돼요.' },
+      rental: { title: '가전렌탈 계약 금액과 기간을 알려주세요', hint: '약정 기간과 이용한 기간을 개월 수로 알려주세요. 모르는 항목은 비워 두어도 돼요.' },
+      interior: { title: '인테리어 공사 상황과 금액을 알려주세요', hint: '상황을 고르고 아는 항목만 입력하세요. 모르는 칸은 비워 두거나 잘 모르겠어요를 누르면 돼요.' },
+      sub: { title: '결제 금액과 경과일을 알려주세요', hint: '결제 후 며칠이 지났는지 알려주세요. 모르는 항목은 비워 두어도 돼요.' }
     };
-    var REQUIRED = {
-      wedding: { ids: ['w-total', 'w-paid'], msg: '총 예식비용과 낸 계약금을 입력해 주세요' },
-      beauty: { ids: ['b-paid', 'b-total-cnt'], msg: '총 결제금액과 총 약정 횟수를 입력해 주세요' },
-      rental: { ids: ['r-total', 'r-paid'], msg: '총 계약금액과 실제 낸 금액을 입력해 주세요' },
-      sub: { ids: ['s-paid'], msg: '결제된 금액을 입력해 주세요' }
-    };
-    var TIP_IDS = { wedding: 'w-tip', beauty: 'b-tip', rental: 'r-tip', sub: 's-tip' };
     var stage = 'intro';
     var step = 1;
 
@@ -2528,36 +2839,58 @@
     function loadInputs() {
       applyMap(initial);
       applyChecks();
+      syncInteriorCase();
       syncSeg();
-      syncTypeLabels();
+      syncChoiceCards();
+      clearUnknownIn('view-refund');
     }
 
     function bindInputs() {
       var nodes = document.querySelectorAll('#view-refund input, #view-refund select');
       Array.prototype.forEach.call(nodes, function (el) {
-        var onChange = function () {
-          if (el.id === 'r-type') syncTypeLabels();
-          render();
-        };
+        var onChange = function () { render(); };
         el.addEventListener('input', onChange);
         el.addEventListener('change', onChange);
       });
     }
 
-    function syncTypeLabels() {
-      var rt = byId('r-type');
-      if (!rt) return;
-      var interior = rt.value === 'interior';
-      var lm = byId('r-months-label'), lu = byId('r-used-label');
-      if (lm) lm.textContent = interior ? '총 공사 기간 (개월)' : '총 약정 기간 (개월)';
-      if (lu) lu.textContent = interior ? '진행한 기간 (개월)' : '이용한 기간 (개월)';
+    function syncInteriorCase() {
+      var key = val('i-case');
+      if (key !== 'before' && key !== 'during' && key !== 'delay') key = 'before';
+      var hid = byId('i-case');
+      if (hid) hid.value = key;
+      var btns = document.querySelectorAll('#refundSteps [data-int-case]');
+      Array.prototype.forEach.call(btns, function (b) {
+        var on = b.getAttribute('data-int-case') === key;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      var blocks = document.querySelectorAll('#refundSteps [data-icase-only]');
+      Array.prototype.forEach.call(blocks, function (n) {
+        var list = (n.getAttribute('data-icase-only') || '').split(/\s+/);
+        n.hidden = list.indexOf(key) === -1;
+      });
+      var hint = byId('i-case-hint');
+      if (hint) {
+        hint.textContent = key === 'before'
+          ? '착공 전 해지 — 실측·설계비 등 실제 쓴 비용만 공제하는 것이 원칙이에요. 소비자 변심이면 계약금의 통상 10% 위약금이 분쟁 포인트예요.'
+          : key === 'during'
+            ? '공사 중 중단·해지 — 진행률(기성고)만큼만 공제하고 미시공분과 위약금을 뺀 금액을 계산해요.'
+            : '완공 지연 — 지체일수 × 계약금액 × 1/1000(통상). 계약서에 약정된 비율이 있으면 그 비율을 입력하세요.';
+      }
+    }
+
+    function setInteriorCase(key) {
+      var hid = byId('i-case');
+      if (hid) hid.value = key;
+      syncInteriorCase();
     }
 
     function syncSeg() {
-      var nodes = document.querySelectorAll('.seg-btn');
+      var nodes = document.querySelectorAll('.seg-btn[data-sc]');
       Array.prototype.forEach.call(nodes, function (b) {
-        var val = b.getAttribute('data-sc') === 'small' ? 'small' : 'order';
-        var on = val === state.scProc;
+        var v = b.getAttribute('data-sc') === 'small' ? 'small' : 'order';
+        var on = v === state.scProc;
         b.classList.toggle('active', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
@@ -2585,6 +2918,7 @@
         var show = n.getAttribute('data-rfields') === state.cat && n.getAttribute('data-rstep-f') === String(step);
         n.hidden = !show;
       });
+      if (state.cat === 'interior') syncInteriorCase();
       var text = STEP_TEXT[state.cat] || STEP_TEXT.wedding;
       var t = byId('refundStep2Title'), h = byId('refundStep2Hint');
       if (t) t.textContent = text.title;
@@ -2613,22 +2947,7 @@
       try { window.scrollTo(0, 0); } catch (err) { /* ignore */ }
     }
 
-    function validateStep2() {
-      var req = REQUIRED[state.cat] || REQUIRED.wedding;
-      for (var i = 0; i < req.ids.length; i++) {
-        var id = req.ids[i];
-        if (num(id) <= 0) {
-          showToast(req.msg);
-          var el = byId(id);
-          if (el && el.focus) { try { el.focus(); } catch (err) { /* ignore */ } }
-          return false;
-        }
-      }
-      return true;
-    }
-
     function runCalc() {
-      if (!validateStep2()) { goStep(2); return; }
       playLoading(function () {
         render();
         setStage('result');
@@ -2638,7 +2957,8 @@
     function resetAll() {
       applyMap(initial);
       applyChecks();
-      syncTypeLabels();
+      clearUnknownIn('view-refund');
+      syncInteriorCase();
       render();
       setStage('intro');
     }
@@ -2647,22 +2967,25 @@
     function num(id) { return Number(val(id)) || 0; }
     function checked(id) { var el = byId(id); return !!(el && el.checked); }
     function vendorOf(id, fallback) { return (val(id) || '').trim() || fallback; }
+    function hasVal(id) { return String(val(id)).trim() !== ''; }
 
+    /* ---- ① 예식장 · 웨딩 ---- */
     function calcWedding() {
       var vendor = vendorOf('w-vendor', '해당 업체');
-      var eDate = new Date(val('w-event-date'));
-      var cDate = new Date(val('w-cancel-date'));
-      var total = num('w-total');
-      var paid = num('w-paid');
+      var eStr = val('w-event-date'), cStr = val('w-cancel-date');
+      var total = Math.max(0, num('w-total'));
+      var paid = Math.max(0, num('w-paid'));
+      var hasPaid = paid > 0, hasTotal = total > 0;
+      var eDate = new Date(eStr), cDate = new Date(cStr);
+      var hasDates = !!(eStr && cStr && !isNaN(eDate) && !isNaN(cDate) && eDate >= cDate);
       var fault = checked('w-fault');
+      var missing = [];
+      if (!hasPaid) missing.push({ label: '낸 계약금', where: '계약금 영수증이나 계좌이체 내역에서 확인해요', for: 'w-paid' });
+      if (!hasDates) missing.push({ label: '예식 예정일 · 취소 통보일', where: '계약서와 카톡 취소 통보 기록에서 확인해요', for: 'w-event-date' });
+      if (!hasTotal) missing.push({ label: '총 예식비용', where: '계약서의 총 계약금액 칸에서 확인해요', for: 'w-total' });
 
-      var diffDays = 150;
-      if (!isNaN(eDate) && !isNaN(cDate)) {
-        diffDays = Math.round((eDate - cDate) / (1000 * 60 * 60 * 24));
-      }
-
-      var rate = 0;
-      var ruleName = '예식 150일 전 이상';
+      var diffDays = hasDates ? Math.round((eDate - cDate) / 86400000) : 150;
+      var rate = 0, ruleName = '예식 150일 전 이상';
       if (!fault) {
         if (diffDays >= 150) { rate = 0; ruleName = '예식 150일 전 이상'; }
         else if (diffDays >= 90) { rate = 0.10; ruleName = '149~90일 전 (계약금 한도 확인 필요)'; }
@@ -2673,51 +2996,141 @@
         ruleName = '업체 귀책·약관 근거 없음';
       }
 
-      var penalty = fault ? 0 : (diffDays >= 150 ? 0 : Math.min(paid, total * rate));
-      var refund = Math.max(0, paid - penalty);
+      var amount = null, range = null, penalty = 0, badge = '', sub = '';
+      var pct = Math.round(rate * 100);
+      if (!hasPaid) {
+        badge = '계약금 확인 필요';
+        sub = '낸 계약금만 확인되면 예상 환급액을 바로 계산할 수 있어요. 비워 둔 항목은 결과 아래 체크리스트에서 확인해요.';
+      } else if (fault) {
+        amount = paid; penalty = 0; badge = '위약금 면제';
+        sub = '업체 귀책이거나 계약서에 위약금 구간이 없으면 낸 계약금 전액 반환을 요구할 수 있어요.';
+      } else if (!hasDates) {
+        amount = paid; badge = '날짜 확인 필요';
+        var low = hasTotal ? Math.max(0, paid - Math.min(paid, total * 0.35)) : 0;
+        range = [low, paid];
+        sub = '취소 시점을 몰라 예식 150일 전(전액 환급)으로 추정했어요. 실제 구간에 따라 ' + fmtNum(low) + '원~' + fmtNum(paid) + '원이에요.';
+      } else if (rate === 0) {
+        amount = paid; badge = 'D-' + diffDays + ' · 전액 환급';
+        sub = '공정위 예식업 기준(' + ruleName + ')을 적용한 예상 반환액이에요.';
+      } else if (hasTotal) {
+        penalty = Math.round(Math.min(paid, total * rate));
+        amount = Math.max(0, paid - penalty);
+        badge = 'D-' + diffDays + ' · 위약금 ' + pct + '%';
+        sub = '공정위 예식업 기준(' + ruleName + ')을 적용한 예상 반환액이에요.';
+      } else {
+        penalty = Math.round(paid * rate);
+        amount = Math.max(0, paid - penalty);
+        range = [0, amount];
+        badge = 'D-' + diffDays + ' · 계약금 기준 추정';
+        sub = '총 예식비용을 몰라 낸 계약금 기준으로 위약금 ' + pct + '%만 반영했어요. 실제 총 예식비용이 크면 위약금이 늘어 0원까지 줄 수 있어요.';
+      }
 
-      byId('heroBadge').textContent = diffDays >= 0 ? 'D-' + diffDays : '예식일 경과';
-      byId('heroAmount').textContent = fmtNum(refund);
-      byId('heroSub').textContent = fault
-        ? '계약서에 명시된 위약금 구간이 없거나 업체 귀책이라면 계약금 전액 반환을 요구할 수 있어요.'
-        : '공정위 예식업 기준(' + ruleName + ')을 적용한 예상 반환액이에요.';
-      byId('statPaid').textContent = fmtNum(paid) + '원';
-      byId('statUsed').textContent = '0원';
-      byId('statPenalty').textContent = fmtNum(penalty) + '원';
+      var tip = '';
+      if (fault || (hasDates && rate === 0)) {
+        tip = '<span class="tip-tag good">전액 환급 유리</span> 예식 <b>' + diffDays + '일 전</b> 취소' + (fault ? '·업체 귀책' : '') + '은 공정위 기준상 계약금 전액 환급 구간이에요. 업체가 계약서에 없는 자체 구간을 주장해도 계약서 문구가 우선해요.';
+      } else if (!hasDates) {
+        tip = '<span class="tip-tag warn">취소 시점 확인</span> 위약금 구간은 취소 통보일이 예식일로부터 며칠 전인지에 따라 달라져요. 카톡·문자로 취소를 통보한 날짜와 캡처를 남겨 두세요.';
+      } else {
+        tip = '<span class="tip-tag warn">구간 확인</span> ' + ruleName + ' 기준이에요. 149~90일 전 취소는 계약서상 위약금 조항과 공정위 기준 중 소비자에게 유리한 기준을 따져보세요.';
+      }
 
-      byId('w-tip').innerHTML = diffDays >= 150 || fault
-        ? '<span class="tip-tag good">전액 환급 유리</span> 예식 <b>' + diffDays + '일 전</b> 취소는 공정위 기준상 계약금 전액 환급 구간입니다. 업체가 계약서에 없는 자체 구간을 주장해도 계약서 문구가 우선합니다.'
-        : '<span class="tip-tag warn">구간 확인</span> 149~90일 전 취소는 계약서상 위약금 조항과 공정위 기준(계약금 환급 또는 총비용 10% 비교) 중 소비자에게 유리한 기준을 따져보세요.';
+      var amtText = amount === null ? null : fmtNum(amount);
+      var eLabel = hasDates ? eStr : '예식 예정일';
+      var eLine = hasDates ? eStr + ' 예식 예정이던 계약자입니다.' : '계약한 예식 건의 계약자입니다.';
+      var cLine = hasDates
+        ? cStr + ' 자로 계약 해지를 요청드렸으며(예식 ' + diffDays + '일 전), '
+        : '예식 계약 해지를 요청드리며, ';
+      var msg;
+      if (amtText === null) {
+        msg = '안녕하세요, ' + vendor + ' 담당자님.\n' + eLine + '\n\n' + cLine + '기지급한 계약금의 반환을 요청드립니다.\n처리 일정을 회신해 주시면 감사하겠습니다.';
+      } else if (fault || (hasDates && rate === 0)) {
+        msg = '안녕하세요, ' + vendor + ' 담당자님.\n' + eLine + '\n\n' + cLine + '소비자분쟁해결기준 및 계약서 약관상 위약금 공제 없이 기지급한 계약금 ' + amtText + '원 전액 반환 대상에 해당합니다.\n\n불필요한 분쟁 없이 아래 계좌로 반환 처리 부탁드리며, 처리 일정을 회신해 주시면 감사하겠습니다.';
+      } else {
+        msg = '안녕하세요, ' + vendor + ' 담당자님.\n' + eLine + '\n\n' + cLine + '계약서 기준상 위약금 ' + fmtNum(penalty) + '원을 공제한 ' + amtText + '원의 반환을 요청드립니다.\n\n불필요한 분쟁 없이 아래 계좌로 반환 처리 부탁드리며, 처리 일정을 회신해 주시면 감사하겠습니다.';
+      }
 
-      var cStr = val('w-cancel-date') || '취소 통보일';
-      var eStr = val('w-event-date') || '예식 예정일';
+      var notice = '[내용증명 초안]\n\n수신인: ' + vendor + ' 대표 귀하\n발신인: (성명 / 연락처 입력)\n제목: 예식 계약 해지에 따른 계약금 반환 청구의 건\n\n1. 계약 및 해지 경위\n발신인은 귀사와 ' + eLabel + ' 예식 진행을 위해 계약금 ' + (hasPaid ? fmtNum(paid) + '원' : '을') + ' 지급하였으며, ' + (hasDates ? cStr + '(예식 ' + diffDays + '일 전) ' : '') + '계약 해지 의사를 명확히 통보하였습니다.\n\n2. 반환 청구 근거 및 금액\n'
+        + (amtText === null
+          ? '공정거래위원회 소비자분쟁해결기준(예식업) 및 당사자 간 계약서에 따라 기지급한 계약금의 반환을 청구합니다.'
+          : '공정거래위원회 소비자분쟁해결기준(예식업) 및 당사자 간 체결한 계약서에 따라 위약금 ' + fmtNum(penalty) + '원을 공제한 ' + amtText + '원을 반환할 의무가 있습니다.')
+        + '\n\n3. 요청 사항\n본 서면 수령일로부터 7일 이내에 아래 계좌로 ' + (amtText === null ? '청구 금액을' : '금 ' + amtText + '원을') + ' 반환하여 주시기 바라며, 기한 내 미반환 시 한국소비자원 피해구제 및 소액심판 등 법적 절차를 진행할 예정임을 알려드립니다.\n\n반환 계좌: (은행명 / 계좌번호 / 예금주)';
 
-      var msg = '안녕하세요, ' + vendor + ' 담당자님.\n' + eStr + ' 예식 예정이던 계약자입니다.\n\n' + cStr + ' 자로 계약 해지를 요청드렸으며(예식 ' + diffDays + '일 전), 소비자분쟁해결기준 및 계약서 약관상 위약금 공제 없이 기지급한 계약금 ' + fmtNum(refund) + '원 전액 반환 대상에 해당합니다.\n\n불필요한 분쟁 없이 아래 계좌로 반환 처리 부탁드리며, 처리 일정을 회신해 주시면 감사하겠습니다.';
-
-      var notice = '[내용증명 초안]\n\n수신인: ' + vendor + ' 대표 귀하\n발신인: (성명 / 연락처 입력)\n제목: 예식 계약 해지에 따른 계약금 반환 청구의 건\n\n1. 계약 및 해지 경위\n발신인은 귀사와 ' + eStr + ' 예식 진행을 위해 계약금 ' + fmtNum(paid) + '원을 지급하였으나, ' + cStr + '(예식 ' + diffDays + '일 전) 계약 해지 의사를 명확히 통보하였습니다.\n\n2. 반환 청구 근거 및 금액\n공정거래위원회 소비자분쟁해결기준(예식업) 및 당사자 간 체결한 계약서에 따르면 본 건은 위약금 발생 사유에 해당하지 아니하므로, 기지급한 계약금 ' + fmtNum(refund) + '원 전액을 반환할 의무가 있습니다.\n\n3. 요청 사항\n본 서면 수령일로부터 7일 이내에 아래 계좌로 금 ' + fmtNum(refund) + '원을 반환하여 주시기 바라며, 기한 내 미반환 시 한국소비자원 피해구제 및 소액심판 등 법적 절차를 진행할 예정임을 알려드립니다.\n\n반환 계좌: (은행명 / 계좌번호 / 예금주)';
-
-      return { msg: msg, notice: notice };
+      return {
+        heroLabel: '예상 돌려받을 금액',
+        amount: amount,
+        badge: badge,
+        sub: sub,
+        range: range,
+        stats: [
+          ['이미 낸 돈', hasPaid ? fmtNum(paid) + '원' : '—'],
+          ['공제·이용분', '0원'],
+          ['위약금', hasPaid ? fmtNum(penalty) + '원' : '—']
+        ],
+        tip: tip,
+        msg: msg,
+        notice: notice,
+        missing: missing
+      };
     }
 
+    /* ---- ② 피부 · 헬스 · 필라테스 ---- */
     function calcBeauty() {
       var vendor = vendorOf('b-vendor', '해당 업체');
-      var paid = num('b-paid');
-      var totalCnt = Math.max(1, num('b-total-cnt') || 1);
-      var usedCnt = Math.max(0, Math.min(totalCnt, num('b-used-cnt')));
+      var paid = Math.max(0, num('b-paid'));
+      var hasPaid = paid > 0;
+      var totalCnt = Math.max(0, Math.floor(num('b-total-cnt')));
+      var hasTotal = totalCnt > 0;
+      var hasUsed = hasVal('b-used-cnt');
+      var used = Math.max(0, Math.floor(num('b-used-cnt')));
       var payType = val('b-pay-type');
       var fault = checked('b-fault');
+      var missing = [];
 
-      var unitPrice = paid / totalCnt;
-      var usedAmt = unitPrice * usedCnt;
-      var penalty = fault ? 0 : paid * 0.10;
-      var refund = Math.max(0, paid - usedAmt - penalty);
+      if (!hasPaid) missing.push({ label: '총 결제금액', where: '결제 영수증·카드 명세서·계좌이체 내역에서 확인해요', for: 'b-paid' });
+      if (!hasUsed) missing.push({ label: '실제 이용 횟수', where: '출석·예약 기록이나 카톡 예약 내역에서 확인해요', for: 'b-used-cnt' });
+      if (!hasTotal && (!hasUsed || used > 0)) missing.push({ label: '총 약정 횟수', where: '계약서·이용권에 적힌 총 횟수에서 확인해요', for: 'b-total-cnt' });
 
-      byId('heroBadge').textContent = fault ? '위약금 면제' : '위약금 10%';
-      byId('heroAmount').textContent = fmtNum(refund);
-      byId('heroSub').textContent = '1회당 단가 ' + fmtNum(unitPrice) + '원 기준, 이용분과 위약금을 뺀 예상 환급액이에요.';
-      byId('statPaid').textContent = fmtNum(paid) + '원';
-      byId('statUsed').textContent = fmtNum(usedAmt) + '원';
-      byId('statPenalty').textContent = fmtNum(penalty) + '원';
+      var penalty = fault ? 0 : Math.round(paid * 0.10);
+      var usedAmt = 0, amount = null, range = null, badge = '', sub = '', unitPrice = 0;
+      var ratioKnown = false;
+
+      if (hasPaid) {
+        if (hasUsed && used === 0) { usedAmt = 0; ratioKnown = true; }
+        else if (hasUsed && hasTotal) {
+          var u = Math.min(totalCnt, used);
+          usedAmt = Math.round(paid * (u / totalCnt));
+          unitPrice = paid / totalCnt;
+          ratioKnown = true;
+        }
+      }
+
+      if (!hasPaid) {
+        badge = '금액 확인 필요';
+        sub = '총 결제금액만 확인되면 예상 환급액을 계산할 수 있어요. 비워 둔 항목은 결과 아래 체크리스트에서 확인해요.';
+      } else if (ratioKnown) {
+        amount = Math.max(0, paid - usedAmt - penalty);
+        if (fault) {
+          badge = '위약금 면제';
+          sub = hasTotal && hasUsed
+            ? '1회당 단가 ' + fmtNum(unitPrice) + '원 기준, 이용분을 뺀 예상 환급액이에요(업체 귀책으로 위약금 면제).'
+            : '이용 전(0회) 기준, 낸 금액 전액을 돌려받을 수 있어요(업체 귀책으로 위약금 면제).';
+        } else {
+          badge = hasUsed && used === 0 ? '이용 전 · 위약금 10%' : '위약금 10%';
+          sub = hasTotal && hasUsed
+            ? '1회당 단가 ' + fmtNum(unitPrice) + '원 기준, 이용분과 위약금을 뺀 예상 환급액이에요.'
+            : '이용 전(0회) 기준, 위약금을 뺀 예상 환급액이에요.';
+        }
+      } else if (hasUsed && used > 0 && !hasTotal) {
+        amount = null;
+        range = [0, Math.max(0, paid - penalty)];
+        badge = '약정 횟수 확인 필요';
+        sub = '총 약정 횟수를 몰라 환급액을 하나로 정할 수 없어요. 약정 횟수에 따라 ' + fmtNum(range[0]) + '원~' + fmtNum(range[1]) + '원 사이로 계산돼요.';
+      } else {
+        amount = Math.max(0, paid - penalty);
+        range = [0, amount];
+        badge = '이용 횟수 확인 필요';
+        sub = '이용 횟수를 몰라 아직 이용 전(0회)으로 보고 계산했어요. 이용한 적이 있다면 0원~' + fmtNum(amount) + '원 사이로 달라져요.';
+      }
 
       var tip = '';
       if (payType === 'cash') {
@@ -2727,108 +3140,366 @@
       } else {
         tip = '<span class="tip-tag good">카드 취소 요청</span> 방문판매법상 계속거래에 해당해 언제든 중도해지가 가능하며, \'할인 전 정가\'가 아닌 실제 결제단가 기준 정산이 원칙입니다.';
       }
-      byId('b-tip').innerHTML = tip;
 
-      var msg = '안녕하세요, ' + vendor + ' 담당자님.\n결제금액 ' + fmtNum(paid) + '원(' + totalCnt + '회 중 ' + usedCnt + '회 이용)에 대해 중도해지 및 환불 요청드립니다.\n\n방문판매법 및 소비자분쟁해결기준에 따라 이용 금액(' + fmtNum(usedAmt) + '원)' + (fault ? '' : '과 위약금 10%(' + fmtNum(penalty) + '원)') + '를 제외한 잔액 ' + fmtNum(refund) + '원 반환을 요청드립니다.\n확인 후 처리 일정 회신 부탁드립니다.';
+      var usePhrase = '';
+      if (hasTotal && hasUsed) usePhrase = '(' + totalCnt + '회 중 ' + Math.min(totalCnt, used) + '회 이용)';
+      else if (hasTotal) usePhrase = '(' + totalCnt + '회 약정)';
+      else if (hasUsed) usePhrase = '(' + used + '회 이용)';
 
-      var notice = '[내용증명 초안]\n\n수신인: ' + vendor + ' 대표 귀하\n발신인: (성명 / 연락처 입력)\n제목: 계속거래 계약 중도해지 및 잔여 대금 반환 청구의 건\n\n1. 계약 내용\n발신인은 귀사에 금 ' + fmtNum(paid) + '원(총 ' + totalCnt + '회)을 결제하고 현재까지 ' + usedCnt + '회를 이용하였습니다.\n\n2. 해지 및 정산 금액\n방문판매 등에 관한 법률 제31조에 따라 계약을 중도 해지하며, 소비자분쟁해결기준에 따른 정산 내역은 아래와 같습니다.\n- 기지급 금액: ' + fmtNum(paid) + '원\n- 이용분 공제(' + usedCnt + '회): ' + fmtNum(usedAmt) + '원\n- 위약금: ' + fmtNum(penalty) + '원\n- 반환 청구액: ' + fmtNum(refund) + '원\n\n3. 요청 사항\n수령일로부터 7일 이내에 금 ' + fmtNum(refund) + '원을 아래 계좌로 반환하여 주시기 바랍니다.\n\n반환 계좌: (은행명 / 계좌번호 / 예금주)';
+      var amtText = amount === null ? null : fmtNum(amount);
+      var msg, notice;
+      if (amtText === null) {
+        msg = '안녕하세요, ' + vendor + ' 담당자님.\n결제금액 ' + (hasPaid ? fmtNum(paid) + '원' : '') + usePhrase + '에 대해 중도해지 및 환불 요청드립니다.\n\n방문판매법 및 소비자분쟁해결기준에 따른 정산 내역을 확인해 잔액 반환을 요청드립니다.\n확인 후 처리 일정 회신 부탁드립니다.';
+      } else {
+        msg = '안녕하세요, ' + vendor + ' 담당자님.\n결제금액 ' + fmtNum(paid) + '원' + usePhrase + '에 대해 중도해지 및 환불 요청드립니다.\n\n방문판매법 및 소비자분쟁해결기준에 따라 이용 금액(' + fmtNum(usedAmt) + '원)' + (fault ? '' : '과 위약금 10%(' + fmtNum(penalty) + '원)') + '를 제외한 잔액 ' + amtText + '원 반환을 요청드립니다.\n확인 후 처리 일정 회신 부탁드립니다.';
+      }
 
-      return { msg: msg, notice: notice };
+      notice = '[내용증명 초안]\n\n수신인: ' + vendor + ' 대표 귀하\n발신인: (성명 / 연락처 입력)\n제목: 계속거래 계약 중도해지 및 잔여 대금 반환 청구의 건\n\n1. 계약 내용\n발신인은 귀사에 금 ' + (hasPaid ? fmtNum(paid) + '원' : '(금액)') + (hasTotal ? '(총 ' + totalCnt + '회)' : '') + '을 결제하고 현재까지 ' + (hasUsed ? used + '회' : '(횟수 확인 중)') + '를 이용하였습니다.\n\n2. 해지 및 정산 금액\n방문판매 등에 관한 법률 제31조에 따라 계약을 중도 해지하며, 소비자분쟁해결기준에 따른 정산 내역은 아래와 같습니다.\n- 기지급 금액: ' + (hasPaid ? fmtNum(paid) + '원' : '(금액)') + '\n- 이용분 공제: ' + fmtNum(usedAmt) + '원\n- 위약금: ' + fmtNum(penalty) + '원\n- 반환 청구액: ' + (amtText === null ? '(정산 후 확정)' : amtText + '원') + '\n\n3. 요청 사항\n수령일로부터 7일 이내에 ' + (amtText === null ? '반환할 금액을 정산하여' : '금 ' + amtText + '원을') + ' 아래 계좌로 반환하여 주시기 바랍니다.\n\n반환 계좌: (은행명 / 계좌번호 / 예금주)';
+
+      return {
+        heroLabel: '예상 돌려받을 금액',
+        amount: amount,
+        badge: badge,
+        sub: sub,
+        range: range,
+        stats: [
+          ['이미 낸 돈', hasPaid ? fmtNum(paid) + '원' : '—'],
+          ['공제·이용분', hasPaid ? fmtNum(usedAmt) + '원' : '—'],
+          ['위약금', hasPaid ? fmtNum(penalty) + '원' : '—']
+        ],
+        tip: tip,
+        msg: msg,
+        notice: notice,
+        missing: missing
+      };
     }
 
+    /* ---- ③ 가전렌탈 ---- */
     function calcRental() {
       var vendor = vendorOf('r-vendor', '해당 업체');
-      var type = val('r-type') === 'interior' ? 'interior' : 'rental';
-      var typeLabel = type === 'interior' ? '인테리어 공사' : '가전렌탈';
       var total = Math.max(0, num('r-total'));
       var paid = Math.max(0, num('r-paid'));
-      var months = Math.max(1, num('r-months') || 1);
-      var usedMonths = Math.max(0, Math.min(months, num('r-used')));
+      var hasPaid = paid > 0, hasTotal = total > 0;
+      var months = Math.floor(num('r-months'));
+      var hasMonths = months > 0;
+      var hasUsed = hasVal('r-used');
+      var used = Math.max(0, Math.floor(num('r-used')));
+      var hasRate = hasVal('r-rate');
       var rate = Math.max(0, Math.min(100, num('r-rate')));
       var payType = val('r-pay-type');
       var fault = checked('r-fault');
+      var missing = [];
 
-      var usedAmt = Math.min(paid, total * (usedMonths / months));
-      var remain = Math.max(0, paid - usedAmt);
-      var penalty = fault ? 0 : remain * (rate / 100);
-      if (type === 'interior' && usedMonths === 0) penalty = 0;
-      var refund = Math.max(0, paid - usedAmt - penalty);
+      if (!hasPaid) missing.push({ label: '실제 낸 금액', where: '계좌이체 내역·카드 명세서에서 확인해요', for: 'r-paid' });
+      if (!hasMonths && used > 0) missing.push({ label: '총 약정 기간(개월)', where: '계약서의 약정 기간 칸에서 확인해요', for: 'r-months' });
+      if (!hasUsed) missing.push({ label: '이용한 기간(개월)', where: '설치일·개통일과 오늘 날짜로 계산해요', for: 'r-used' });
+      if (!hasTotal && used > 0) missing.push({ label: '총 계약금액', where: '계약서의 총 계약금액 칸에서 확인해요', for: 'r-total' });
+      if (!hasRate && !fault) missing.push({ label: '계약서 위약금률(%)', where: '계약서 해지·위약금 조항에서 확인해요 (없으면 0%)', for: 'r-rate' });
 
-      if (fault) {
-        byId('heroBadge').textContent = '위약금 면제';
-      } else if (type === 'interior' && usedMonths === 0) {
-        byId('heroBadge').textContent = '착공 전 · 전액';
+      var amount = null, range = null, usedAmt = 0, penalty = 0, badge = '', sub = '', tip = '';
+      var ratio = null;
+      if (hasUsed && used === 0) ratio = 0;
+      else if (hasUsed && hasMonths) ratio = Math.min(1, used / months);
+      else if (hasMonths && !hasUsed) ratio = 0;
+      else if (!hasMonths && !hasUsed) ratio = 0;
+
+      if (!hasPaid) {
+        badge = '금액 확인 필요';
+        sub = '실제 낸 금액만 확인되면 예상 환불액을 계산할 수 있어요. 비워 둔 항목은 결과 아래 체크리스트에서 확인해요.';
+      } else if (ratio === null) {
+        badge = '약정 기간 확인 필요';
+        range = [0, paid];
+        sub = '총 약정 기간을 몰라 남은 기간 비율을 계산할 수 없어요. 약정 기간을 확인하면 정확한 환불액을 알 수 있어요.';
       } else {
-        byId('heroBadge').textContent = '위약금 ' + rate + '%';
+        var base = hasTotal ? total : paid;
+        usedAmt = Math.min(paid, Math.round(base * ratio));
+        var remain = Math.max(0, paid - usedAmt);
+        penalty = fault ? 0 : Math.round(remain * (rate / 100));
+        amount = Math.max(0, paid - usedAmt - penalty);
+        var assumptions = [];
+        if (!hasTotal && ratio > 0) assumptions.push('총 계약금액을 몰라 낸 금액과 같다고 보고 계산했어요(최대치)');
+        if (!hasUsed) assumptions.push('이용 기간을 몰라 아직 이용 전(0개월)으로 보고 계산했어요');
+        if (!hasRate && !fault) assumptions.push('계약서 위약금률을 몰라 0%로 두었어요');
+        if (assumptions.length) {
+          range = [0, amount];
+          badge = !hasUsed ? '이용 기간 확인 필요' : (!hasRate && !fault ? '위약금률 확인 필요' : '총 계약금액 확인 필요');
+          sub = assumptions.join('. ') + '. 확인하면 범위(' + fmtNum(range[0]) + '원~' + fmtNum(range[1]) + '원)가 좁혀져요.';
+        } else if (fault) {
+          badge = '위약금 면제';
+          sub = '약정 ' + months + '개월 중 ' + used + '개월 이용분(' + fmtNum(usedAmt) + '원)을 공제한 예상 환불액이에요.';
+        } else {
+          badge = '위약금 ' + rate + '%';
+          sub = '약정 ' + months + '개월 중 ' + used + '개월 이용분(' + fmtNum(usedAmt) + '원)을 공제한 예상 환불액이에요.';
+        }
       }
-      byId('heroAmount').textContent = fmtNum(refund);
-      byId('heroSub').textContent = type === 'interior'
-        ? (usedMonths === 0
-          ? '착공 전 해지라면 공정위 소비자분쟁해결기준상 계약금 전액 환급이 원칙이에요.'
-          : '진행한 공정만큼 공제하고 계약서 위약금 조항을 반영한 예상 반환액이에요.')
-        : '약정 ' + months + '개월 중 ' + usedMonths + '개월 이용분을 공제한 예상 환불액이에요.';
-      byId('statPaid').textContent = fmtNum(paid) + '원';
-      byId('statUsed').textContent = fmtNum(usedAmt) + '원';
-      byId('statPenalty').textContent = fmtNum(penalty) + '원';
 
-      var tip = '';
-      if (type === 'interior') {
-        tip = usedMonths === 0
-          ? '<span class="tip-tag good">착공 전 해지</span> 공사 착공 전에는 계약금 전액 반환을 요청할 수 있어요. 업체가 자체 위약금을 주장해도 공정위 기준과 계약서 조항 중 소비자에게 유리한 기준을 따져보세요.'
-          : '<span class="tip-tag warn">공정별 정산</span> 이미 진행된 공사는 실제 공정에 해당하는 대금만 공제하는 것이 원칙이에요. 진행 공정표와 사진을 요구해 두면 분쟁에 유리해요.';
-      } else {
-        tip = '<span class="tip-tag good">방문판매법 계속거래</span> 가전렌탈 같은 계속거래는 언제든지 중도해지할 수 있고, 위약금은 업체의 <b>실제 손해</b>를 넘을 수 없어요. 계약서 위약금률이 과도하면 조정을 요청하세요.';
-      }
+      tip = '<span class="tip-tag good">방문판매법 계속거래</span> 가전렌탈 같은 계속거래는 언제든지 중도해지할 수 있고, 위약금은 업체의 <b>실제 손해</b>를 넘을 수 없어요. 계약서 위약금률이 과도하면 조정을 요청하세요.';
       if (payType === 'install') {
         tip += '<br><span class="tip-tag good">할부항변권</span> 20만 원 이상 3개월 이상 할부라면 카드사에 할부항변권을 행사해 잔여 할부금을 막을 수 있어요.';
       } else if (payType === 'cash') {
         tip += '<br><span class="tip-tag warn">현금영수증</span> 현금·계좌이체 결제분은 입금 내역과 현금영수증을 함께 챙겨 두세요.';
       }
-      byId('r-tip').innerHTML = tip;
 
-      var msg = '안녕하세요, ' + vendor + ' 담당자님.\n' + typeLabel + ' 계약(' + fmtNum(total) + '원, 총 ' + months + '개월 중 ' + usedMonths + '개월 진행)에 대해 중도해지 및 정산을 요청드립니다.\n\n방문판매 등에 관한 법률에 따라 계속거래는 언제든지 해지할 수 있고, 위약금은 실제 손해를 넘을 수 없습니다. 이용·진행분 ' + fmtNum(usedAmt) + '원' + (fault ? '' : '과 위약금 ' + fmtNum(penalty) + '원') + '을 공제한 ' + fmtNum(refund) + '원의 반환을 요청드립니다.\n확인 후 처리 일정을 회신해 주시면 감사하겠습니다.';
-
-      var notice = '[내용증명 초안]\n\n수신인: ' + vendor + ' 대표 귀하\n발신인: (성명 / 연락처 입력)\n제목: ' + typeLabel + ' 계약 중도해지 및 잔여 대금 반환 청구의 건\n\n1. 계약 내용\n발신인은 귀사와 ' + typeLabel + ' 계약(총 ' + fmtNum(total) + '원, 약정 ' + months + '개월)을 체결하고 금 ' + fmtNum(paid) + '원을 지급하였으며, 현재까지 ' + usedMonths + '개월분이 진행되었습니다.\n\n2. 해지 및 정산 금액\n방문판매 등에 관한 법률 제31조에 따라 계약을 중도 해지하며, 소비자분쟁해결기준에 따른 정산 내역은 아래와 같습니다.\n- 기지급 금액: ' + fmtNum(paid) + '원\n- 이용·진행분 공제: ' + fmtNum(usedAmt) + '원\n- 위약금: ' + fmtNum(penalty) + '원\n- 반환 청구액: ' + fmtNum(refund) + '원\n\n3. 요청 사항\n수령일로부터 7일 이내에 금 ' + fmtNum(refund) + '원을 아래 계좌로 반환하여 주시기 바랍니다.\n\n반환 계좌: (은행명 / 계좌번호 / 예금주)';
-
-      return { msg: msg, notice: notice };
-    }
-
-    function calcSub() {
-      var vendor = vendorOf('s-vendor', '해당 서비스');
-      var paid = num('s-paid');
-      var days = Math.max(0, num('s-days'));
-      var cycle = Math.max(1, num('s-cycle') || 30);
-      var unused = checked('s-unused');
-
-      var usedAmt = 0;
-      var refund = paid;
-      if (unused && days <= 7) {
-        usedAmt = 0;
-        refund = paid;
-        byId('heroBadge').textContent = '7일 이내 전액';
+      var amtText = amount === null ? null : fmtNum(amount);
+      var monthsTxt = hasMonths ? months : '?';
+      var usedTxt = hasUsed ? used : '?';
+      var msg, notice;
+      if (amtText === null) {
+        msg = '안녕하세요, ' + vendor + ' 담당자님.\n가전렌탈 계약의 중도해지 및 정산을 요청드립니다.\n\n방문판매 등에 관한 법률에 따라 계속거래는 언제든지 해지할 수 있고, 위약금은 실제 손해를 넘을 수 없습니다. 이용·진행분을 공제한 잔액의 반환을 요청드립니다.\n확인 후 처리 일정을 회신해 주시면 감사하겠습니다.';
       } else {
-        usedAmt = Math.min(paid, (paid / cycle) * days);
-        refund = Math.max(0, paid - usedAmt);
-        byId('heroBadge').textContent = '일할 정산';
+        msg = '안녕하세요, ' + vendor + ' 담당자님.\n가전렌탈 계약(' + (hasTotal ? fmtNum(total) + '원, ' : '') + '총 ' + monthsTxt + '개월 중 ' + usedTxt + '개월 진행)에 대해 중도해지 및 정산을 요청드립니다.\n\n방문판매 등에 관한 법률에 따라 계속거래는 언제든지 해지할 수 있고, 위약금은 실제 손해를 넘을 수 없습니다. 이용·진행분 ' + fmtNum(usedAmt) + '원' + (fault ? '' : '과 위약금 ' + fmtNum(penalty) + '원') + '을 공제한 ' + amtText + '원의 반환을 요청드립니다.\n확인 후 처리 일정을 회신해 주시면 감사하겠습니다.';
       }
 
-      byId('heroAmount').textContent = fmtNum(refund);
-      byId('heroSub').textContent = unused && days <= 7
-        ? '결제 후 7일 이내 미이용 상태는 전자상거래법상 전액 청약철회 대상이에요.'
-        : '경과 ' + days + '일분을 뺀 잔여 기간 기준 예상 환불액이에요.';
-      byId('statPaid').textContent = fmtNum(paid) + '원';
-      byId('statUsed').textContent = fmtNum(usedAmt) + '원';
-      byId('statPenalty').textContent = '0원';
+      notice = '[내용증명 초안]\n\n수신인: ' + vendor + ' 대표 귀하\n발신인: (성명 / 연락처 입력)\n제목: 가전렌탈 계약 중도해지 및 잔여 대금 반환 청구의 건\n\n1. 계약 내용\n발신인은 귀사와 가전렌탈 계약(총 ' + (hasTotal ? fmtNum(total) + '원' : '(금액)') + ', 약정 ' + monthsTxt + '개월)을 체결하고 금 ' + (hasPaid ? fmtNum(paid) + '원' : '(금액)') + '을 지급하였으며, 현재까지 ' + usedTxt + '개월분이 진행되었습니다.\n\n2. 해지 및 정산 금액\n방문판매 등에 관한 법률 제31조에 따라 계약을 중도 해지하며, 소비자분쟁해결기준에 따른 정산 내역은 아래와 같습니다.\n- 기지급 금액: ' + (hasPaid ? fmtNum(paid) + '원' : '(금액)') + '\n- 이용·진행분 공제: ' + fmtNum(usedAmt) + '원\n- 위약금: ' + fmtNum(penalty) + '원\n- 반환 청구액: ' + (amtText === null ? '(정산 후 확정)' : amtText + '원') + '\n\n3. 요청 사항\n수령일로부터 7일 이내에 ' + (amtText === null ? '반환할 금액을 정산하여' : '금 ' + amtText + '원을') + ' 아래 계좌로 반환하여 주시기 바랍니다.\n\n반환 계좌: (은행명 / 계좌번호 / 예금주)';
 
-      byId('s-tip').innerHTML = unused && days <= 7
-        ? '<span class="tip-tag good">전액 환불 가능</span> 유료 결제 직후 사용 이력이 없다면 7일 이내 고객센터에 \'청약철회 및 전액 환불\'을 바로 요청하세요.'
-        : '<span class="tip-tag warn">해지 우선</span> 추가 결제를 막기 위해 마이페이지에서 \'자동결제 해지\'를 먼저 누른 뒤 잔여 기간 환불 문의를 넣으세요.';
+      return {
+        heroLabel: '예상 돌려받을 금액',
+        amount: amount,
+        badge: badge,
+        sub: sub,
+        range: range,
+        stats: [
+          ['이미 낸 돈', hasPaid ? fmtNum(paid) + '원' : '—'],
+          ['공제·이용분', hasPaid ? fmtNum(usedAmt) + '원' : '—'],
+          ['위약금', hasPaid ? fmtNum(penalty) + '원' : '—']
+        ],
+        tip: tip,
+        msg: msg,
+        notice: notice,
+        missing: missing
+      };
+    }
 
-      var msg = '안녕하세요, ' + vendor + ' 고객센터 담당자님.\n최근 결제된 ' + fmtNum(paid) + '원 건에 대해 이용 의사 철회 및 환불을 요청드립니다.\n' + (unused && days <= 7 ? '결제 후 7일 이내이며 유료 혜택을 전혀 이용하지 않아 전액 환불을 요청드립니다.' : '결제 후 ' + days + '일 경과 기준 잔여분 ' + fmtNum(refund) + '원 환불 및 자동결제 해지 처리를 부탁드립니다.');
+    /* ---- ④ 인테리어 · 리모델링 (착공 전 해지 / 공사 중 중단 / 완공 지연) ---- */
+    function calcInterior() {
+      var vendor = vendorOf('i-vendor', '해당 업체');
+      var c = val('i-case');
+      if (c !== 'before' && c !== 'during' && c !== 'delay') c = 'before';
+      var paid = Math.max(0, num('i-paid'));
+      var total = Math.max(0, num('i-total'));
+      var hasPaid = paid > 0, hasTotal = total > 0;
+      var hasSurvey = hasVal('i-survey');
+      var survey = Math.max(0, Math.floor(num('i-survey')));
+      var hasRate = hasVal('i-rate');
+      var rate = hasRate ? Math.max(0, Math.min(100, num('i-rate'))) : 10;
+      var cappedRate = Math.min(rate, 10);
+      var hasProgress = hasVal('i-progress');
+      var progress = Math.max(0, Math.min(100, num('i-progress')));
+      var hasDays = hasVal('i-days');
+      var days = Math.max(0, Math.floor(num('i-days')));
+      var hasDr = hasVal('i-delay-rate');
+      var dr = hasDr ? Math.max(0, Math.min(100, num('i-delay-rate'))) : 1;
+      var payType = val('i-pay-type');
+      var fault = checked('i-fault');
+      var missing = [];
 
-      var notice = '[고객센터 / 분쟁조정 요청용 정리]\n\n서비스명: ' + vendor + '\n결제 금액: ' + fmtNum(paid) + '원\n경과 일수: ' + days + '일 (미이용 여부: ' + (unused ? '미이용' : '일부 이용') + ')\n청구 금액: ' + fmtNum(refund) + '원\n\n전자상거래 등에서의 소비자보호에 관한 법률에 따라 청약철회 및 환급 처리를 요청합니다.';
+      var amount = null, range = null, badge = '', sub = '', tip = '', heroLabel = '예상 돌려받을 금액';
+      var statL = ['이미 낸 돈', '공제·이용분', '위약금'];
+      var statV = ['—', '—', '—'];
+      var msg = '', notice = '';
 
-      return { msg: msg, notice: notice };
+      if (c === 'before') {
+        if (!hasPaid) missing.push({ label: '낸 계약금(실제 납부액)', where: '계약금 영수증·계좌이체 내역에서 확인해요', for: 'i-paid' });
+        if (!hasSurvey) missing.push({ label: '실측·설계비 등 실비', where: '견적서·계약서의 실측·설계 비용 항목에서 확인해요(없으면 0원)', for: 'i-survey' });
+        if (!hasRate && !fault) missing.push({ label: '계약서 위약금률(%)', where: '계약서 해지·위약금 조항에서 확인해요 (없으면 통상 10%)', for: 'i-rate' });
+
+        var surveyDeduct = fault ? 0 : Math.min(paid, survey);
+        var effRate = fault ? 0 : cappedRate;
+        var penaltyB = hasPaid ? Math.round(paid * effRate / 100) : 0;
+        statL = ['이미 낸 돈', '실비 공제', '위약금'];
+        statV = [hasPaid ? fmtNum(paid) + '원' : '—', hasPaid ? fmtNum(surveyDeduct) + '원' : '—', hasPaid ? fmtNum(penaltyB) + '원' : '—'];
+
+        if (!hasPaid) {
+          badge = '금액 확인 필요';
+          sub = '낸 계약금만 확인되면 착공 전 해지 환급액을 계산할 수 있어요. 비워 둔 항목은 결과 아래 체크리스트에서 확인해요.';
+        } else {
+          amount = Math.max(0, paid - surveyDeduct - penaltyB);
+          badge = fault ? '업체 귀책 · 위약금 면제' : '착공 전 · 위약금 ' + effRate + '%';
+          sub = fault
+            ? '업체 귀책으로 해지하면 위약금과 실비 공제 없이 낸 금액 전액 반환을 요구할 수 있어요.'
+            : '낸 금액 ' + fmtNum(paid) + '원에서 실측·설계비 실비 ' + fmtNum(surveyDeduct) + '원' + (penaltyB > 0 ? '과 계약금 기준 위약금 ' + fmtNum(penaltyB) + '원' : '') + '을 공제한 예상 환급액이에요.';
+          if (rate > 10 && !fault) sub += ' 표준약관상 착공 전 위약금은 총 공사금액의 10%를 넘을 수 없어 10%로 계산했어요.';
+          if (!hasRate && !fault) sub += ' 위약금률을 비워 둬 통상 10%를 적용했어요.';
+          if (!hasSurvey && !fault) sub += ' 실비를 몰라 0원으로 두었어요.';
+        }
+
+        tip = fault
+          ? '<span class="tip-tag good">업체 귀책</span> 업체가 착공을 미루거나 계약을 어겨 해지한다면 위약금은 물론 실측·설계비도 소비자 부담이 아니에요. 해지 통보 내용을 문자·카톡로 남기세요.'
+          : '<span class="tip-tag good">착공 전 해지</span> 공정위 실내건축·창호 공사 표준계약서(표준약관 제10079호) 제7조상 계약 후 실측만 한 경우 위약금은 <b>총 공사금액의 10%를 넘을 수 없어요</b>. 계약서 약정률이 없거나 과도하면 공정위 기준과 비교해 조정을 요청하세요. 실측·설계비 등 실제 발생한 비용만 증빙과 함께 공제하는 것이 원칙이에요.';
+
+        var amtTextB = amount === null ? null : fmtNum(amount);
+        if (amtTextB === null) {
+          msg = '안녕하세요, ' + vendor + ' 담당자님.\n아직 착공 전인 인테리어 공사 계약의 해지를 요청드립니다.\n\n공정거래위원회 실내건축·창호 공사 표준계약서 기준에 따라 기지급한 계약금의 반환을 요청드립니다.\n확인 후 처리 일정을 회신해 주시면 감사하겠습니다.';
+        } else {
+          var deductTxt = (surveyDeduct > 0 ? '실측·설계비 등 실비 ' + fmtNum(surveyDeduct) + '원' : '')
+            + (surveyDeduct > 0 && penaltyB > 0 ? '과 ' : '')
+            + (penaltyB > 0 ? '계약서 약정 위약금 ' + fmtNum(penaltyB) + '원' : '');
+          msg = '안녕하세요, ' + vendor + ' 담당자님.\n아직 착공 전인 인테리어 공사 계약의 해지를 요청드립니다.\n\n낸 금액 ' + fmtNum(paid) + '원' + (deductTxt ? ' 중 ' + deductTxt + '을 제외한 ' : ' 전액인 ') + amtTextB + '원의 반환을 요청드립니다.\n공정거래위원회 실내건축·창호 공사 표준계약서(표준약관 제10079호)상 실측만 진행된 경우의 위약금은 총 공사금액의 10%를 넘을 수 없으며, 실측·설계비 등 실제 비용만 공제하는 것이 원칙입니다.\n확인 후 처리 일정을 회신해 주시면 감사하겠습니다.';
+        }
+        notice = '[내용증명 초안]\n\n수신인: ' + vendor + ' 대표 귀하\n발신인: (성명 / 연락처 입력)\n제목: 인테리어 공사 계약 해지(착공 전) 및 계약금 반환 청구의 건\n\n1. 계약 및 해지 경위\n발신인은 귀사와 인테리어 공사 계약을 체결하고 금 ' + (hasPaid ? fmtNum(paid) + '원' : '(금액)') + '을 지급하였으나, 아직 공사 착공 전입니다. 발신인은 본 서면으로 위 계약의 해지를 통보합니다.' + (fault ? ' 본 건 해지의 귀책사유는 귀사에 있습니다.' : '') + '\n\n2. 반환 청구 근거 및 금액\n공정거래위원회 실내건축·창호 공사 표준계약서(표준약관 제10079호) 제7조는 계약 후 실측만 한 경우의 위약금을 총 공사금액의 10% 한도로 정하고 있습니다. 실제 발생한 실측·설계비 등 실비' + (surveyDeduct > 0 ? '(' + fmtNum(surveyDeduct) + '원)' : '') + '와 약정 위약금' + (penaltyB > 0 ? '(' + fmtNum(penaltyB) + '원)' : '') + '을 제외한 ' + (amtTextB === null ? '금액' : fmtNum(amount) + '원') + '의 반환이 정당합니다.\n\n3. 요청 사항\n본 서면 수령일로부터 7일 이내에 아래 계좌로 ' + (amtTextB === null ? '위 금액을' : '금 ' + fmtNum(amount) + '원을') + ' 반환하여 주시기 바라며, 기한 내 미반환 시 소비자분쟁조정 신청 및 소액심판 등 법적 절차를 진행할 예정임을 알려드립니다.\n\n반환 계좌: (은행명 / 계좌번호 / 예금주)';
+      } else if (c === 'during') {
+        if (!hasPaid) missing.push({ label: '실제 낸 금액(기성금 포함)', where: '계좌이체 내역·카드 명세서에서 확인해요', for: 'i-paid' });
+        if (!hasTotal) missing.push({ label: '총 공사 계약금액', where: '계약서의 총 공사금액 칸에서 확인해요', for: 'i-total' });
+        if (!hasProgress) missing.push({ label: '현재 공정 진행률(%)', where: '업체에 요청한 공정표·공사 사진으로 확인해요', for: 'i-progress' });
+        if (!hasRate && !fault) missing.push({ label: '계약서 위약금률(%)', where: '계약서 해지·위약금 조항에서 확인해요 (없으면 통상 10%)', for: 'i-rate' });
+
+        statL = ['이미 낸 돈', '기성고 공제', '위약금'];
+        var progressAmt = 0, usedAmtD = 0, remainD = 0, penaltyD = 0;
+
+        if (!hasPaid) {
+          badge = '금액 확인 필요';
+          sub = '실제 낸 금액만 확인되면 공사 중단 정산액을 계산할 수 있어요. 비워 둔 항목은 결과 아래 체크리스트에서 확인해요.';
+        } else if (!hasProgress) {
+          range = [0, paid];
+          badge = '진행률 확인 필요';
+          statV = [fmtNum(paid) + '원', '—', '—'];
+          sub = '현재 공정 진행률(기성고)을 몰라 정확한 정산액을 계산할 수 없어요. 대략 0원~' + fmtNum(paid) + '원 사이로, 진행률을 확인하면 바로 계산돼요.';
+        } else {
+          var baseTotal = hasTotal ? total : paid;
+          progressAmt = Math.round(baseTotal * progress / 100);
+          usedAmtD = Math.min(paid, progressAmt);
+          remainD = Math.max(0, baseTotal - progressAmt);
+          var effRateD = fault ? 0 : cappedRate;
+          penaltyD = Math.round(remainD * effRateD / 100);
+          amount = Math.max(0, paid - usedAmtD - penaltyD);
+          statV = [fmtNum(paid) + '원', fmtNum(usedAmtD) + '원', fmtNum(penaltyD) + '원'];
+          if (!hasTotal) {
+            range = [0, amount];
+            badge = '총 공사금액 확인 필요';
+            sub = '총 공사금액을 몰라 낸 금액을 총 공사금액으로 보고 계산했어요(최대치). 총 공사금액이 크면 기성고 공제가 늘어 0원까지 줄 수 있어요.';
+          } else {
+            badge = fault ? '업체 귀책 · 위약금 면제' : '기성고 ' + Math.round(progress) + '% 정산';
+            sub = '총 공사금액 ' + fmtNum(baseTotal) + '원 중 기성고 ' + Math.round(progress) + '%(' + fmtNum(progressAmt) + '원)를 공제하고, 미시공분 ' + fmtNum(remainD) + '원' + (penaltyD > 0 ? '의 위약금 ' + fmtNum(penaltyD) + '원' : '의 위약금 0원') + '을 반영했어요.';
+          }
+          if (!hasRate && !fault) sub += ' 위약금률을 비워 둬 통상 10%를 적용했어요.';
+          if (rate > 10 && !fault) sub += ' 과도한 위약금률(10% 초과)은 10%로 제한해 계산했어요.';
+        }
+
+        tip = '<span class="tip-tag warn">기성고 정산</span> 공사 중에는 이미 시공된 부분(기성고)의 공사비 공제와 미시공분 반환이 핵심이에요. 표준약관 제7조상 공사에 착수한 뒤 해지하면 위약금은 사업자가 입증한 <b>실손해액</b> 배상이 원칙이에요. 업체에 공정표·공사 사진·기성고 산정 내역을 요구하세요.'
+          + (fault ? '<br><span class="tip-tag good">업체 귀책</span> 공사 중단·하자 방치 등 업체 귀책이면 위약금 없이 기성고 정산 후 잔액 전액 반환을 요구할 수 있어요.' : '');
+
+        var amtTextD = amount === null ? null : fmtNum(amount);
+        var gAmt = hasTotal ? fmtNum(total) + '원' : '확인 중';
+        var gProg = hasProgress ? Math.round(progress) + '%' : '확인 중';
+        if (amtTextD === null) {
+          msg = '안녕하세요, ' + vendor + ' 담당자님.\n공사 중인 인테리어 공사의 중단·해지 및 정산을 요청드립니다.\n\n총 공사금액 ' + gAmt + ', 진행률 ' + gProg + ' 기준으로 기성고를 정산하고 미시공분 반환을 요청드립니다.\n공정표·공사 사진 등 기성고 산정 근거를 함께 공유해 주시기 바랍니다.';
+        } else {
+          msg = '안녕하세요, ' + vendor + ' 담당자님.\n공사 중인 인테리어 공사의 중단·해지 및 정산을 요청드립니다.\n\n총 공사금액 ' + fmtNum(hasTotal ? total : paid) + '원 중 기성고(진행률 ' + Math.round(progress) + '%) ' + fmtNum(progressAmt) + '원과 미시공분 위약금 ' + fmtNum(penaltyD) + '원을 반영해, 낸 금액 ' + fmtNum(paid) + '원에서 기성고 ' + fmtNum(usedAmtD) + '원' + (penaltyD > 0 ? '과 위약금 ' + fmtNum(penaltyD) + '원' : '') + '을 공제한 ' + amtTextD + '원의 반환을 요청드립니다.\n기성고 산정 근거(공정표·공사 사진)를 함께 공유해 주시면 감사하겠습니다.';
+        }
+        notice = '[내용증명 초안]\n\n수신인: ' + vendor + ' 대표 귀하\n발신인: (성명 / 연락처 입력)\n제목: 인테리어 공사 중단·해지에 따른 기성고 정산 및 잔여 대금 반환 청구의 건\n\n1. 계약 및 공사 경위\n발신인은 귀사와 인테리어 공사 계약(총 공사금액 ' + (hasTotal ? fmtNum(total) + '원' : '(금액)') + ')을 체결하고 금 ' + (hasPaid ? fmtNum(paid) + '원' : '(금액)') + '을 지급하였으며, 현재 공정 진행률은 약 ' + (hasProgress ? Math.round(progress) + '%' : '(확인 중)') + '입니다. 발신인은 본 서면으로 위 계약의 중단·해지를 통보합니다.' + (fault ? ' 본 건 해지의 귀책사유는 귀사에 있습니다.' : '') + '\n\n2. 정산 내역 및 반환 청구 금액\n공정거래위원회 소비자분쟁해결기준 및 실내건축·창호 공사 표준계약서(표준약관 제10079호) 제7조에 따라 정산 내역은 아래와 같습니다.\n- 기지급 금액: ' + (hasPaid ? fmtNum(paid) + '원' : '(금액)') + '\n- 기성고 공제: ' + fmtNum(usedAmtD) + '원\n- 미시공분 위약금: ' + fmtNum(penaltyD) + '원\n- 반환 청구액: ' + (amtTextD === null ? '(진행률 확인 후 확정)' : amtTextD + '원') + '\n\n3. 요청 사항\n본 서면 수령일로부터 7일 이내에 ' + (amtTextD === null ? '정산 금액을 확정하여' : '금 ' + amtTextD + '원을') + ' 아래 계좌로 반환하고, 기성고 산정 근거(공정표·공사 사진)를 제출하여 주시기 바랍니다.\n\n반환 계좌: (은행명 / 계좌번호 / 예금주)';
+      } else {
+        if (!hasTotal) missing.push({ label: '총 공사 계약금액', where: '계약서의 총 공사금액 칸에서 확인해요', for: 'i-total' });
+        if (!hasDays) missing.push({ label: '완공 지체일수(일)', where: '계약서상 공사완료일과 실제 완공일(또는 오늘) 사이 일수예요', for: 'i-days' });
+        if (!hasDr) missing.push({ label: '지체상금률(1일당 ‰)', where: '계약서 지연배상·지체상금 조항에서 확인해요 (없으면 통상 1‰)', for: 'i-delay-rate' });
+
+        heroLabel = '예상 지체상금';
+        statL = ['총 공사금액', '지체일수', '1일 지체상금'];
+        var daily = hasTotal ? Math.round(total * dr / 1000) : 0;
+        statV = [hasTotal ? fmtNum(total) + '원' : '—', hasDays ? days + '일' : '—', hasTotal ? fmtNum(daily) + '원' : '—'];
+
+        if (!hasTotal || !hasDays) {
+          badge = '금액·지체일수 확인 필요';
+          sub = '총 공사금액과 지체일수만 확인되면 지체상금을 바로 계산할 수 있어요. 비워 둔 항목은 결과 아래 체크리스트에서 확인해요.';
+        } else {
+          amount = daily * days;
+          badge = '지체 ' + days + '일';
+          sub = '총 공사금액 ' + fmtNum(total) + '원 × 지체 ' + days + '일 × 1일당 ' + dr + '‰ 기준이에요. 계약서에 약정된 지연배상 비율이 있으면 그 비율이 우선해요.';
+          if (!hasDr) sub += ' 지체상금률을 비워 둬 통상 1‰(0.1%)를 적용했어요.';
+        }
+        tip = '<span class="tip-tag warn">지체상금</span> 공정위 실내건축·창호 공사 표준계약서(표준약관 제10079호) 제6조는 완공이 늦어질 때의 <b>지연배상</b>을 정하고 있고, 실무상 1일당 계약금액의 <b>1/1000(0.1%)</b>이 통상 기준이에요. 계약서에 약정 비율이 있으면 약정이 우선하며, 고객 귀책(자재 선택·설계 변경 지연 등)으로 늘어난 날은 제외돼요.';
+
+        var amtTextY = amount === null ? null : fmtNum(amount);
+        if (amtTextY === null) {
+          msg = '안녕하세요, ' + vendor + ' 담당자님.\n계약서상 공사완료일을 넘겨 완공이 지연되고 있어 지체상금(지연배상) 청구 및 완공 일정 확정을 요청드립니다.\n\n계약서에 약정된 지연배상 비율을 기준으로 지체일수에 따라 산정한 지체상금을 청구할 예정입니다. 남은 공정의 완료 일정을 회신해 주시기 바랍니다.';
+        } else {
+          msg = '안녕하세요, ' + vendor + ' 담당자님.\n계약서상 공사완료일을 넘겨 약 ' + days + '일째 완공이 지연되고 있습니다.\n\n계약금액 ' + fmtNum(total) + '원 기준 지체상금(지체 ' + days + '일 × 1일당 ' + dr + '‰ = ' + fmtNum(daily) + '원/일, 합계 ' + amtTextY + '원)의 지급을 요청드리며, 남은 공정의 완료 일정을 회신해 주시기 바랍니다.';
+        }
+        notice = '[내용증명 초안]\n\n수신인: ' + vendor + ' 대표 귀하\n발신인: (성명 / 연락처 입력)\n제목: 인테리어 공사 완공 지연에 따른 지체상금 청구의 건\n\n1. 공사 지연 경위\n발신인은 귀사와 인테리어 공사 계약(계약금액 ' + (hasTotal ? fmtNum(total) + '원' : '(금액)') + ')을 체결하였으나, 약정된 공사완료일을 넘겨 약 ' + (hasDays ? days + '일' : '(지체일수)') + '째 공사가 완료되지 않고 있습니다.\n\n2. 지체상금 청구 금액\n공정거래위원회 실내건축·창호 공사 표준계약서(표준약관 제10079호) 및 계약서의 지연배상 조항에 따라, 지체일수 × 계약금액 × 지체상금률(' + dr + '/1000)에 해당하는 ' + (amtTextY === null ? '금액' : '금 ' + fmtNum(amount) + '원') + '의 지급을 청구합니다.\n\n3. 요청 사항\n본 서면 수령일로부터 7일 이내에 아래 계좌로 위 금액을 지급하고, 잔여 공사의 완료 일정을 서면으로 회신하여 주시기 바랍니다.\n\n반환 계좌: (은행명 / 계좌번호 / 예금주)';
+      }
+
+      return {
+        heroLabel: heroLabel,
+        amount: amount,
+        badge: badge,
+        sub: sub,
+        range: range,
+        stats: [
+          [statL[0], statV[0]],
+          [statL[1], statV[1]],
+          [statL[2], statV[2]]
+        ],
+        tip: tip,
+        msg: msg,
+        notice: notice,
+        missing: missing
+      };
+    }
+
+    /* ---- ⑤ 정기구독 · 온라인 ---- */
+    function calcSub() {
+      var vendor = vendorOf('s-vendor', '해당 서비스');
+      var paid = Math.max(0, num('s-paid'));
+      var hasPaid = paid > 0;
+      var hasDays = hasVal('s-days');
+      var days = Math.max(0, Math.floor(num('s-days')));
+      var cycle = Math.max(1, Math.floor(num('s-cycle')) || 30);
+      var unused = checked('s-unused');
+      var missing = [];
+      if (!hasPaid) missing.push({ label: '결제 금액', where: '카드 명세서·결제 영수증에서 확인해요', for: 's-paid' });
+      if (!hasDays) missing.push({ label: '결제 후 경과일', where: '결제일과 오늘 날짜로 계산해요', for: 's-days' });
+
+      var amount = null, range = null, usedAmt = 0, badge = '', sub = '', tip = '';
+      if (!hasPaid) {
+        badge = '금액 확인 필요';
+        sub = '결제된 금액만 확인되면 예상 환불액을 계산할 수 있어요. 비워 둔 항목은 결과 아래 체크리스트에서 확인해요.';
+      } else if (!hasDays) {
+        amount = paid;
+        range = [0, amount];
+        badge = '경과일 확인 필요';
+        sub = unused
+          ? '결제 후 며칠이 지났는지 몰라 결제 직후(0일)로 가정했어요. 경과일이 7일을 넘으면 일할 정산으로 줄 수 있어요.'
+          : '결제 후 며칠이 지났는지 몰라 0일로 가정했어요. 경과일에 따라 0원~' + fmtNum(paid) + '원 사이로 달라져요.';
+        tip = '<span class="tip-tag warn">경과일 확인</span> 7일 이내 미이용 전액 환불은 결제일과 오늘 날짜로 경과일을 확인해야 판단할 수 있어요. 카드 명세서의 결제일을 확인하세요.';
+      } else if (unused && days <= 7) {
+        usedAmt = 0; amount = paid;
+        badge = '7일 이내 전액';
+        sub = '결제 후 7일 이내 미이용 상태는 전자상거래법상 전액 청약철회 대상이에요.';
+        tip = '<span class="tip-tag good">전액 환불 가능</span> 유료 결제 직후 사용 이력이 없다면 7일 이내 고객센터에 \'청약철회 및 전액 환불\'을 바로 요청하세요.';
+      } else {
+        usedAmt = Math.min(paid, Math.round((paid / cycle) * days));
+        amount = Math.max(0, paid - usedAmt);
+        badge = '일할 정산';
+        sub = '경과 ' + days + '일분을 뺀 잔여 기간 기준 예상 환불액이에요.';
+        tip = '<span class="tip-tag warn">해지 우선</span> 추가 결제를 막기 위해 마이페이지에서 \'자동결제 해지\'를 먼저 누른 뒤 잔여 기간 환불 문의를 넣으세요.';
+      }
+
+      var amtText = amount === null ? null : fmtNum(amount);
+      var msg, notice;
+      if (amtText === null) {
+        msg = '안녕하세요, ' + vendor + ' 고객센터 담당자님.\n최근 결제 건에 대해 이용 의사 철회 및 환불을 요청드립니다.\n확인 후 처리 일정을 회신해 주시면 감사하겠습니다.';
+      } else if (hasDays && unused && days <= 7) {
+        msg = '안녕하세요, ' + vendor + ' 고객센터 담당자님.\n최근 결제된 ' + fmtNum(paid) + '원 건에 대해 이용 의사 철회 및 환불을 요청드립니다.\n결제 후 7일 이내이며 유료 혜택을 전혀 이용하지 않아 전액 환불을 요청드립니다.';
+      } else {
+        msg = '안녕하세요, ' + vendor + ' 고객센터 담당자님.\n최근 결제된 ' + fmtNum(paid) + '원 건에 대해 이용 의사 철회 및 환불을 요청드립니다.\n' + (hasDays ? '결제 후 ' + days + '일 경과 기준 잔여분 ' : '잔여 기간 기준 ') + amtText + '원 환불 및 자동결제 해지 처리를 부탁드립니다.';
+      }
+      notice = '[고객센터 / 분쟁조정 요청용 정리]\n\n서비스명: ' + vendor + '\n결제 금액: ' + (hasPaid ? fmtNum(paid) + '원' : '(금액)') + '\n경과 일수: ' + (hasDays ? days + '일' : '(확인 중)') + ' (미이용 여부: ' + (unused ? '미이용' : '일부 이용') + ')\n청구 금액: ' + (amtText === null ? '(금액)' : amtText + '원') + '\n\n전자상거래 등에서의 소비자보호에 관한 법률에 따라 청약철회 및 환급 처리를 요청합니다.';
+
+      return {
+        heroLabel: '예상 돌려받을 금액',
+        amount: amount,
+        badge: badge,
+        sub: sub,
+        range: range,
+        stats: [
+          ['이미 낸 돈', hasPaid ? fmtNum(paid) + '원' : '—'],
+          ['공제·이용분', hasPaid ? fmtNum(usedAmt) + '원' : '—'],
+          ['위약금', '0원']
+        ],
+        tip: tip,
+        msg: msg,
+        notice: notice,
+        missing: missing
+      };
     }
 
     /* ---- 지급명령 · 소액심판 비용 ---- */
@@ -2914,33 +3585,100 @@
       byId('costTip').innerHTML = tip;
     }
 
-    function render() {
-      var docs;
-      if (state.cat === 'wedding') docs = calcWedding();
-      else if (state.cat === 'beauty') docs = calcBeauty();
-      else if (state.cat === 'rental') docs = calcRental();
-      else docs = calcSub();
+    function calcDispatch() {
+      if (state.cat === 'wedding') return calcWedding();
+      if (state.cat === 'beauty') return calcBeauty();
+      if (state.cat === 'rental') return calcRental();
+      if (state.cat === 'interior') return calcInterior();
+      return calcSub();
+    }
 
-      var txt = state.doc === 'msg' ? docs.msg : docs.notice;
+    function renderMissing(list) {
+      var card = byId('missingCard'), ul = byId('missingList');
+      if (!card || !ul) return;
+      ul.textContent = '';
+      if (!list || !list.length) { card.hidden = true; return; }
+      card.hidden = false;
+      list.forEach(function (item) {
+        var li = document.createElement('li');
+        li.className = 'missing-item';
+        var body = document.createElement('div');
+        body.className = 'missing-body';
+        var b = document.createElement('b');
+        b.textContent = item.label;
+        var s = document.createElement('small');
+        s.textContent = item.where;
+        body.appendChild(b);
+        body.appendChild(s);
+        li.appendChild(body);
+        if (item.for) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'missing-fix';
+          btn.textContent = '입력하기';
+          btn.setAttribute('data-missing-for', item.for);
+          li.appendChild(btn);
+        }
+        ul.appendChild(li);
+      });
+    }
+
+    function render() {
+      var res = calcDispatch();
+      var heroLabel = byId('heroLabel');
+      if (heroLabel) heroLabel.textContent = res.heroLabel || '예상 돌려받을 금액';
+      var amtEl = byId('heroAmount'), unitEl = byId('heroUnit'), rangeEl = byId('heroRange');
+      if (res.amount === null) {
+        amtEl.textContent = '—';
+        if (unitEl) unitEl.hidden = true;
+      } else {
+        amtEl.textContent = fmtNum(res.amount);
+        if (unitEl) unitEl.hidden = false;
+      }
+      byId('heroBadge').textContent = res.badge;
+      byId('heroSub').textContent = res.sub;
+      if (rangeEl) {
+        if (res.range && res.range[0] !== res.range[1]) {
+          rangeEl.hidden = false;
+          rangeEl.textContent = '확인 가능 범위 ' + fmtNum(res.range[0]) + '원 ~ ' + fmtNum(res.range[1]) + '원';
+        } else {
+          rangeEl.hidden = true;
+        }
+      }
+      for (var i = 0; i < 3; i++) {
+        var pair = res.stats[i] || ['', '—'];
+        byId('statLabel' + (i + 1)).textContent = pair[0];
+        byId('statVal' + (i + 1)).textContent = pair[1];
+      }
+      byId('refundTip').innerHTML = res.tip || '';
+      renderMissing(res.missing);
+
+      var txt = state.doc === 'msg' ? res.msg : res.notice;
       byId('docPreview').textContent = txt;
       byId('btnShareTxt').href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(txt);
 
-      state.lastRefund = Number((byId('heroAmount').textContent || '0').replace(/[^0-9]/g, '')) || 0;
+      state.lastRefund = res.amount === null ? 0 : res.amount;
       byId('refundFillAmt').textContent = fmtNum(state.lastRefund);
-      CATS.forEach(function (c) {
-        var tip = byId(TIP_IDS[c]);
-        if (tip) tip.hidden = c !== state.cat;
-      });
       renderCost();
     }
 
     function applySample() {
       applyMap(samples);
       applyChecks();
-      syncTypeLabels();
+      clearUnknownIn('view-refund');
+      syncInteriorCase();
       render();
       setStage('result');
       showToast('예시 값을 채웠어요');
+    }
+
+    function focusField(id) {
+      var el = byId(id);
+      if (!el) return;
+      try { el.focus({ preventScroll: false }); } catch (err) { /* ignore */ }
+      if (el.scrollIntoView) {
+        try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) { /* ignore */ }
+      }
     }
 
     function init() {
@@ -2949,6 +3687,14 @@
         b.addEventListener('click', function () {
           setCat(b.getAttribute('data-cat-pick'));
           goStep(2);
+        });
+      });
+
+      var caseBtns = document.querySelectorAll('#refundSteps [data-int-case]');
+      Array.prototype.forEach.call(caseBtns, function (b) {
+        b.addEventListener('click', function () {
+          setInteriorCase(b.getAttribute('data-int-case'));
+          render();
         });
       });
 
@@ -2963,10 +3709,7 @@
       if (startBtn) startBtn.addEventListener('click', function () { setStage('steps'); goStep(1); });
 
       var nextBtn = byId('refundNextBtn');
-      if (nextBtn) nextBtn.addEventListener('click', function () {
-        if (!validateStep2()) return;
-        goStep(3);
-      });
+      if (nextBtn) nextBtn.addEventListener('click', function () { goStep(3); });
 
       var calcBtn = byId('refundCalcBtn');
       if (calcBtn) calcBtn.addEventListener('click', runCalc);
@@ -2989,7 +3732,7 @@
         });
       });
 
-      var segs = document.querySelectorAll('.seg-btn');
+      var segs = document.querySelectorAll('.seg-btn[data-sc]');
       Array.prototype.forEach.call(segs, function (b) {
         b.addEventListener('click', function () {
           state.scProc = b.getAttribute('data-sc') === 'small' ? 'small' : 'order';
@@ -3030,9 +3773,21 @@
       var btnSample = byId('btnSample');
       if (btnSample) btnSample.addEventListener('click', applySample);
 
+      var missingList = byId('missingList');
+      if (missingList) {
+        missingList.addEventListener('click', function (ev) {
+          var t = ev.target;
+          var btn = t && t.closest ? t.closest('.missing-fix') : null;
+          if (!btn) return;
+          var fid = btn.getAttribute('data-missing-for');
+          setStage('steps');
+          goStep(2);
+          setTimeout(function () { focusField(fid); }, 60);
+        });
+      }
+
       loadInputs();
       bindInputs();
-      syncChoiceCards();
       render();
     }
 
@@ -3062,7 +3817,7 @@
       { under: Infinity, rate: 0.006, label: '15억 원 이상' }
     ];
 
-    /* 처음에는 예시값 없이 0원 상태로 시작 */
+    /* 처음에는 예시값 없이 빈 상태로 시작 */
     var initial = {
       'rent-income': '',
       'rent-bracket': 'auto',
@@ -3087,6 +3842,7 @@
     function val(id) { var el = byId(id); return el ? el.value : ''; }
     function num(id) { return Number(val(id)) || 0; }
     function checked(id) { var el = byId(id); return !!(el && el.checked); }
+    function hasVal(id) { return String(val(id)).trim() !== ''; }
 
     function applyMap(map) {
       Object.keys(map).forEach(function (k) {
@@ -3107,6 +3863,7 @@
       applyMap(initial);
       applyChecks();
       syncFeeFields();
+      clearUnknownIn('view-rent');
     }
 
     function bindInputs() {
@@ -3134,7 +3891,8 @@
       var income = Math.max(0, num('rent-income'));
       var bracket = val('rent-bracket');
       var monthly = Math.max(0, num('rent-monthly'));
-      var months = Math.round(num('rent-months')) || 12;
+      var hasMonths = hasVal('rent-months');
+      var months = hasMonths ? Math.round(num('rent-months')) : 12;
       months = Math.max(1, Math.min(12, months));
       var manage = checked('rent-manage');
 
@@ -3150,27 +3908,59 @@
       var annual = monthly * months;
       var base = Math.min(annual, CAP);
       var refund = rate ? Math.round(base * rate) : 0;
+      var range = null;
+
+      if (rate === null && monthly > 0) {
+        range = [Math.round(base * 0.15), Math.round(base * 0.17)];
+      } else if (rate !== null && rate > 0 && monthly > 0 && !hasMonths) {
+        var lowBase = Math.min(monthly, CAP);
+        var highBase = Math.min(monthly * 12, CAP);
+        range = [Math.round(lowBase * rate), Math.round(highBase * rate)];
+      }
 
       byId('rentAnnual').textContent = fmtNum(annual) + '원';
       byId('rentBase').textContent = fmtNum(base) + '원';
-      byId('rentRate').textContent = rateLabel;
-      byId('rentRefund').textContent = fmtNum(refund);
+      byId('rentRate').textContent = rate === null ? (monthly > 0 ? '15~17%' : '—') : rateLabel;
+      var hasRentAmount = (rate !== null && monthly > 0);
+      byId('rentRefund').textContent = hasRentAmount ? fmtNum(refund) : '—';
+      var rentUnit = byId('rentUnit');
+      if (rentUnit) rentUnit.hidden = !hasRentAmount;
 
-      if (rate === null) {
-        byId('rentBadge').textContent = '총급여 입력';
-        byId('rentSub').textContent = '총급여를 입력하거나 구간을 선택하면 공제율(17%·15%)을 바로 판정해 드려요.';
+      var rangeEl = byId('rentRange');
+      if (rangeEl) {
+        if (range && range[0] !== range[1]) {
+          rangeEl.hidden = false;
+          rangeEl.textContent = '확인 가능 범위 ' + fmtNum(range[0]) + '원 ~ ' + fmtNum(range[1]) + '원';
+        } else {
+          rangeEl.hidden = true;
+        }
+      }
+
+      if (monthly <= 0 && rate === null) {
+        byId('rentBadge').textContent = '입력 필요';
+        byId('rentSub').textContent = '월세액과 총급여(또는 공제 구간)를 확인하면 예상 환급액을 계산해 드려요. 모르는 항목은 비워 두고 결과에서 체크리스트를 확인하세요.';
+      } else if (monthly <= 0) {
+        byId('rentBadge').textContent = '월세액 확인 필요';
+        byId('rentSub').textContent = '월세액만 확인되면 예상 환급액을 계산할 수 있어요.';
+      } else if (rate === null) {
+        byId('rentBadge').textContent = '총급여 확인 필요';
+        byId('rentSub').textContent = '총급여를 몰라 공제율 15%~17% 범위로 계산했어요. 총급여를 확인하면 하나의 금액으로 정해져요.';
       } else if (rate === 0) {
         byId('rentBadge').textContent = '비대상';
         byId('rentSub').textContent = '총급여 8,000만 원 초과는 월세 세액공제 대상이 아니에요.';
       } else {
         byId('rentBadge').textContent = rateLabel + ' · 1,000만 원 한도';
-        byId('rentSub').textContent = '연간 월세 ' + fmtNum(annual) + '원' + (annual > CAP ? ' 중 1,000만 원 한도 적용' : '') + ' × 공제율 ' + rateLabel + ' 기준이에요.';
+        byId('rentSub').textContent = '연간 월세 ' + fmtNum(annual) + '원' + (annual > CAP ? ' 중 1,000만 원 한도 적용' : '') + ' × 공제율 ' + rateLabel + ' 기준이에요.' + (!hasMonths ? ' 거주 개월 수를 몰라 12개월로 가정했어요.' : '');
       }
 
       var tip = '';
       if (rate === 0) {
         tip = '<span class="tip-tag warn">비대상</span> 총급여 8,000만 원을 넘으면 월세 세액공제를 받을 수 없어요.';
-      } else if (rate !== null) {
+      } else if (rate === null) {
+        tip = monthly > 0
+          ? '<span class="tip-tag warn">총급여 확인</span> 공제율은 총급여 5,500만 원 이하 17%, 5,500만~8,000만 원 15%예요. 총급여를 확인하면 정확한 금액이 나와요.'
+          : '<span class="tip-tag good">관리비 안내</span> 세액공제는 관리비를 뺀 순수 월세에만 적용돼요. 관리비가 포함된 금액이라면 빼고 입력하세요.';
+      } else {
         if (!manage) {
           tip += '<span class="tip-tag warn">관리비 주의</span> 월세액에 관리비가 섞여 있으면 관리비를 뺀 <b>순수 월세</b>만 입력하세요. 세액공제는 임대료에만 적용돼요. ';
         }
@@ -3179,8 +3969,6 @@
         } else if (!tip) {
           tip = '<span class="tip-tag good">' + rateLabel + ' 적용</span> 연간 월세 ' + fmtNum(annual) + '원 전액이 공제 대상액이에요(1,000만 원 한도 이내).';
         }
-      } else {
-        tip = '<span class="tip-tag good">관리비 안내</span> 세액공제는 관리비를 뺀 순수 월세에만 적용돼요. 관리비가 포함된 금액이라면 빼고 입력하세요.';
       }
       byId('rentTip').innerHTML = tip;
 
@@ -3213,6 +4001,23 @@
         }
       }
       var typeLabel = type === 'sale' ? '매매' : (type === 'jeonse' ? '전세' : '월세');
+      var needAmount = type === 'monthly' ? monthly : deposit;
+
+      if (needAmount <= 0) {
+        byId('feeMax').textContent = '—';
+        var feeMaxUnit = byId('feeMaxUnit');
+        if (feeMaxUnit) feeMaxUnit.hidden = true;
+        byId('feeConverted').textContent = '—';
+        byId('feeRate').textContent = '—';
+        byId('feeVat').textContent = '—';
+        byId('feeTag').textContent = typeLabel;
+        byId('feeSub').textContent = type === 'monthly'
+          ? '월세액을 확인하면 법정 상한액을 바로 계산해 드려요.'
+          : (type === 'jeonse' ? '전세금을 확인하면 법정 상한액을 바로 계산해 드려요.' : '매매가를 확인하면 법정 상한액을 바로 계산해 드려요.');
+        byId('feeTip').innerHTML = '<span class="tip-tag warn">금액 확인</span> 모르는 금액은 비워 두어도 돼요. 계약서·카톡에서 확인한 뒤 다시 계산해 보세요.';
+        return;
+      }
+
       var rateStr = '—';
       var max = 0;
       var capped = false;
@@ -3224,6 +4029,8 @@
       var maxVat = Math.round(max * 1.1);
 
       byId('feeMax').textContent = fmtNum(max);
+      var feeMaxUnit2 = byId('feeMaxUnit');
+      if (feeMaxUnit2) feeMaxUnit2.hidden = false;
       byId('feeConverted').textContent = fmtNum(conv) + '원';
       byId('feeRate').textContent = rateStr;
       byId('feeVat').textContent = fmtNum(maxVat) + '원';
@@ -3239,8 +4046,9 @@
         ? '환산보증금 ' + fmtNum(conv) + '원(보증금 + 월세 × ' + mult + ') × ' + rateStr
         : fmtNum(conv) + '원 × ' + rateStr;
       if (tier.cap) {
-        basis += capped ? ' → 한도 ' + fmtNum(tier.cap) + '원 적용' : ' (한도 ' + fmtNum(tier.cap) + '원)'; 
+        basis += capped ? ' → 한도 ' + fmtNum(tier.cap) + '원 적용' : ' (한도 ' + fmtNum(tier.cap) + '원)';
       }
+      if (type === 'monthly' && !hasVal('fee-deposit')) basis += ' · 보증금을 몰라 0원으로 가정';
       byId('feeSub').textContent = basis + ' · VAT 별도';
 
       var tip = '';
@@ -3251,6 +4059,61 @@
       tip += '<span class="tip-tag warn">VAT 별도</span> 상한액은 VAT 별도 기준이에요. 일반과세 중개업소는 VAT 10%(포함 시 ' + fmtNum(maxVat) + '원)를 따로 받을 수 있어요.';
       tip += '<br><span class="tip-tag good">협의 가능</span> 실제 중개보수는 법정 상한 이내에서 협의로 정해요. 상한을 넘기면 신고·행정처분 대상이에요.';
       byId('feeTip').innerHTML = tip;
+    }
+
+    /* ---- 빈칸 체크리스트 ---- */
+    function buildRentMissing() {
+      var mode = state.mode || 'both';
+      var showTax = (mode === 'tax' || mode === 'both');
+      var showFee = (mode === 'fee' || mode === 'both');
+      var list = [];
+      if (showTax) {
+        var bracket = val('rent-bracket');
+        if (bracket === 'auto' && num('rent-income') <= 0) list.push({ label: '총급여 (연봉)', where: '원천징수영수증·소득금액증명원에서 확인해요', for: 'rent-income' });
+        if (num('rent-monthly') <= 0) list.push({ label: '월세액 (원/월)', where: '임대차계약서의 월 차임 칸에서 확인해요(관리비 제외)', for: 'rent-monthly' });
+        if (!hasVal('rent-months')) list.push({ label: '거주 개월 수', where: '전입신고일·계약 기간으로 계산해요(모르면 12개월 가정)', for: 'rent-months' });
+      }
+      if (showFee) {
+        var type = val('fee-type');
+        if (type === 'monthly') {
+          if (num('fee-monthly') <= 0) list.push({ label: '월세 (원/월)', where: '임대차계약서의 월 차임 칸에서 확인해요', for: 'fee-monthly' });
+          if (!hasVal('fee-deposit')) list.push({ label: '보증금', where: '임대차계약서의 보증금 칸에서 확인해요(없으면 0원)', for: 'fee-deposit' });
+        } else if (num('fee-deposit') <= 0) {
+          list.push({ label: type === 'jeonse' ? '전세금' : '매매가', where: '계약서의 거래 금액 칸에서 확인해요', for: 'fee-deposit' });
+        }
+      }
+      return list;
+    }
+
+    function renderRentMissing() {
+      var card = byId('rentMissingCard'), ul = byId('rentMissingList');
+      if (!card || !ul) return;
+      var list = buildRentMissing();
+      ul.textContent = '';
+      if (!list.length) { card.hidden = true; return; }
+      card.hidden = false;
+      list.forEach(function (item) {
+        var li = document.createElement('li');
+        li.className = 'missing-item';
+        var body = document.createElement('div');
+        body.className = 'missing-body';
+        var b = document.createElement('b');
+        b.textContent = item.label;
+        var s = document.createElement('small');
+        s.textContent = item.where;
+        body.appendChild(b);
+        body.appendChild(s);
+        li.appendChild(body);
+        if (item.for) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'missing-fix';
+          btn.textContent = '입력하기';
+          btn.setAttribute('data-missing-for', item.for);
+          li.appendChild(btn);
+        }
+        ul.appendChild(li);
+      });
     }
 
     function syncRetro() {
@@ -3267,6 +4130,7 @@
       renderTax();
       renderFee();
       syncRetro();
+      renderRentMissing();
     }
 
     /* ---- 토스식 스텝 진행 ---- */
@@ -3300,6 +4164,7 @@
       });
       var feeCard = byId('feeCard');
       if (feeCard) feeCard.hidden = !showFee;
+      renderRentMissing();
     }
 
     function syncRentChoices() {
@@ -3332,52 +4197,18 @@
       var nextBtn = byId('rentNextBtn');
       if (nextBtn) nextBtn.textContent = (state.mode === 'both' && state.step === 2) ? '다음' : '결과 보기';
       var title = byId('rentStep2Title'), hint = byId('rentStep2Hint');
-      if (title && hint) {
+      if (title && hint && state.step === 2) {
         if (state.mode === 'fee') {
           title.textContent = '복비(중개보수) 조건을 알려주세요';
-          hint.textContent = '거래 유형과 금액을 알려주면 법정 상한액을 계산해 드려요.';
+          hint.textContent = '거래 유형과 금액을 알려주면 법정 상한액을 계산해 드려요. 모르면 비워 두고 넘어가도 돼요.';
         } else {
           title.textContent = '월세 세액공제 조건을 알려주세요';
-          hint.textContent = '총급여를 알면 공제율(17%·15%)을 자동으로 판정해 드려요. 구간을 직접 골라도 돼요.';
+          hint.textContent = '총급여를 알면 공제율(17%·15%)을 자동으로 판정해 드려요. 모르는 항목은 비워 두고 다음을 눌러도 돼요.';
         }
       }
       layoutRentFields();
       syncRentChoices();
       try { window.scrollTo(0, 0); } catch (err) { /* ignore */ }
-    }
-
-    function validateTax() {
-      if (val('rent-bracket') === 'auto' && num('rent-income') <= 0) {
-        showToast('총급여를 입력하거나 공제 구간을 골라 주세요');
-        var inc = byId('rent-income');
-        if (inc) { try { inc.focus(); } catch (err) { /* ignore */ } }
-        return false;
-      }
-      if (num('rent-monthly') <= 0) {
-        showToast('월세액을 입력해 주세요');
-        var m = byId('rent-monthly');
-        if (m) { try { m.focus(); } catch (err) { /* ignore */ } }
-        return false;
-      }
-      return true;
-    }
-
-    function validateFee() {
-      var type = val('fee-type');
-      if (type === 'monthly') {
-        if (num('fee-monthly') <= 0) {
-          showToast('월세를 입력해 주세요');
-          var fm = byId('fee-monthly');
-          if (fm) { try { fm.focus(); } catch (err) { /* ignore */ } }
-          return false;
-        }
-      } else if (num('fee-deposit') <= 0) {
-        showToast(type === 'jeonse' ? '전세금을 입력해 주세요' : '매매가를 입력해 주세요');
-        var fd = byId('fee-deposit');
-        if (fd) { try { fd.focus(); } catch (err) { /* ignore */ } }
-        return false;
-      }
-      return true;
     }
 
     function finishLoading() {
@@ -3389,20 +4220,13 @@
 
     function onRentNext() {
       if (state.mode === 'both') {
-        if (!validateTax()) return;
         goRentStep(3);
-        return;
-      }
-      if (state.mode === 'tax') {
-        if (!validateTax()) return;
-      } else if (!validateFee()) {
         return;
       }
       finishLoading();
     }
 
     function onRentCalc() {
-      if (!validateFee()) return;
       finishLoading();
     }
 
@@ -3410,6 +4234,7 @@
       applyMap(samples);
       applyChecks();
       syncFeeFields();
+      clearUnknownIn('view-rent');
       if (!state.mode) state.mode = 'both';
       render();
       setRentStage('result');
@@ -3419,6 +4244,7 @@
     function resetAll() {
       applyMap(initial);
       applyChecks();
+      clearUnknownIn('view-rent');
       state.retroOpen = false;
       state.mode = null;
       syncFeeFields();
@@ -3426,6 +4252,15 @@
       syncRentChoices();
       render();
       setRentStage('intro');
+    }
+
+    function focusField(id) {
+      var el = byId(id);
+      if (!el) return;
+      try { el.focus({ preventScroll: false }); } catch (err) { /* ignore */ }
+      if (el.scrollIntoView) {
+        try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) { /* ignore */ }
+      }
     }
 
     function init() {
@@ -3475,6 +4310,20 @@
       if (editBtn) editBtn.addEventListener('click', function () { setRentStage('steps'); goRentStep(2); });
       var resetBtn = byId('rentResetBtn');
       if (resetBtn) resetBtn.addEventListener('click', resetAll);
+
+      var missingList = byId('rentMissingList');
+      if (missingList) {
+        missingList.addEventListener('click', function (ev) {
+          var t = ev.target;
+          var btn = t && t.closest ? t.closest('.missing-fix') : null;
+          if (!btn) return;
+          var fid = btn.getAttribute('data-missing-for');
+          setRentStage('steps');
+          var targetStep = (fid.indexOf('fee-') === 0 && state.mode === 'both') ? 3 : 2;
+          goRentStep(targetStep);
+          setTimeout(function () { focusField(fid); }, 60);
+        });
+      }
 
       loadInputs();
       bindInputs();
