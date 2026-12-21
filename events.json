@@ -168,18 +168,6 @@
   "is_no_login": true
  },
  {
-  "id": 236,
-  "category": "event",
-  "title": "2026 더술닷컴 채널 이용자 만족도 조사",
-  "organizer": "한국농수산식품유통공사(더술닷컴)",
-  "prize_text": "",
-  "expected_krw": 0,
-  "deadline_date": "2026-12-21",
-  "announce_date": "",
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLSfS-5HoZ1e7IwYzDIHXnVUz_8XmH5_TPGEI_pfabdebPp3nNA/viewform",
-  "is_no_login": true
- },
- {
   "id": 255,
   "category": "event",
   "title": "SBS Plus <솔로라서2> 3회 본방송 시청 인증 이벤트",
@@ -285,6 +273,18 @@
   "deadline_date": "2026-12-21 23:59",
   "announce_date": "",
   "url": "https://jjubjjub.com/contest/1023",
+  "is_no_login": true
+ },
+ {
+  "id": 236,
+  "category": "event",
+  "title": "2026 더술닷컴 채널 이용자 만족도 조사",
+  "organizer": "한국농수산식품유통공사(더술닷컴)",
+  "prize_text": "네이버페이 5,000원권 120명",
+  "expected_krw": 5000,
+  "deadline_date": "2026-12-21 24:00",
+  "announce_date": "2026-12-24",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSfS-5HoZ1e7IwYzDIHXnVUz_8XmH5_TPGEI_pfabdebPp3nNA/viewform",
   "is_no_login": true
  },
  {
@@ -648,6 +648,18 @@
   "is_no_login": true
  },
  {
+  "id": 263,
+  "category": "event",
+  "title": "2026 인천광역시 도시재생지원센터 홈페이지 이용자 만족도 조사",
+  "organizer": "인천광역시 도시재생지원센터",
+  "prize_text": "메가커피 아메리카노 기프티콘 (참여자 전원·소진 시)",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-26",
+  "announce_date": "",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSdzwkwUrIJh2NfisZKHkHhlDrXH4zSYcRmJUzfjItnSk8-xfQ/viewform",
+  "is_no_login": true
+ },
+ {
   "id": 71,
   "category": "event",
   "title": "비짓강원 SNS 만족도 설문조사",
@@ -753,6 +765,18 @@
   "deadline_date": "2026-12-27",
   "announce_date": "2026-12-28",
   "url": "https://docs.google.com/forms/d/e/1FAIpQLSeSlLE-1vvtmiibKz3KdaGo_nnvn5nK6UT7SMPJJo0XHsz3kw/viewform",
+  "is_no_login": true
+ },
+ {
+  "id": 264,
+  "category": "event",
+  "title": "[EVENT] 2026 부산경제진흥원 BEST 지원사업 투표 이벤트",
+  "organizer": "부산경제진흥원",
+  "prize_text": "투썸플레이스 뉴욕치즈 피스 + 아메리카노 R 2잔 (20명)",
+  "expected_krw": 18000,
+  "deadline_date": "2026-12-27",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/ACscBoq8Alf",
   "is_no_login": true
  },
  {
@@ -1306,6 +1330,18 @@
   "announce_date": "",
   "url": "https://ddalkak.work/events/koagi-webzine-satisfaction-2612",
   "is_no_login": true
+ },
+ {
+  "id": 265,
+  "category": "event",
+  "title": "2027년 광명시 시민과의 대화 사전 설문조사",
+  "organizer": "광명시",
+  "prize_text": "커피 쿠폰 (50명 추첨)",
+  "expected_krw": 4500,
+  "deadline_date": "2027-01-08 18:00",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/j36IRASjSb",
+  "is_no_login": false
  },
  {
   "id": 257,
