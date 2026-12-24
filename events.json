@@ -96,6 +96,42 @@
   "is_no_login": true
  },
  {
+  "id": 295,
+  "category": "event",
+  "title": "농식품 공공데이터 신규개방 수요 및 만족도 조사",
+  "organizer": "농림축산식품부·농림수산식품교육문화정보원(농정원)",
+  "prize_text": "모바일 커피 쿠폰 5,000원 100명",
+  "expected_krw": 5000,
+  "deadline_date": "2026-12-24",
+  "announce_date": "",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLScSgF2m7Sn854-B-5FSkCBCAhR0rXMOgfCq7t4clGt-6zfHgQ/viewform",
+  "is_no_login": true
+ },
+ {
+  "id": 297,
+  "category": "event",
+  "title": "국가무형유산 공개행사 설문조사 이벤트",
+  "organizer": "국가유산진흥원(K.CRAFT)",
+  "prize_text": "네이버페이 포인트 2만 원 400명",
+  "expected_krw": 20000,
+  "deadline_date": "2026-12-24",
+  "announce_date": "2026-12-29",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSdcfxuKmJ8itJIks83kDi3vq2dhWIYpN0KLhF9QLabuEo3EAg/viewform",
+  "is_no_login": false
+ },
+ {
+  "id": 298,
+  "category": "event",
+  "title": "[쁘띠시그널] 김블루를 찾아라! 이벤트 응모",
+  "organizer": "쁘띠플래닛",
+  "prize_text": "치킨 기프티콘 10명",
+  "expected_krw": 20000,
+  "deadline_date": "2026-12-24",
+  "announce_date": "",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLScfbmRvHEaaysbL_WamFr1oCFhG58c07gyn8RhIpqT76swaSw/viewform",
+  "is_no_login": false
+ },
+ {
   "id": 68,
   "category": "event",
   "title": "SH 청렴일보 도전! 시민 팩트체커 퀴즈",
@@ -984,6 +1020,18 @@
   "is_no_login": true
  },
  {
+  "id": 296,
+  "category": "event",
+  "title": "새만금개발청 누리집 사용자 만족도 조사",
+  "organizer": "새만금개발청",
+  "prize_text": "1만원 상당 상품권 (추첨, 인원 미표기)",
+  "expected_krw": 10000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "https://www.saemangeum.go.kr/sda/qustn/form.do?key=2012055223628",
+  "is_no_login": true
+ },
+ {
   "id": 109,
   "category": "contest",
   "title": "남해군 레인보우전망대 새 이름 공모",
@@ -1053,7 +1101,7 @@
   "deadline_date": "2027-01-08",
   "announce_date": "",
   "url": "https://ddalkak.work/events/koagi-webzine-satisfaction-2612",
-  "is_no_login": true
+  "is_no_login": false
  },
  {
   "id": 265,
