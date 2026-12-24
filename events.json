@@ -1,77 +1,5 @@
 [
  {
-  "id": 31,
-  "category": "event",
-  "title": "인천광역시 공공디자인 시민 설문조사",
-  "organizer": "인천광역시",
-  "prize_text": "커피 5천원 (100명)",
-  "expected_krw": 0,
-  "deadline_date": "2026-12-23",
-  "announce_date": "",
-  "url": "https://form.naver.com/response/DV4mC0KzNFe",
-  "is_no_login": false
- },
- {
-  "id": 97,
-  "category": "event",
-  "title": "2026 내가 뽑은 정책소통K 4분기 국민심사",
-  "organizer": "문화체육관광부",
-  "prize_text": "갤럭시 워치9 / 갤럭시 버즈4 프로 / 아이스아메리카노 700~1,000명",
-  "expected_krw": 300000,
-  "deadline_date": "2026-12-23",
-  "announce_date": "2026-12-29",
-  "url": "https://form.naver.com/response/4xuXAnzHhCB",
-  "is_no_login": false
- },
- {
-  "id": 184,
-  "category": "event",
-  "title": "[북로그컴퍼니] 기쁜날을 축하하는 책 설문조사 이벤트 (4탄)",
-  "organizer": "북로그컴퍼니",
-  "prize_text": "네이버페이 포인트 5,000원권 (10명)",
-  "expected_krw": 5000,
-  "deadline_date": "2026-12-23",
-  "announce_date": "2026-12-24",
-  "url": "https://form.naver.com/response/2kmTVQDGbw4",
-  "is_no_login": false
- },
- {
-  "id": 188,
-  "category": "event",
-  "title": "2026년 KCA 국정과제 국민체감도 설문조사",
-  "organizer": "한국방송통신전파진흥원(KCA)",
-  "prize_text": "디지털 온누리상품권 2만 원 (50명)",
-  "expected_krw": 20000,
-  "deadline_date": "2026-12-23",
-  "announce_date": "",
-  "url": "https://form.naver.com/response/IT7o18tHJUg",
-  "is_no_login": true
- },
- {
-  "id": 190,
-  "category": "event",
-  "title": "2026년 KCA 혁신과제 국민 체감도 조사표",
-  "organizer": "한국방송통신전파진흥원(KCA)",
-  "prize_text": "디지털 온누리상품권 2만 원 (60명)",
-  "expected_krw": 20000,
-  "deadline_date": "2026-12-23",
-  "announce_date": "",
-  "url": "https://form.naver.com/response/78Jo0sCkMwQ",
-  "is_no_login": true
- },
- {
-  "id": 85,
-  "category": "contest",
-  "title": "1004섬 분재정원 새 이름 공모전",
-  "organizer": "신안군",
-  "prize_text": "최우수 100만원·우수 50만원·장려 20만원 2명",
-  "expected_krw": 1000000,
-  "deadline_date": "2026-12-23 18:00",
-  "announce_date": "2027-02",
-  "url": "https://jjubjjub.com/contest/374",
-  "is_no_login": true
- },
- {
   "id": 112,
   "category": "event",
   "title": "2026 국민의 선택 정책 MVP 투표 (기획예산처)",
@@ -129,6 +57,42 @@
   "deadline_date": "2026-12-24",
   "announce_date": "",
   "url": "https://form.naver.com/response/FolmPOA1eyh",
+  "is_no_login": true
+ },
+ {
+  "id": 282,
+  "category": "event",
+  "title": "2026 당신의 영주 축제 취향은? 투표",
+  "organizer": "영주시",
+  "prize_text": "투썸플레이스 커피 쿠폰 5,000원권 96명",
+  "expected_krw": 5000,
+  "deadline_date": "2026-12-24",
+  "announce_date": "2026-12-28",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSfFaB-C2s7vJQ04jhDgnQ0i5eHxaTVt_kPyiyuDzobDQScaEQ/viewform",
+  "is_no_login": true
+ },
+ {
+  "id": 283,
+  "category": "event",
+  "title": "2026 동래구 평생학습 수요조사",
+  "organizer": "부산광역시 동래구(평생교육과)",
+  "prize_text": "커피쿠폰 300명",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-24",
+  "announce_date": "2027-01-04",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSfDfT8iKLmy9kNDkvqjNjTofcCr0Ek-CArHgV8e3HPdqWHq5A/viewform",
+  "is_no_login": true
+ },
+ {
+  "id": 284,
+  "category": "event",
+  "title": "평택시 보건소 지역주민 건강요구도 조사",
+  "organizer": "평택시(평택보건소)",
+  "prize_text": "모바일 커피쿠폰 2,000원 100명",
+  "expected_krw": 2000,
+  "deadline_date": "2026-12-24",
+  "announce_date": "",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSf6wzrr6-pQT_F_2lU5lOQ1ii82tHK1uFIpHmI_S5AMdFwOSQ/viewform",
   "is_no_login": true
  },
  {
@@ -360,6 +324,18 @@
   "is_no_login": false
  },
  {
+  "id": 287,
+  "category": "event",
+  "title": "국악사전 인물편 공개 기념 초성 이벤트 — 나와 초성이 같은 국악인은 누구?",
+  "organizer": "국립국악원",
+  "prize_text": "커피 기프티콘 50명",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-27",
+  "announce_date": "2026-12-28",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSf_1IQpJeoEozmMnNROgWDXXaX945lmnAmxYUHkmHWF1oBY4Q/viewform",
+  "is_no_login": true
+ },
+ {
   "id": 73,
   "category": "event",
   "title": "홍보 이벤트 만족도 조사",
@@ -526,6 +502,18 @@
   "announce_date": "2027-01-15",
   "url": "https://intraplus.gov.kr/mngpor/otsd/surveyMng/srvyUrl.do?param=6d454e1b8902a98ce3a262f056e443932682f8aef8e9b22071cfa111b3d3db38:6c60e1d6e425c35b8af67a9d8dbe4949:lHdVIpeyQ1mgAUY+ndvITspRZJaiHMplLsImCR3IfHAMOfs4LUqozbvhd/9CLPalD1WoqpjxokIDjcjli6WuNA==",
   "is_no_login": false
+ },
+ {
+  "id": 285,
+  "category": "event",
+  "title": "2026년 한국콘텐츠진흥원 SNS 이용 만족도 및 정책사업 체감도 조사",
+  "organizer": "한국콘텐츠진흥원",
+  "prize_text": "네이버페이 포인트 1만원권 250명",
+  "expected_krw": 10000,
+  "deadline_date": "2026-12-30",
+  "announce_date": "2027-01-07",
+  "url": "https://form.naver.com/response/9y1ZKj5HJeS",
+  "is_no_login": true
  },
  {
   "id": 38,
@@ -909,6 +897,18 @@
   "deadline_date": "2026-12-31",
   "announce_date": "",
   "url": "https://www.hangeul.go.kr/webzine/202612/sub3_2.html",
+  "is_no_login": true
+ },
+ {
+  "id": 286,
+  "category": "event",
+  "title": "통일플러스센터 홈페이지 2026년도 만족도 설문조사",
+  "organizer": "통일부 통일플러스센터",
+  "prize_text": "스타벅스 아메리카노 Tall 모바일 상품권 50명",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-31",
+  "announce_date": "2027-01-04",
+  "url": "https://form.naver.com/response/59eD6Nhi0bG",
   "is_no_login": true
  },
  {
