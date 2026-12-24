@@ -156,6 +156,42 @@
   "is_no_login": false
  },
  {
+  "id": 290,
+  "category": "event",
+  "title": "소니코리아 에코매거진 Eco Quiz (2026년 11~12월호)",
+  "organizer": "소니코리아",
+  "prize_text": "네이버포인트 1만원권 10명",
+  "expected_krw": 10000,
+  "deadline_date": "2026-12-25",
+  "announce_date": "",
+  "url": "https://forms.cloud.microsoft/r/3Q1LfX3b09",
+  "is_no_login": true
+ },
+ {
+  "id": 293,
+  "category": "event",
+  "title": "용산기지 둘레길 산책 시민 의견 이벤트",
+  "organizer": "서울시(용산기지 둘레길)",
+  "prize_text": "소정의 경품 (인원 미표기)",
+  "expected_krw": 0,
+  "deadline_date": "2026-12-25",
+  "announce_date": "2026-12-28",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLScIZGpPovSRmu9UzYJzD2FZR04ihg_fHhEtHZPhHfZhjnwUGw/viewform",
+  "is_no_login": false
+ },
+ {
+  "id": 294,
+  "category": "event",
+  "title": "용산공원 시민참여프로그램 시민 의견 이벤트",
+  "organizer": "서울시",
+  "prize_text": "소정의 경품 (인원 미표기)",
+  "expected_krw": 0,
+  "deadline_date": "2026-12-25",
+  "announce_date": "2026-12-28",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSdNNMfgwDS8FYnzYQeniAFAdcJsQ6Z6WRSeElMj5Vv6Cv82pQ/viewform",
+  "is_no_login": false
+ },
+ {
   "id": 251,
   "category": "event",
   "title": "〈내 곁에 국민연금〉 2026년 하반기호 독자 목소리",
@@ -334,6 +370,30 @@
   "announce_date": "2026-12-28",
   "url": "https://docs.google.com/forms/d/e/1FAIpQLSf_1IQpJeoEozmMnNROgWDXXaX945lmnAmxYUHkmHWF1oBY4Q/viewform",
   "is_no_login": true
+ },
+ {
+  "id": 291,
+  "category": "event",
+  "title": "체리팟(제제듀) 모두의 AI 챌린지",
+  "organizer": "체리팟(제제듀)",
+  "prize_text": "투썸플레이스 커피 교환권 100명",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-27",
+  "announce_date": "",
+  "url": "https://event-giftbiz.kakao.com/apply/2026121117320394503",
+  "is_no_login": false
+ },
+ {
+  "id": 292,
+  "category": "event",
+  "title": "2027년 대한민국 문화도시 안성에 바란다 (문화도시안성 설문)",
+  "organizer": "안성시(문화도시안성)",
+  "prize_text": "이디야 아메리카노 25명",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-27",
+  "announce_date": "2026-12-28",
+  "url": "https://form.naver.com/response/BsBLVtmP7Xa",
+  "is_no_login": false
  },
  {
   "id": 73,
@@ -912,6 +972,18 @@
   "is_no_login": true
  },
  {
+  "id": 288,
+  "category": "event",
+  "title": "상미당(SPC) 뉴스룸 가로세로 낱말 퍼즐 이벤트",
+  "organizer": "상미당(SPC)",
+  "prize_text": "해피콘 1만원권 10명·해피콘 2만원권 5명·해피 폭탄 패키지 3명 (총 18명)",
+  "expected_krw": 20000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "https://www.smdnewsroom.co.kr/spc-event-2026-1210/",
+  "is_no_login": true
+ },
+ {
   "id": 109,
   "category": "contest",
   "title": "남해군 레인보우전망대 새 이름 공모",
@@ -946,6 +1018,18 @@
   "announce_date": "2027-01",
   "url": "https://mediahub.seoul.go.kr/archives/2020372",
   "is_no_login": false
+ },
+ {
+  "id": 289,
+  "category": "event",
+  "title": "웹진 「무돌씨의 마르지 않는 샘」 만족도조사",
+  "organizer": "광주인재평생교육진흥원",
+  "prize_text": "배달의민족 5만원권 10명·올리브영 1만원권 10명·커피 쿠폰 200명 (총 220명)",
+  "expected_krw": 50000,
+  "deadline_date": "2027-01-05",
+  "announce_date": "2027-01-11",
+  "url": "https://form.naver.com/response/KPHI7f3KADj",
+  "is_no_login": true
  },
  {
   "id": 90,
