@@ -432,6 +432,18 @@
   "is_no_login": false
  },
  {
+  "id": 299,
+  "category": "event",
+  "title": "2026년도 국립박물관문화재단 누리집 만족도 조사",
+  "organizer": "국립박물관문화재단",
+  "prize_text": "커피 기프티콘 (추첨, 인원 미표기)",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-27",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/A2bCh8gFUVm",
+  "is_no_login": false
+ },
+ {
   "id": 73,
   "category": "event",
   "title": "홍보 이벤트 만족도 조사",
@@ -1149,6 +1161,18 @@
   "deadline_date": "2027-01-29 12:00",
   "announce_date": "",
   "url": "https://ddalkak.work/events/daedeok-lifelong-course-demand-2612",
+  "is_no_login": true
+ },
+ {
+  "id": 300,
+  "category": "event",
+  "title": "166호 독자 이벤트 : 의회 속 숨은 공간 찾기",
+  "organizer": "인천광역시의회",
+  "prize_text": "소정의 상품 6명",
+  "expected_krw": 0,
+  "deadline_date": "2027-01-30",
+  "announce_date": "",
+  "url": "https://www.icouncil.go.kr/quiz/quizMastDetail.do?quiz_seq=80",
   "is_no_login": true
  },
  {
