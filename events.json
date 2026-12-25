@@ -96,6 +96,18 @@
   "is_no_login": false
  },
  {
+  "id": 311,
+  "category": "event",
+  "title": "hy 한국야쿠르트 메리 (야)쿠리스마스 댓글 이벤트",
+  "organizer": "hy(한국야쿠르트)",
+  "prize_text": "네이버페이 포인트 5천원 (30명)",
+  "expected_krw": 5000,
+  "deadline_date": "2026-12-25",
+  "announce_date": "2027-01-04",
+  "url": "https://www.instagram.com/p/DhU1LgkoOC2/",
+  "is_no_login": false
+ },
+ {
   "id": 251,
   "category": "event",
   "title": "〈내 곁에 국민연금〉 2026년 하반기호 독자 목소리",
@@ -420,6 +432,18 @@
   "is_no_login": true
  },
  {
+  "id": 307,
+  "category": "event",
+  "title": "2026 생활체육포털(핫둘핫둘서울) 홈페이지 만족도조사",
+  "organizer": "서울특별시 체육진흥과 (서울시 생활체육포털)",
+  "prize_text": "커피 쿠폰 (50명)",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-28",
+  "announce_date": "",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSfYkNrrDTJfk4k3NPvZwKqwoJXp8dGNM7oL4_r1IFeWKcbKDQ/viewform",
+  "is_no_login": false
+ },
+ {
   "id": 84,
   "category": "contest",
   "title": "코로나 피해 소상공인 특별채무조정 프로그램 명칭 공모전",
@@ -514,6 +538,18 @@
   "announce_date": "2027-01-07",
   "url": "https://form.naver.com/response/9y1ZKj5HJeS",
   "is_no_login": true
+ },
+ {
+  "id": 310,
+  "category": "event",
+  "title": "맘스터치 올해의 성취 댓글 이벤트",
+  "organizer": "맘스터치",
+  "prize_text": "맘스터치 모바일 금액권 5천원권 (5명)",
+  "expected_krw": 5000,
+  "deadline_date": "2026-12-30",
+  "announce_date": "2027-01-06",
+  "url": "https://www.instagram.com/p/DhFXVlixVvM/",
+  "is_no_login": false
  },
  {
   "id": 38,
@@ -808,8 +844,8 @@
   "category": "event",
   "title": "국회예산정책처 2026년 12월 재정퀴즈",
   "organizer": "국회예산정책처",
-  "prize_text": "",
-  "expected_krw": 0,
+  "prize_text": "모바일 커피쿠폰 (정답자 중 추첨, 인원 미표기)",
+  "expected_krw": 4500,
   "deadline_date": "2026-12-31",
   "announce_date": "",
   "url": "https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020",
@@ -1044,6 +1080,18 @@
   "is_no_login": false
  },
  {
+  "id": 309,
+  "category": "event",
+  "title": "유한대학교 크리스마스 OX 퀴즈 (수능을 보지 않은 루돌프도 유한대에 갈 수 있을까?)",
+  "organizer": "유한대학교",
+  "prize_text": "맥도날드 모바일금액권 5천원권 (10명)",
+  "expected_krw": 5000,
+  "deadline_date": "2027-01-08",
+  "announce_date": "2027-01-11",
+  "url": "https://www.instagram.com/p/DhVeXqvwrx8/",
+  "is_no_login": false
+ },
+ {
   "id": 265,
   "category": "event",
   "title": "2027년 광명시 시민과의 대화 사전 설문조사",
@@ -1125,6 +1173,18 @@
   "deadline_date": "2027-01-31",
   "announce_date": "",
   "url": "https://form.naver.com/response/2pXUL1tmU8h",
+  "is_no_login": true
+ },
+ {
+  "id": 308,
+  "category": "event",
+  "title": "2026 생물지기 겨울호 이모지 퀴즈 (국립생물자원관)",
+  "organizer": "국립생물자원관 (자연환경 연구기관 통합 웹진 생물지기, 운영 수탁 큐라인)",
+  "prize_text": "컬쳐랜드 전국편의점금액권 2만원권 (15명)",
+  "expected_krw": 20000,
+  "deadline_date": "2027-02-26",
+  "announce_date": "2027-03-15",
+  "url": "https://ehistory.cafe24.com/wp/bio202612/",
   "is_no_login": true
  },
  {
