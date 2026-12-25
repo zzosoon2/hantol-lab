@@ -1,149 +1,5 @@
 [
  {
-  "id": 112,
-  "category": "event",
-  "title": "2026 국민의 선택 정책 MVP 투표 (기획예산처)",
-  "organizer": "기획예산처",
-  "prize_text": "커피 2만원 100명",
-  "expected_krw": 20000,
-  "deadline_date": "2026-12-24",
-  "announce_date": "",
-  "url": "https://mpb.opentest.kr/",
-  "is_no_login": true
- },
- {
-  "id": 167,
-  "category": "event",
-  "title": "제10대 인천광역시의회 시민께 드리는 4가지 약속 댓글 이벤트",
-  "organizer": "인천광역시의회",
-  "prize_text": "CGV 기프트카드 3만원 3명 + 메가커피 아메리카노 30명",
-  "expected_krw": 30000,
-  "deadline_date": "2026-12-24",
-  "announce_date": "",
-  "url": "https://youtube.com/watch?v=bS120O",
-  "is_no_login": false
- },
- {
-  "id": 169,
-  "category": "event",
-  "title": "2026 경륜·경정 브랜드 공감도 조사 이벤트",
-  "organizer": "국민체육진흥공단 경륜경정총괄본부",
-  "prize_text": "네이버페이 포인트 5,000원권 (200명)",
-  "expected_krw": 5000,
-  "deadline_date": "2026-12-24",
-  "announce_date": "2026-12-30",
-  "url": "https://form.naver.com/response/JrXZLp8092S",
-  "is_no_login": true
- },
- {
-  "id": 194,
-  "category": "event",
-  "title": "루마버텍스 미친 기프트 대전 (썬팅 질문·응모)",
-  "organizer": "루마코리아(루마버텍스)",
-  "prize_text": "순금 3돈 황금마로·갤럭시 Z폴드8·LG 스탠바이미2·에르메스 카드지갑 등 200여 품목 (12월 매일 1명 추첨, 시공권 포함)",
-  "expected_krw": 2000000,
-  "deadline_date": "2026-12-24",
-  "announce_date": "2026-12-31",
-  "url": "https://walla.my/a/YT",
-  "is_no_login": true
- },
- {
-  "id": 277,
-  "category": "event",
-  "title": "한국청소년활동진흥원 청소년 글로벌 역량강화 사업 인지도 및 수요조사",
-  "organizer": "한국청소년활동진흥원",
-  "prize_text": "편의점 모바일 기프티콘 5,000원권 100명",
-  "expected_krw": 5000,
-  "deadline_date": "2026-12-24",
-  "announce_date": "",
-  "url": "https://form.naver.com/response/FolmPOA1eyh",
-  "is_no_login": true
- },
- {
-  "id": 282,
-  "category": "event",
-  "title": "2026 당신의 영주 축제 취향은? 투표",
-  "organizer": "영주시",
-  "prize_text": "투썸플레이스 커피 쿠폰 5,000원권 96명",
-  "expected_krw": 5000,
-  "deadline_date": "2026-12-24",
-  "announce_date": "2026-12-28",
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLSfFaB-C2s7vJQ04jhDgnQ0i5eHxaTVt_kPyiyuDzobDQScaEQ/viewform",
-  "is_no_login": true
- },
- {
-  "id": 283,
-  "category": "event",
-  "title": "2026 동래구 평생학습 수요조사",
-  "organizer": "부산광역시 동래구(평생교육과)",
-  "prize_text": "커피쿠폰 300명",
-  "expected_krw": 4500,
-  "deadline_date": "2026-12-24",
-  "announce_date": "2027-01-04",
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLSfDfT8iKLmy9kNDkvqjNjTofcCr0Ek-CArHgV8e3HPdqWHq5A/viewform",
-  "is_no_login": true
- },
- {
-  "id": 284,
-  "category": "event",
-  "title": "평택시 보건소 지역주민 건강요구도 조사",
-  "organizer": "평택시(평택보건소)",
-  "prize_text": "모바일 커피쿠폰 2,000원 100명",
-  "expected_krw": 2000,
-  "deadline_date": "2026-12-24",
-  "announce_date": "",
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLSf6wzrr6-pQT_F_2lU5lOQ1ii82tHK1uFIpHmI_S5AMdFwOSQ/viewform",
-  "is_no_login": true
- },
- {
-  "id": 295,
-  "category": "event",
-  "title": "농식품 공공데이터 신규개방 수요 및 만족도 조사",
-  "organizer": "농림축산식품부·농림수산식품교육문화정보원(농정원)",
-  "prize_text": "모바일 커피 쿠폰 5,000원 100명",
-  "expected_krw": 5000,
-  "deadline_date": "2026-12-24",
-  "announce_date": "",
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLScSgF2m7Sn854-B-5FSkCBCAhR0rXMOgfCq7t4clGt-6zfHgQ/viewform",
-  "is_no_login": true
- },
- {
-  "id": 297,
-  "category": "event",
-  "title": "국가무형유산 공개행사 설문조사 이벤트",
-  "organizer": "국가유산진흥원(K.CRAFT)",
-  "prize_text": "네이버페이 포인트 2만 원 400명",
-  "expected_krw": 20000,
-  "deadline_date": "2026-12-24",
-  "announce_date": "2026-12-29",
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLSdcfxuKmJ8itJIks83kDi3vq2dhWIYpN0KLhF9QLabuEo3EAg/viewform",
-  "is_no_login": false
- },
- {
-  "id": 298,
-  "category": "event",
-  "title": "[쁘띠시그널] 김블루를 찾아라! 이벤트 응모",
-  "organizer": "쁘띠플래닛",
-  "prize_text": "치킨 기프티콘 10명",
-  "expected_krw": 20000,
-  "deadline_date": "2026-12-24",
-  "announce_date": "",
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLScfbmRvHEaaysbL_WamFr1oCFhG58c07gyn8RhIpqT76swaSw/viewform",
-  "is_no_login": false
- },
- {
-  "id": 68,
-  "category": "event",
-  "title": "SH 청렴일보 도전! 시민 팩트체커 퀴즈",
-  "organizer": "서울주택도시개발공사",
-  "prize_text": "커피 기프티콘 100명",
-  "expected_krw": 5000,
-  "deadline_date": "2026-12-24 18:00",
-  "announce_date": "",
-  "url": "https://form.naver.com/response/IMG7wP92VsG",
-  "is_no_login": true
- },
- {
   "id": 132,
   "category": "event",
   "title": "동학농민혁명기념재단 소식지 「녹두꽃」 설문",
@@ -228,6 +84,18 @@
   "is_no_login": false
  },
  {
+  "id": 303,
+  "category": "event",
+  "title": "서울사랑 2026 송년이벤트 — 서울을 선물하세요",
+  "organizer": "서울특별시",
+  "prize_text": "모바일 커피 쿠폰 (이벤트별 추첨)",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-25",
+  "announce_date": "2026-12-29",
+  "url": "https://love.seoul.go.kr/event/evt26yearEnd.do",
+  "is_no_login": false
+ },
+ {
   "id": 251,
   "category": "event",
   "title": "〈내 곁에 국민연금〉 2026년 하반기호 독자 목소리",
@@ -262,6 +130,18 @@
   "announce_date": "",
   "url": "https://docs.google.com/forms/d/e/1FAIpQLSdzwkwUrIJh2NfisZKHkHhlDrXH4zSYcRmJUzfjItnSk8-xfQ/viewform",
   "is_no_login": true
+ },
+ {
+  "id": 302,
+  "category": "event",
+  "title": "2026년 사학연금 홈페이지 설문 조사",
+  "organizer": "사립학교교직원연금공단(사학연금)",
+  "prize_text": "CU 모바일상품권 5,000원권 (100명)",
+  "expected_krw": 5000,
+  "deadline_date": "2026-12-26",
+  "announce_date": "2026-12-29",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSfVSeYPOrABWDn0Dhf2a95o6TTPILGi37gvE3tTfShE99QkCQ/viewform",
+  "is_no_login": false
  },
  {
   "id": 71,
@@ -1041,6 +921,18 @@
   "deadline_date": "2026-12-31",
   "announce_date": "",
   "url": "https://www.saemangeum.go.kr/sda/qustn/form.do?key=2012055223628",
+  "is_no_login": true
+ },
+ {
+  "id": 301,
+  "category": "event",
+  "title": "2026년 부산항만공사 홈페이지 만족도 조사",
+  "organizer": "부산항만공사(BPA)",
+  "prize_text": "모바일 커피쿠폰 (20명)",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSeQHo_4l-rV6SpZt-csTup9-B1n0EzGGYa05wWwxgY1FrVbdw/viewform",
   "is_no_login": true
  },
  {
