@@ -288,6 +288,18 @@
   "is_no_login": false
  },
  {
+  "id": 322,
+  "category": "event",
+  "title": "대구시 금주의 퀴즈 제384회",
+  "organizer": "대구광역시",
+  "prize_text": "모바일 상품권 5,000원 (10명 추첨)",
+  "expected_krw": 5000,
+  "deadline_date": "2026-12-27",
+  "announce_date": "2026-12-28",
+  "url": "https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=384",
+  "is_no_login": true
+ },
+ {
   "id": 73,
   "category": "event",
   "title": "홍보 이벤트 만족도 조사",
@@ -406,6 +418,18 @@
   "announce_date": "2026-12-31",
   "url": "https://docs.google.com/forms/d/e/1FAIpQLSeZEkNvsSC-AUp7UPAo_0B0KoZo0xmlur5A40WGzwvPJ0XlSg/viewform",
   "is_no_login": true
+ },
+ {
+  "id": 323,
+  "category": "event",
+  "title": "2026년 올림픽공원 공연장 인지도 조사 (한국체육산업개발)",
+  "organizer": "한국체육산업개발(주)",
+  "prize_text": "모바일 커피 쿠폰 (100명 추첨)",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-28",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/7hjqyk9l8hE",
+  "is_no_login": false
  },
  {
   "id": 84,
@@ -984,6 +1008,30 @@
   "is_no_login": false
  },
  {
+  "id": 320,
+  "category": "event",
+  "title": "2027년 국민과 함께하는 올해의 자연유산(천연기념물, 명승) 선정 투표 (국가유산청)",
+  "organizer": "국가유산청 (국민생각함)",
+  "prize_text": "모바일 상품권 1만 원 상당 (30명 추첨)",
+  "expected_krw": 10000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "https://www.epeople.go.kr/idea/cha/1AE-2612-0000802/detail.npaid",
+  "is_no_login": false
+ },
+ {
+  "id": 324,
+  "category": "event",
+  "title": "2026년 <TS매거진> 겨울호 사진 속 공간 맞추기 이벤트 (한국교통안전공단)",
+  "organizer": "한국교통안전공단",
+  "prize_text": "커피 교환권 추첨 (인원 미표기)",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSeioX9pDihYfD9PN4GeHuCXy7ebh49j_zWTiqWM2uWXVqm3zQ/viewform",
+  "is_no_login": true
+ },
+ {
   "id": 109,
   "category": "contest",
   "title": "남해군 레인보우전망대 새 이름 공모",
@@ -994,6 +1042,18 @@
   "announce_date": "",
   "url": "https://jjubjjub.com/contest/962",
   "is_no_login": true
+ },
+ {
+  "id": 325,
+  "category": "event",
+  "title": "한국지역정보개발원 초성퀴즈 이벤트 「초성퀴즈 풀고 경품 받자」",
+  "organizer": "한국지역정보개발원",
+  "prize_text": "도미노피자 기프티콘 (6명 추첨)",
+  "expected_krw": 15000,
+  "deadline_date": "2027-01-03",
+  "announce_date": "",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSexYEPikhLbbbAys4K_UfFzZ0Aefb_NIMwJ9pQpbVC2iDSvAQ/viewform",
+  "is_no_login": false
  },
  {
   "id": 108,
@@ -1041,6 +1101,18 @@
   "deadline_date": "2027-01-07",
   "announce_date": "2027-01-13",
   "url": "https://www.instagram.com/p/DgoJbFmgd9G/",
+  "is_no_login": false
+ },
+ {
+  "id": 321,
+  "category": "event",
+  "title": "KIGAM e-소식지 <지질자원사람> 및 공식 SNS 채널 만족도조사",
+  "organizer": "한국지질자원연구원(KIGAM)",
+  "prize_text": "네이버페이 모바일 기프티콘 1만 원권 (30명 추첨)",
+  "expected_krw": 10000,
+  "deadline_date": "2027-01-07",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/FJ79E5yC8NY",
   "is_no_login": false
  },
  {
@@ -1149,6 +1221,18 @@
   "deadline_date": "2027-01-31",
   "announce_date": "",
   "url": "https://form.naver.com/response/2pXUL1tmU8h",
+  "is_no_login": true
+ },
+ {
+  "id": 326,
+  "category": "event",
+  "title": "<FOR YOU+> 겨울호 퀴즈 이벤트 (강동경희대학교병원)",
+  "organizer": "강동경희대학교병원",
+  "prize_text": "커피 기프티콘 (10명 추첨)",
+  "expected_krw": 4500,
+  "deadline_date": "2027-01-31",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/KhUm4JnbYck",
   "is_no_login": true
  },
  {
