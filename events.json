@@ -264,6 +264,30 @@
   "is_no_login": false
  },
  {
+  "id": 317,
+  "category": "event",
+  "title": "행복을 잇는 장애인식개선 낱말퀴즈 이벤트 (성남시장애인가족지원센터)",
+  "organizer": "성남시장애인가족지원센터",
+  "prize_text": "다이소 모바일 상품권 5,000원권 (정답자 선착순 200명)",
+  "expected_krw": 5000,
+  "deadline_date": "2026-12-27",
+  "announce_date": "2026-12-29",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSdnoqc7TwcwXpf78XLDqXPotdSK96dKq-gMUcMcea4jn-yl4w/viewform",
+  "is_no_login": true
+ },
+ {
+  "id": 318,
+  "category": "event",
+  "title": "2026 인천항만공사 SNS 만족도 조사",
+  "organizer": "인천항만공사(IPA)",
+  "prize_text": "투썸플레이스 커피·디저트 세트 (100명 추첨)",
+  "expected_krw": 12000,
+  "deadline_date": "2026-12-27",
+  "announce_date": "2026-12-30",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSdM3jhYLTScfKSD-nUk3mQjBz--N1UVDeGAMQ_0ESgA8B_c3A/viewform",
+  "is_no_login": false
+ },
+ {
   "id": 73,
   "category": "event",
   "title": "홍보 이벤트 만족도 조사",
