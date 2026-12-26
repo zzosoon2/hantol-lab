@@ -396,6 +396,18 @@
   "is_no_login": false
  },
  {
+  "id": 319,
+  "category": "event",
+  "title": "2026 경기문화재단 고객소통채널 이용자 만족도 조사",
+  "organizer": "경기문화재단",
+  "prize_text": "GS25 모바일 상품권 2,000원권 (300명 추첨)",
+  "expected_krw": 2000,
+  "deadline_date": "2026-12-28",
+  "announce_date": "2026-12-31",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSeZEkNvsSC-AUp7UPAo_0B0KoZo0xmlur5A40WGzwvPJ0XlSg/viewform",
+  "is_no_login": true
+ },
+ {
   "id": 84,
   "category": "contest",
   "title": "코로나 피해 소상공인 특별채무조정 프로그램 명칭 공모전",
