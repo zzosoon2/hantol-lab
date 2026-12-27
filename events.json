@@ -1044,6 +1044,30 @@
   "is_no_login": false
  },
  {
+  "id": 333,
+  "category": "event",
+  "title": "12월 <사랑의열매> 웹진 이모지 퀴즈 (사회복지공동모금회)",
+  "organizer": "사회복지공동모금회(사랑의열매)",
+  "prize_text": "커피 기프티콘 (5명 추첨)",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-31",
+  "announce_date": "2027-01-08",
+  "url": "https://nanumnews.or.kr/event/event.html",
+  "is_no_login": true
+ },
+ {
+  "id": 335,
+  "category": "event",
+  "title": "2026년 군산시 공식 홍보채널 이용 만족도 조사",
+  "organizer": "군산시",
+  "prize_text": "CJ상품권 1만 원권 (100명 추첨)",
+  "expected_krw": 10000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "2027-01-08",
+  "url": "https://form.naver.com/response/K2yehtXILkv",
+  "is_no_login": false
+ },
+ {
   "id": 109,
   "category": "contest",
   "title": "남해군 레인보우전망대 새 이름 공모",
@@ -1054,6 +1078,30 @@
   "announce_date": "",
   "url": "https://jjubjjub.com/contest/962",
   "is_no_login": true
+ },
+ {
+  "id": 338,
+  "category": "event",
+  "title": "모두의 창업 더 파이널 3회 예고편 댓글 이벤트 (JTBC)",
+  "organizer": "JTBC 〈모두의 창업 더 파이널〉",
+  "prize_text": "메가MGC커피 아메리카노 (50명 추첨)",
+  "expected_krw": 4500,
+  "deadline_date": "2027-01-01",
+  "announce_date": "2027-01-08",
+  "url": "https://www.youtube.com/watch?v=TM8mxIDgqlg",
+  "is_no_login": false
+ },
+ {
+  "id": 337,
+  "category": "event",
+  "title": "레일플러스 채널 개설 10주년 기념 구독자 이벤트",
+  "organizer": "레일플러스(Rail Plus)",
+  "prize_text": "신세계상품권 10만 원 1명·BBQ 황금올리브 치킨+콜라 2명·배달의민족 1만 원권 4명·메가커피 아이스 아메리카노 20명 (총 27명 추첨)",
+  "expected_krw": 100000,
+  "deadline_date": "2027-01-02",
+  "announce_date": "2027-01-03",
+  "url": "https://www.youtube.com/watch?v=W6SwouaiJ5A",
+  "is_no_login": false
  },
  {
   "id": 325,
@@ -1104,6 +1152,18 @@
   "is_no_login": true
  },
  {
+  "id": 336,
+  "category": "event",
+  "title": "직장인의 OTT/영화관 트렌드 서베이 (스페이스애드)",
+  "organizer": "스페이스애드",
+  "prize_text": "메가MGC커피 아메리카노(HOT) 기프티콘 (100명 추첨)",
+  "expected_krw": 4500,
+  "deadline_date": "2027-01-05",
+  "announce_date": "2027-01-13",
+  "url": "https://smore.im/form/t9C1jqycK8",
+  "is_no_login": false
+ },
+ {
   "id": 90,
   "category": "event",
   "title": "유원대학교 인스타그램 팔로우 이벤트",
@@ -1152,6 +1212,18 @@
   "is_no_login": false
  },
  {
+  "id": 332,
+  "category": "event",
+  "title": "[수달코리아] 신제품 '멀티 스프레이(Multi Spray)' 출시 기념 퀴즈 이벤트",
+  "organizer": "수달코리아(SOUDAL KOREA)",
+  "prize_text": "스타벅스 모바일 상품권 5만 원권 3명·3만 원권 5명 + 멀티 스프레이 100명 (총 108명 추첨)",
+  "expected_krw": 50000,
+  "deadline_date": "2027-01-08",
+  "announce_date": "2027-01-15",
+  "url": "https://form.naver.com/response/APdqZKtiNhC",
+  "is_no_login": true
+ },
+ {
   "id": 265,
   "category": "event",
   "title": "2027년 광명시 시민과의 대화 사전 설문조사",
@@ -1173,6 +1245,18 @@
   "deadline_date": "2027-01-14",
   "announce_date": "2027-01-18",
   "url": "https://www.instagram.com/p/Dg6TGM4ymVI/",
+  "is_no_login": false
+ },
+ {
+  "id": 334,
+  "category": "event",
+  "title": "KD&U 12월호 AI 톡톡 Ep.6 퀴즈 이벤트 (한전KDN)",
+  "organizer": "한전KDN",
+  "prize_text": "커피 기프티콘 1만 원권 (10명 추첨)",
+  "expected_krw": 10000,
+  "deadline_date": "2027-01-15",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/1MRbjaNBase",
   "is_no_login": false
  },
  {
