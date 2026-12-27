@@ -1020,6 +1020,30 @@
   "is_no_login": true
  },
  {
+  "id": 330,
+  "category": "event",
+  "title": "글로벌 게임산업 트렌드 Vol.79 만족도 조사 (한국콘텐츠진흥원)",
+  "organizer": "한국콘텐츠진흥원(KOCCA)",
+  "prize_text": "배달의민족 2만 원권 20명 + KOCCA LED 키캡 키링 10명 (총 30명 추첨)",
+  "expected_krw": 20000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "https://www.kocca.kr/global/2026_9+10/survey.html",
+  "is_no_login": false
+ },
+ {
+  "id": 331,
+  "category": "event",
+  "title": "2026년 수산정보통합시스템 사용자 서비스 만족도 조사 - 수산정보포털(대민) (해양수산부)",
+  "organizer": "해양수산부 수산직불제팀",
+  "prize_text": "모바일 기프티콘 20명 추첨 (금액 미기재)",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "https://www.fips.go.kr/fdpms/srvy/actionSrvyInfo.do?popupAt=Y&qustnrId=S0016",
+  "is_no_login": false
+ },
+ {
   "id": 109,
   "category": "contest",
   "title": "남해군 레인보우전망대 새 이름 공모",
