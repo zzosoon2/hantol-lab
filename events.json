@@ -1,53 +1,5 @@
 [
  {
-  "id": 110,
-  "category": "contest",
-  "title": "2026년 제4회 힐링포스팅 공모 「안녕, 나의 2026년」",
-  "organizer": "서울시립영등포장애인복지관",
-  "prize_text": "순위 시상 없이 추첨 소정 상품",
-  "expected_krw": 0,
-  "deadline_date": "2026-12-26",
-  "announce_date": "",
-  "url": "https://form.naver.com/response/5l6URTTl9Jc",
-  "is_no_login": false
- },
- {
-  "id": 263,
-  "category": "event",
-  "title": "2026 인천광역시 도시재생지원센터 홈페이지 이용자 만족도 조사",
-  "organizer": "인천광역시 도시재생지원센터",
-  "prize_text": "메가커피 아메리카노 기프티콘 (참여자 전원·소진 시)",
-  "expected_krw": 4500,
-  "deadline_date": "2026-12-26",
-  "announce_date": "",
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLSdzwkwUrIJh2NfisZKHkHhlDrXH4zSYcRmJUzfjItnSk8-xfQ/viewform",
-  "is_no_login": true
- },
- {
-  "id": 302,
-  "category": "event",
-  "title": "2026년 사학연금 홈페이지 설문 조사",
-  "organizer": "사립학교교직원연금공단(사학연금)",
-  "prize_text": "CU 모바일상품권 5,000원권 (100명)",
-  "expected_krw": 5000,
-  "deadline_date": "2026-12-26",
-  "announce_date": "2026-12-29",
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLSfVSeYPOrABWDn0Dhf2a95o6TTPILGi37gvE3tTfShE99QkCQ/viewform",
-  "is_no_login": false
- },
- {
-  "id": 313,
-  "category": "event",
-  "title": "2027 광산구보 다이어리 📓이벤트",
-  "organizer": "전남광주통합특별시 광산구",
-  "prize_text": "2027 광산구보 다이어리 개인 200명·단체 20팀",
-  "expected_krw": 10000,
-  "deadline_date": "2026-12-26 18:00",
-  "announce_date": "",
-  "url": "https://form.naver.com/response/84wCDecTLX6",
-  "is_no_login": false
- },
- {
   "id": 71,
   "category": "event",
   "title": "비짓강원 SNS 만족도 설문조사",
@@ -298,6 +250,18 @@
   "announce_date": "2026-12-28",
   "url": "https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=384",
   "is_no_login": true
+ },
+ {
+  "id": 328,
+  "category": "event",
+  "title": "킨도 「꿈꾸는 소원트리」 — 가족 소원 작성 이벤트",
+  "organizer": "킨도",
+  "prize_text": "시그니엘 서울 더라운지 2인 이용권 1명, 메가커피 아이스아메리카노 300명 (총 301명)",
+  "expected_krw": 200000,
+  "deadline_date": "2026-12-27",
+  "announce_date": "2026-12-29",
+  "url": "https://kindohwish.co.kr/",
+  "is_no_login": false
  },
  {
   "id": 73,
@@ -1029,6 +993,18 @@
   "deadline_date": "2026-12-31",
   "announce_date": "",
   "url": "https://docs.google.com/forms/d/e/1FAIpQLSeioX9pDihYfD9PN4GeHuCXy7ebh49j_zWTiqWM2uWXVqm3zQ/viewform",
+  "is_no_login": true
+ },
+ {
+  "id": 327,
+  "category": "event",
+  "title": "2028 G20 정상회의 인천 유치 응원 서명 (인천광역시·Daum 공익캠페인)",
+  "organizer": "인천광역시·다음(Daum)",
+  "prize_text": "신세계백화점·이마트 상품권 3만 원권 20명, 메가MGC커피 아메리카노 200명 (총 220명)",
+  "expected_krw": 30000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "2027-01-08",
+  "url": "https://campaign.daum-kg.net/2028g20incheon/",
   "is_no_login": true
  },
  {
