@@ -1008,6 +1008,18 @@
   "is_no_login": true
  },
  {
+  "id": 329,
+  "category": "event",
+  "title": "2026년 영화의전당 고객만족도조사(영화)",
+  "organizer": "(재)영화의전당",
+  "prize_text": "영화의전당 영화 관람권 1인 2매 (영화 분야 10명 추첨·4개 분야 각 10명 총 40명)",
+  "expected_krw": 16000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSdMjzmL66Z3vO3APTSeDnKCiEl3rDqbVsMhW_eD1CnYf5o5SQ/viewform",
+  "is_no_login": true
+ },
+ {
   "id": 109,
   "category": "contest",
   "title": "남해군 레인보우전망대 새 이름 공모",
