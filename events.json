@@ -192,6 +192,18 @@
   "is_no_login": true
  },
  {
+  "id": 346,
+  "category": "event",
+  "title": "건설근로자공제회와 함께하는 겨울철 낱말 퀴즈 이벤트",
+  "organizer": "건설근로자공제회",
+  "prize_text": "메가커피 상품권 (정답자 중 추첨, 인원 미공지)",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-29",
+  "announce_date": "2026-12-30",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSdtogpS8OlCVRXD0tSkSKhraArBs2tgusnXUhfwzDNZXR9e_Q/viewform",
+  "is_no_login": true
+ },
+ {
   "id": 219,
   "category": "event",
   "title": "국가해양환경 온라인 교육센터 이용만족도 및 교육과정 설문조사 이벤트",
@@ -273,6 +285,18 @@
   "deadline_date": "2026-12-30",
   "announce_date": "2027-01-06",
   "url": "https://www.instagram.com/p/DhFXVlixVvM/",
+  "is_no_login": false
+ },
+ {
+  "id": 352,
+  "category": "event",
+  "title": "대전 중구청 네이버페이 이벤트",
+  "organizer": "대전광역시 중구청",
+  "prize_text": "네이버페이 3천 원권 (100명)·5천 원권 (200명)",
+  "expected_krw": 5000,
+  "deadline_date": "2026-12-30",
+  "announce_date": "",
+  "url": "https://www.instagram.com/p/Dg9VDAmhFQp/",
   "is_no_login": false
  },
  {
@@ -864,6 +888,54 @@
   "is_no_login": true
  },
  {
+  "id": 348,
+  "category": "event",
+  "title": "주양 10만 원 상품권 인스타그램 댓글 이벤트",
+  "organizer": "주양",
+  "prize_text": "10만 원 상품권 (10명)",
+  "expected_krw": 100000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "https://www.instagram.com/p/DhMpDxfGPRR",
+  "is_no_login": false
+ },
+ {
+  "id": 349,
+  "category": "event",
+  "title": "화깨수 연말 이벤트 (돔페리뇽·롯데 10만·스벅 5만)",
+  "organizer": "화깨수",
+  "prize_text": "돔페리뇽 1명·롯데상품권 10만 원 2명·스타벅스 5만 원 5명 (만 19세 이상, 제세 22%)",
+  "expected_krw": 100000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "https://www.instagram.com/reel/DgfFOVqSJzb/",
+  "is_no_login": false
+ },
+ {
+  "id": 350,
+  "category": "event",
+  "title": "[SOL ETF] SOL 미국AI광통신TOP2플러스 ETF(0282E0) 상장 기념 퀴즈 이벤트",
+  "organizer": "삼성자산운용 SOL ETF",
+  "prize_text": "메가커피 기프티콘 (500명)",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/5IJ47nZMnTU",
+  "is_no_login": false
+ },
+ {
+  "id": 351,
+  "category": "event",
+  "title": "[12월] 부산문화포털 다봄 인스타그램 팔로우 이벤트",
+  "organizer": "부산문화포털 다봄 (부산문화재단)",
+  "prize_text": "메가커피 기프티콘 (300명)",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/JYRqbpHDOhd",
+  "is_no_login": false
+ },
+ {
   "id": 109,
   "category": "contest",
   "title": "남해군 레인보우전망대 새 이름 공모",
@@ -888,6 +960,18 @@
   "is_no_login": false
  },
  {
+  "id": 347,
+  "category": "event",
+  "title": "[이벤트] 천안흥타령관 캐릭터 이름을 지어줄래?",
+  "organizer": "천안흥타령관 (천안박물관)",
+  "prize_text": "배달상품권 2만 원권 (2명)·토스트 상품권 5천 원권 (20명) 추첨",
+  "expected_krw": 20000,
+  "deadline_date": "2027-01-01",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/8CLfitHlb5c",
+  "is_no_login": false
+ },
+ {
   "id": 337,
   "category": "event",
   "title": "레일플러스 채널 개설 10주년 기념 구독자 이벤트",
@@ -909,6 +993,18 @@
   "deadline_date": "2027-01-03",
   "announce_date": "",
   "url": "https://docs.google.com/forms/d/e/1FAIpQLSexYEPikhLbbbAys4K_UfFzZ0Aefb_NIMwJ9pQpbVC2iDSvAQ/viewform",
+  "is_no_login": false
+ },
+ {
+  "id": 353,
+  "category": "event",
+  "title": "[한국잡월드] 미래직업관 뮤직비디오 영상 댓글 EVENT",
+  "organizer": "한국잡월드",
+  "prize_text": "BHC 치킨 기프티콘 (10명)",
+  "expected_krw": 20000,
+  "deadline_date": "2027-01-03",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/7T2c2PxVMZO",
   "is_no_login": false
  },
  {
