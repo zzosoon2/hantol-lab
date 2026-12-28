@@ -300,6 +300,18 @@
   "is_no_login": false
  },
  {
+  "id": 354,
+  "category": "event",
+  "title": "웹진 2026년 12월 '마음을 잇다' 발행 기념 퀴즈 이벤트",
+  "organizer": "국민통합위원회",
+  "prize_text": "네이버포인트 1만 원 교환권 50명·편의점 모바일 5천 원 상품권 100명",
+  "expected_krw": 10000,
+  "deadline_date": "2026-12-30",
+  "announce_date": "2026-12-31",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSfEg4RdhZgzM_33MEqchv_gh-kfqlKKx2iOf6nU-JudKYZkpA/viewform",
+  "is_no_login": true
+ },
+ {
   "id": 38,
   "category": "event",
   "title": "<TS매거진> 2026년 하반기 만족도 조사",
