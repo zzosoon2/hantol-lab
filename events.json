@@ -1,173 +1,5 @@
 [
  {
-  "id": 66,
-  "category": "event",
-  "title": "2026 EBS 고객만족도 설문조사 이벤트",
-  "organizer": "한국교육방송공사(EBS)",
-  "prize_text": "네이버페이 포인트 쿠폰 5천원 400명",
-  "expected_krw": 0,
-  "deadline_date": "2026-12-28",
-  "announce_date": "2027-01-13",
-  "url": "https://www.ebs.co.kr/customer/service/event/progressionofevent/1354589277556",
-  "is_no_login": false
- },
- {
-  "id": 196,
-  "category": "event",
-  "title": "LG유플러스 인스타 댓글 퀴즈 이벤트",
-  "organizer": "LG유플러스",
-  "prize_text": "LG 스탠바이미2 1명·LG 퓨리케어 공기청정기 2명·교촌치킨 10명·가습기 10명 등 총 63명",
-  "expected_krw": 1400000,
-  "deadline_date": "2026-12-28",
-  "announce_date": "2027-01-07",
-  "url": "https://www.instagram.com/p/Dg9jvkWAbIL/",
-  "is_no_login": false
- },
- {
-  "id": 217,
-  "category": "event",
-  "title": "2026년 국립호남권생물자원관 SNS 이용 만족도 조사",
-  "organizer": "국립호남권생물자원관",
-  "prize_text": "",
-  "expected_krw": 0,
-  "deadline_date": "2026-12-28",
-  "announce_date": "",
-  "url": "https://form.naver.com/response/FfwrcEo28VW",
-  "is_no_login": false
- },
- {
-  "id": 239,
-  "category": "event",
-  "title": "금천하모니축제 구민 의견조사",
-  "organizer": "금천문화재단",
-  "prize_text": "5,000원 상당 커피쿠폰 100명",
-  "expected_krw": 5000,
-  "deadline_date": "2026-12-28",
-  "announce_date": "",
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLScABmVp1OgGAXmB6z6nAAXPAvdrS0aFzXOMGoo56AahMK91WA/viewform",
-  "is_no_login": true
- },
- {
-  "id": 260,
-  "category": "event",
-  "title": "거제 삶겹로드 SNS 댓글 이벤트",
-  "organizer": "거제 삶겹로드",
-  "prize_text": "에어팟5+거제사랑상품권 5만원 2명·갤럭시버즈4+거제사랑상품권 5만원 2명·거제사랑상품권 5만원 8명·1만원 40명 (총 52명)",
-  "expected_krw": 300000,
-  "deadline_date": "2026-12-28",
-  "announce_date": "2026-12-29",
-  "url": "https://www.instagram.com/p/DhFYSNUE56i/",
-  "is_no_login": false
- },
- {
-  "id": 266,
-  "category": "event",
-  "title": "해양수산부 연안포털 연안상식 퀴즈 이벤트",
-  "organizer": "해양수산부 해양공간정책과",
-  "prize_text": "기프티콘 5,000원 상당 (100명)",
-  "expected_krw": 5000,
-  "deadline_date": "2026-12-28",
-  "announce_date": "",
-  "url": "https://coast.mof.go.kr/coastScene/event/quiz.do",
-  "is_no_login": true
- },
- {
-  "id": 304,
-  "category": "event",
-  "title": "경기도청원 퀴즈 이벤트",
-  "organizer": "경기도",
-  "prize_text": "메가MGC커피 더블 아아 세트 (250명, 매체 통합 추첨)",
-  "expected_krw": 4500,
-  "deadline_date": "2026-12-28",
-  "announce_date": "2026-12-29",
-  "url": "https://smore.im/form/qQkq85ygJU",
-  "is_no_login": true
- },
- {
-  "id": 307,
-  "category": "event",
-  "title": "2026 생활체육포털(핫둘핫둘서울) 홈페이지 만족도조사",
-  "organizer": "서울특별시 체육진흥과 (서울시 생활체육포털)",
-  "prize_text": "커피 쿠폰 (50명)",
-  "expected_krw": 4500,
-  "deadline_date": "2026-12-28",
-  "announce_date": "",
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLSfYkNrrDTJfk4k3NPvZwKqwoJXp8dGNM7oL4_r1IFeWKcbKDQ/viewform",
-  "is_no_login": false
- },
- {
-  "id": 319,
-  "category": "event",
-  "title": "2026 경기문화재단 고객소통채널 이용자 만족도 조사",
-  "organizer": "경기문화재단",
-  "prize_text": "GS25 모바일 상품권 2,000원권 (300명 추첨)",
-  "expected_krw": 2000,
-  "deadline_date": "2026-12-28",
-  "announce_date": "2026-12-31",
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLSeZEkNvsSC-AUp7UPAo_0B0KoZo0xmlur5A40WGzwvPJ0XlSg/viewform",
-  "is_no_login": true
- },
- {
-  "id": 323,
-  "category": "event",
-  "title": "2026년 올림픽공원 공연장 인지도 조사 (한국체육산업개발)",
-  "organizer": "한국체육산업개발(주)",
-  "prize_text": "모바일 커피 쿠폰 (100명 추첨)",
-  "expected_krw": 4500,
-  "deadline_date": "2026-12-28",
-  "announce_date": "",
-  "url": "https://form.naver.com/response/7hjqyk9l8hE",
-  "is_no_login": false
- },
- {
-  "id": 340,
-  "category": "event",
-  "title": "삼천리그룹 사보 Together 12월호 댓글&퀴즈·설문 이벤트",
-  "organizer": "삼천리그룹",
-  "prize_text": "메가MGC커피 기프티콘 (20명 추첨)",
-  "expected_krw": 4500,
-  "deadline_date": "2026-12-28",
-  "announce_date": "",
-  "url": "https://sabo.samchully.co.kr/202612/event.php",
-  "is_no_login": false
- },
- {
-  "id": 341,
-  "category": "event",
-  "title": "국민건강보험 일산병원 홈페이지 이용 만족도 설문조사",
-  "organizer": "국민건강보험 일산병원",
-  "prize_text": "커피 기프티콘 (30명 추첨)",
-  "expected_krw": 4500,
-  "deadline_date": "2026-12-28",
-  "announce_date": "2027-01-06",
-  "url": "https://answer.moaform.com/answers/M1GOk0",
-  "is_no_login": false
- },
- {
-  "id": 342,
-  "category": "event",
-  "title": "2026년도 '흥미진진 공주' 만족도 및 의견 설문조사 (공주시)",
-  "organizer": "공주시",
-  "prize_text": "CU 모바일상품권 5천 원권 (30명 추첨)",
-  "expected_krw": 5000,
-  "deadline_date": "2026-12-28",
-  "announce_date": "",
-  "url": "https://form.naver.com/response/BXdSE2kPY8T",
-  "is_no_login": false
- },
- {
-  "id": 343,
-  "category": "event",
-  "title": "도서 「예측 수단, 새로운 권력의 탄생」 X 너굴경제 이벤트",
-  "organizer": "너굴경제",
-  "prize_text": "도서 「예측 수단, 새로운 권력의 탄생」 (3명 추첨)",
-  "expected_krw": 22000,
-  "deadline_date": "2026-12-28",
-  "announce_date": "2026-12-28",
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLSd2MUpy8OPjuKtK_FmQMe1xqUj1X9qo6XKEWpUwIQR57Znsjw/viewform",
-  "is_no_login": false
- },
- {
   "id": 84,
   "category": "contest",
   "title": "코로나 피해 소상공인 특별채무조정 프로그램 명칭 공모전",
@@ -202,6 +34,30 @@
   "announce_date": "2026-12-30",
   "url": "https://docs.google.com/forms/d/e/1FAIpQLSdtogpS8OlCVRXD0tSkSKhraArBs2tgusnXUhfwzDNZXR9e_Q/viewform",
   "is_no_login": true
+ },
+ {
+  "id": 357,
+  "category": "event",
+  "title": "🎅 1분이면 끝!, 씨울프에게 바란다! (씨울프 겨울맞이 설문)",
+  "organizer": "씨울프(시울프마린)",
+  "prize_text": "편의점 상품권 3,000원권 30명 + 팽창식 구명조끼 HS-CP03 (베스트 의견 2명), 총 32명",
+  "expected_krw": 3000,
+  "deadline_date": "2026-12-29",
+  "announce_date": "2026-12-30",
+  "url": "https://form.naver.com/response/4uyajkjGD3r",
+  "is_no_login": false
+ },
+ {
+  "id": 359,
+  "category": "event",
+  "title": "2026년 서농복 유튜브 만족도 조사 (시립서대문농아인복지관)",
+  "organizer": "시립서대문농아인복지관",
+  "prize_text": "음료 쿠폰 (10명 추첨, 1월 중 지급)",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-29",
+  "announce_date": "",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSegwWSARA04bU2Ng1EwlxOzYojMwv8wyCliHY_5yIAP_NgtXA/viewform",
+  "is_no_login": false
  },
  {
   "id": 219,
@@ -309,6 +165,18 @@
   "deadline_date": "2026-12-30",
   "announce_date": "2026-12-31",
   "url": "https://docs.google.com/forms/d/e/1FAIpQLSfEg4RdhZgzM_33MEqchv_gh-kfqlKKx2iOf6nU-JudKYZkpA/viewform",
+  "is_no_login": true
+ },
+ {
+  "id": 355,
+  "category": "event",
+  "title": "월간 《서울의회》 웹진 vol.290 가로세로 낱말퀴즈",
+  "organizer": "서울특별시의회",
+  "prize_text": "투썸플레이스 떠먹는 아박+아메리카노 (10명 추첨)",
+  "expected_krw": 6000,
+  "deadline_date": "2026-12-30",
+  "announce_date": "",
+  "url": "https://webzine.smc.seoul.kr/2026/12/event.html",
   "is_no_login": true
  },
  {
@@ -948,6 +816,18 @@
   "is_no_login": false
  },
  {
+  "id": 356,
+  "category": "event",
+  "title": "제주관광공사 연구조사 보고서에 대한 만족도 조사",
+  "organizer": "제주관광공사",
+  "prize_text": "네이버페이 포인트 1만 원 (300명 추첨)",
+  "expected_krw": 10000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "2027-01-05",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSeHKSbxKjcdCf2s5UIxBi5b5FTiA30epXVzxa7X8l-MZTXGSg/viewform",
+  "is_no_login": true
+ },
+ {
   "id": 109,
   "category": "contest",
   "title": "남해군 레인보우전망대 새 이름 공모",
@@ -1138,6 +1018,18 @@
   "announce_date": "",
   "url": "https://form.naver.com/response/j36IRASjSb",
   "is_no_login": false
+ },
+ {
+  "id": 358,
+  "category": "event",
+  "title": "교원 빨간펜 2026 겨울방학 이벤트 '숨겨진 비밀 암호를 찾아라!'",
+  "organizer": "교원 빨간펜 (주)교원",
+  "prize_text": "스타벅스 카페라떼 20명·도미노 포테이토 피자와 콜라 10명·투썸 스트로베리 초코 생크림 5명 (총 35명 추첨)",
+  "expected_krw": 12000,
+  "deadline_date": "2027-01-10",
+  "announce_date": "2027-01-20",
+  "url": "https://www.kyowonedu.com/KEP/EVT/2026/WINTERCODE.jsp",
+  "is_no_login": true
  },
  {
   "id": 257,
