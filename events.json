@@ -84,6 +84,18 @@
   "is_no_login": true
  },
  {
+  "id": 405,
+  "category": "event",
+  "title": "2026년 대구광역시 홈페이지 이용자 만족도 조사",
+  "organizer": "대구광역시 지능정보화담당관",
+  "prize_text": "모바일 상품권 (아이스크림 케이크 10명·커피 90명 추첨)",
+  "expected_krw": 5000,
+  "deadline_date": "2026-12-29 23:00",
+  "announce_date": "2026-12-31",
+  "url": "https://talk.daegu.go.kr/index.do?menu_id=00000502&menu_link=/front/vote/voteDetailView.do&vote_id=VOTEMID_00005000",
+  "is_no_login": false
+ },
+ {
   "id": 160,
   "category": "event",
   "title": "정부24 친구 찾기 팔로우 이벤트",
@@ -1164,6 +1176,18 @@
   "is_no_login": false
  },
  {
+  "id": 404,
+  "category": "event",
+  "title": "우정사업본부 「우체국과 사람들」 알쏭달쏭퀴즈 (VOL.773 11+12월호)",
+  "organizer": "우정사업본부 (한국우편사업진흥원 「우체국과 사람들」)",
+  "prize_text": "커피 모바일상품권 (15명 추첨)",
+  "expected_krw": 5000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "http://www.postnews.kr/cpost_guest/event.asp",
+  "is_no_login": true
+ },
+ {
   "id": 109,
   "category": "contest",
   "title": "남해군 레인보우전망대 새 이름 공모",
@@ -1246,6 +1270,18 @@
   "announce_date": "2027-01-07",
   "url": "https://docs.google.com/forms/d/e/1FAIpQLSf3nDf6ACqm6jqu53Ks9aaWD7UXipdH8ZV5La5iOVnMpj0t8Q/viewform",
   "is_no_login": false
+ },
+ {
+  "id": 403,
+  "category": "event",
+  "title": "대구시 금주의 퀴즈 제385회",
+  "organizer": "대구광역시",
+  "prize_text": "모바일 상품권 5,000원 (10명 추첨)",
+  "expected_krw": 5000,
+  "deadline_date": "2027-01-03",
+  "announce_date": "2027-01-04",
+  "url": "https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=385",
+  "is_no_login": true
  },
  {
   "id": 108,
