@@ -1284,6 +1284,18 @@
   "is_no_login": false
  },
  {
+  "id": 418,
+  "category": "event",
+  "title": "강원특별자치도교육청·강원경찰청 청소년 도박 예방 웹드라마 시청자 퀴즈 이벤트",
+  "organizer": "강원특별자치도교육청·강원경찰청",
+  "prize_text": "네이버페이 1만 원권 (100명 추첨)",
+  "expected_krw": 10000,
+  "deadline_date": "2027-01-03 23:59",
+  "announce_date": "2027-01-05",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSdhf4ROobEDr8sOL6XPoiycMbUzkPrBm5qR-v3DNCbay_g-oQ/viewform",
+  "is_no_login": true
+ },
+ {
   "id": 108,
   "category": "event",
   "title": "올 겨울, 나에게 필요한 부산처방은 이벤트",
@@ -1404,6 +1416,18 @@
   "is_no_login": true
  },
  {
+  "id": 426,
+  "category": "event",
+  "title": "나만의 금연구독 PLUS 찾기 이벤트 (보건복지부·한국건강증진개발원)",
+  "organizer": "보건복지부·한국건강증진개발원",
+  "prize_text": "LG 스탠바이미 2 1명 · CGV 2인 패키지 10명 · GS25 모바일 상품권 30명 (총 41명)",
+  "expected_krw": 5000,
+  "deadline_date": "2027-01-08",
+  "announce_date": "2027-01-29",
+  "url": "https://nodam.kr/plus/",
+  "is_no_login": false
+ },
+ {
   "id": 415,
   "category": "event",
   "title": "[NRC NOW]#event | 임신중지 의약품, 남은 과제는 무엇일까? 우문연답 Ep.12 — 댓글 이벤트 (NRC TV)",
@@ -1497,7 +1521,31 @@
   "deadline_date": "2027-01-10 23:59",
   "announce_date": "2027-01-12",
   "url": "https://www.youtube.com/watch?v=fAdQ4GgZw44",
-  "is_no_login": false
+  "is_no_login": true
+ },
+ {
+  "id": 419,
+  "category": "event",
+  "title": "2026년 12월 강서구보 [ QUIZ EVENT ] (부산광역시 강서구)",
+  "organizer": "부산광역시 강서구",
+  "prize_text": "모바일 상품권 2만 원권 (10명 추첨)",
+  "expected_krw": 20000,
+  "deadline_date": "2027-01-10 23:59",
+  "announce_date": "2027-01-31",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLScQIb6UnN71x2AaC_bdk8o-SW1N5t51p1eZ_8JB7hKQ-wY2rw/viewform",
+  "is_no_login": true
+ },
+ {
+  "id": 420,
+  "category": "event",
+  "title": "펀키스 타자왕 챌린지 참여 이벤트 (펀키스·브라보텍)",
+  "organizer": "펀키스 (브라보텍)",
+  "prize_text": "네이버페이 5,000원 쿠폰 10명 · 펀키스 타건샵 오프라인 상품권 5만 원 1명 · 선택 키보드 1명",
+  "expected_krw": 5000,
+  "deadline_date": "2027-01-11 23:59",
+  "announce_date": "2027-01-12",
+  "url": "https://funkeys.co.kr/typing",
+  "is_no_login": true
  },
  {
   "id": 375,
@@ -1557,6 +1605,18 @@
   "deadline_date": "2027-01-15",
   "announce_date": "",
   "url": "https://form.naver.com/response/8AvK2gRNnfR",
+  "is_no_login": false
+ },
+ {
+  "id": 421,
+  "category": "event",
+  "title": "2026년 다문화소식지 《어울림》 구독자 만족도 조사 (대전광역시가족센터)",
+  "organizer": "대전광역시가족센터",
+  "prize_text": "감사 선물 (10명 추첨, 품목 미공개)",
+  "expected_krw": 5000,
+  "deadline_date": "2027-01-15 23:59",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/LILts6UZ5hc",
   "is_no_login": false
  },
  {
@@ -1629,6 +1689,18 @@
   "deadline_date": "2027-01-30",
   "announce_date": "",
   "url": "https://www.icouncil.go.kr/main/vote/voteApplyForm.do?pgno=1&vote_seq=100",
+  "is_no_login": false
+ },
+ {
+  "id": 422,
+  "category": "event",
+  "title": "「인천의정소식」 166호 독자 이벤트 — 2026년 가장 기억에 남은 순간 (인천광역시의회)",
+  "organizer": "인천광역시의회",
+  "prize_text": "소정의 상품 (총 8명, 품목 미공개)",
+  "expected_krw": 5000,
+  "deadline_date": "2027-01-30 23:59",
+  "announce_date": "「인천의정소식」 제167호(1·2월호) 발간 시",
+  "url": "https://www.icouncil.go.kr/quiz/quizMastDetail.do?quiz_seq=79",
   "is_no_login": false
  },
  {
@@ -1713,6 +1785,42 @@
   "deadline_date": "2027-01-31",
   "announce_date": "2027-02-01",
   "url": "https://utilpick.com/events/idea",
+  "is_no_login": false
+ },
+ {
+  "id": 423,
+  "category": "event",
+  "title": "2026년 《미디어 이슈&트렌드》 웹진 만족도 조사 (한국방송통신전파진흥원)",
+  "organizer": "한국방송통신전파진흥원 (KCA)",
+  "prize_text": "소정의 선물 (30명 추첨, 품목 미공개)",
+  "expected_krw": 5000,
+  "deadline_date": "2027-01-31 23:59",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/4YFsW9kHEbL",
+  "is_no_login": false
+ },
+ {
+  "id": 424,
+  "category": "event",
+  "title": "해태제과 돌아온 추억의 고향만두 게임 (1차)",
+  "organizer": "해태제과",
+  "prize_text": "아이패드 128GB 1명 · 에어팟 프로3 1명 (3개월 누적 시상) · 월별 해태몰 만두교환권 3만 원 10명 · 와사오롤 4개 10명",
+  "expected_krw": 30000,
+  "deadline_date": "2027-01-31 23:59",
+  "announce_date": "2027-02-04",
+  "url": "https://promotion.ht.co.kr/?eventPk=30",
+  "is_no_login": false
+ },
+ {
+  "id": 425,
+  "category": "event",
+  "title": "《바이오세이프티》 27권 6호 바이오 퀴즈 이벤트 (한국바이오안전성정보센터)",
+  "organizer": "한국바이오안전성정보센터 (KBCH)",
+  "prize_text": "스타벅스 아메리카노 Tall 교환권 (30명 추첨)",
+  "expected_krw": 4500,
+  "deadline_date": "2027-01-31 23:59",
+  "announce_date": "2027-02 (28권 1호 웹진)",
+  "url": "https://form.naver.com/response/LKLgrxNgNZs",
   "is_no_login": false
  },
  {
