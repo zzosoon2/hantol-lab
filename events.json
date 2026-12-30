@@ -1,101 +1,5 @@
 [
  {
-  "id": 84,
-  "category": "contest",
-  "title": "코로나 피해 소상공인 특별채무조정 프로그램 명칭 공모전",
-  "organizer": "캠코(한국자산관리공사)",
-  "prize_text": "최우수 200만원·우수 20만원 3명·참가상 커피쿠폰 100명 추첨 (총 104명 시상)",
-  "expected_krw": 2000000,
-  "deadline_date": "2026-12-29",
-  "announce_date": "2027-01",
-  "url": "https://jjubjjub.com/contest/642",
-  "is_no_login": true
- },
- {
-  "id": 278,
-  "category": "event",
-  "title": "2026년 알기 쉬운 입법예고 만족도 조사",
-  "organizer": "법제처",
-  "prize_text": "커피 기프티콘 10명",
-  "expected_krw": 4500,
-  "deadline_date": "2026-12-29",
-  "announce_date": "",
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLSccPDL1PzMDJzkNRHQfZ01r7cyCkC8oDC97LMxNY1AkNpKQVA/viewform",
-  "is_no_login": true
- },
- {
-  "id": 346,
-  "category": "event",
-  "title": "건설근로자공제회와 함께하는 겨울철 낱말 퀴즈 이벤트",
-  "organizer": "건설근로자공제회",
-  "prize_text": "메가커피 상품권 (정답자 중 추첨, 인원 미공지)",
-  "expected_krw": 4500,
-  "deadline_date": "2026-12-29",
-  "announce_date": "2026-12-30",
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLSdtogpS8OlCVRXD0tSkSKhraArBs2tgusnXUhfwzDNZXR9e_Q/viewform",
-  "is_no_login": true
- },
- {
-  "id": 357,
-  "category": "event",
-  "title": "🎅 1분이면 끝!, 씨울프에게 바란다! (씨울프 겨울맞이 설문)",
-  "organizer": "씨울프(시울프마린)",
-  "prize_text": "편의점 상품권 3,000원권 30명 + 팽창식 구명조끼 HS-CP03 (베스트 의견 2명), 총 32명",
-  "expected_krw": 3000,
-  "deadline_date": "2026-12-29",
-  "announce_date": "2026-12-30",
-  "url": "https://form.naver.com/response/4uyajkjGD3r",
-  "is_no_login": false
- },
- {
-  "id": 359,
-  "category": "event",
-  "title": "2026년 서농복 유튜브 만족도 조사 (시립서대문농아인복지관)",
-  "organizer": "시립서대문농아인복지관",
-  "prize_text": "음료 쿠폰 (10명 추첨, 1월 중 지급)",
-  "expected_krw": 4500,
-  "deadline_date": "2026-12-29",
-  "announce_date": "",
-  "url": "https://docs.google.com/forms/d/e/1FAIpQLSegwWSARA04bU2Ng1EwlxOzYojMwv8wyCliHY_5yIAP_NgtXA/viewform",
-  "is_no_login": false
- },
- {
-  "id": 219,
-  "category": "event",
-  "title": "국가해양환경 온라인 교육센터 이용만족도 및 교육과정 설문조사 이벤트",
-  "organizer": "해양환경공단",
-  "prize_text": "",
-  "expected_krw": 0,
-  "deadline_date": "2026-12-29 18:00",
-  "announce_date": "",
-  "url": "https://form.naver.com/response/AfJ4VwFUBhq",
-  "is_no_login": true
- },
- {
-  "id": 240,
-  "category": "event",
-  "title": "구미경찰 치안정책 수립 시민의견 설문조사",
-  "organizer": "구미경찰서",
-  "prize_text": "",
-  "expected_krw": 0,
-  "deadline_date": "2026-12-29 18:00",
-  "announce_date": "",
-  "url": "https://ddalkak.work/events/gumi-police-policy-survey-2612",
-  "is_no_login": true
- },
- {
-  "id": 405,
-  "category": "event",
-  "title": "2026년 대구광역시 홈페이지 이용자 만족도 조사",
-  "organizer": "대구광역시 지능정보화담당관",
-  "prize_text": "모바일 상품권 (아이스크림 케이크 10명·커피 90명 추첨)",
-  "expected_krw": 5000,
-  "deadline_date": "2026-12-29 23:00",
-  "announce_date": "2026-12-31",
-  "url": "https://talk.daegu.go.kr/index.do?menu_id=00000502&menu_link=/front/vote/voteDetailView.do&vote_id=VOTEMID_00005000",
-  "is_no_login": false
- },
- {
   "id": 160,
   "category": "event",
   "title": "정부24 친구 찾기 팔로우 이벤트",
@@ -201,6 +105,18 @@
   "deadline_date": "2026-12-30",
   "announce_date": "2026-12-31",
   "url": "https://beyondapartment.kr/events/xi-298-2",
+  "is_no_login": false
+ },
+ {
+  "id": 407,
+  "category": "event",
+  "title": "(12월호 이벤트) 2027년 새해를 맞아 \"안산시에 대한 바람\"을 보내주세요! (안산톡톡 12월호 독자참여)",
+  "organizer": "안산시",
+  "prize_text": "모바일 상품권 1만 원권 (100명 추첨)",
+  "expected_krw": 10000,
+  "deadline_date": "2026-12-30 23:59",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/H451O4QEx3V",
   "is_no_login": false
  },
  {
@@ -1188,6 +1104,42 @@
   "is_no_login": true
  },
  {
+  "id": 409,
+  "category": "event",
+  "title": "한국중부발전 「비전 2040」 전략 공유도 설문조사 이벤트",
+  "organizer": "한국중부발전",
+  "prize_text": "투썸플레이스 아메리카노 T (100명 추첨)",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-31",
+  "announce_date": "2027-01-06",
+  "url": "https://form.naver.com/response/BTPcSQhcKOc",
+  "is_no_login": false
+ },
+ {
+  "id": 412,
+  "category": "event",
+  "title": "(12월 5주차) 50년의 이야기, 매주 50개의 선물! (오토닉스)",
+  "organizer": "오토닉스 (AUTONICS)",
+  "prize_text": "올리브영 5천 원권 (50명 추첨)",
+  "expected_krw": 5000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/BocBL0FDMR4",
+  "is_no_login": false
+ },
+ {
+  "id": 417,
+  "category": "event",
+  "title": "모비템 유튜브 12월 댓글 이벤트 — 12월 공개 영상 시청소감 댓글 (현대모비스)",
+  "organizer": "현대모비스 모비템-MOBITEM",
+  "prize_text": "네이버페이 포인트 쿠폰 1만 원권 (10명 추첨)",
+  "expected_krw": 10000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "2027-01-08",
+  "url": "https://www.youtube.com/watch?v=-ZI27hf4TMo",
+  "is_no_login": false
+ },
+ {
   "id": 109,
   "category": "contest",
   "title": "남해군 레인보우전망대 새 이름 공모",
@@ -1198,6 +1150,30 @@
   "announce_date": "",
   "url": "https://jjubjjub.com/contest/962",
   "is_no_login": true
+ },
+ {
+  "id": 408,
+  "category": "event",
+  "title": "한국가스공사 [EVENT] 가스는 ○○다 퀴즈 이벤트",
+  "organizer": "한국가스공사",
+  "prize_text": "배달앱 1만 원권 (120명 추첨)",
+  "expected_krw": 10000,
+  "deadline_date": "2026-12-31 18:00",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/7ugj2OXSfoV",
+  "is_no_login": false
+ },
+ {
+  "id": 410,
+  "category": "event",
+  "title": "금강유역환경청 제8차 미세먼지 계절관리제 OX퀴즈 이벤트",
+  "organizer": "금강유역환경청",
+  "prize_text": "기프티콘 등 (50명 추첨)",
+  "expected_krw": 5000,
+  "deadline_date": "2026-12-31 23:30",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/KPqpaDxf2V5",
+  "is_no_login": false
  },
  {
   "id": 338,
@@ -1282,6 +1258,30 @@
   "announce_date": "2027-01-04",
   "url": "https://www.daegu.go.kr/front/quiz/responseQuiz.do?round=385",
   "is_no_login": true
+ },
+ {
+  "id": 414,
+  "category": "event",
+  "title": "[Deep Dive EP.3] 간결함과 고요함, 배우 이동휘의 취향 — 영상 댓글 이벤트 (오케롯캐)",
+  "organizer": "롯데건설 롯데캐슬 (오케롯캐)",
+  "prize_text": "롯데백화점 모바일교환권 1만 원 (10명 추첨)",
+  "expected_krw": 10000,
+  "deadline_date": "2027-01-03",
+  "announce_date": "2027-01-08",
+  "url": "https://www.youtube.com/watch?v=69tf-CnZOys",
+  "is_no_login": true
+ },
+ {
+  "id": 416,
+  "category": "event",
+  "title": "[특구人 초대석 EP.2] 회사 vs 육아, 뭐가 더 힘들까? — 유튜브 시청 인증 이벤트 (연구개발특구진흥재단)",
+  "organizer": "연구개발특구진흥재단",
+  "prize_text": "[메가커피] 핫초코 (15명 추첨)",
+  "expected_krw": 3000,
+  "deadline_date": "2027-01-03",
+  "announce_date": "2027-01-05",
+  "url": "https://www.youtube.com/watch?v=MaVSBxYUCyY",
+  "is_no_login": false
  },
  {
   "id": 108,
@@ -1404,6 +1404,18 @@
   "is_no_login": true
  },
  {
+  "id": 415,
+  "category": "event",
+  "title": "[NRC NOW]#event | 임신중지 의약품, 남은 과제는 무엇일까? 우문연답 Ep.12 — 댓글 이벤트 (NRC TV)",
+  "organizer": "NRC TV (경제·인문사회연구회)",
+  "prize_text": "네이버페이 포인트 5천 원 (20명 추첨)",
+  "expected_krw": 5000,
+  "deadline_date": "2027-01-08 17:00",
+  "announce_date": "2027-01-11",
+  "url": "https://www.youtube.com/watch?v=cjfwIV8doas",
+  "is_no_login": false
+ },
+ {
   "id": 265,
   "category": "event",
   "title": "2027년 광명시 시민과의 대화 사전 설문조사",
@@ -1473,6 +1485,18 @@
   "deadline_date": "2027-01-10",
   "announce_date": "",
   "url": "https://form.naver.com/response/1TTeccTgivR",
+  "is_no_login": false
+ },
+ {
+  "id": 413,
+  "category": "event",
+  "title": "(구독자 이벤트) HP 옴니북 5 에어 14 AI 노트북 — 디에디트 THE EDIT",
+  "organizer": "디에디트 THE EDIT",
+  "prize_text": "HP 옴니북 5 에어 AI 노트북 1대 (14-mh0276TU, 1명 추첨)",
+  "expected_krw": 1100000,
+  "deadline_date": "2027-01-10 23:59",
+  "announce_date": "2027-01-12",
+  "url": "https://www.youtube.com/watch?v=fAdQ4GgZw44",
   "is_no_login": false
  },
  {
@@ -1689,6 +1713,18 @@
   "deadline_date": "2027-01-31",
   "announce_date": "2027-02-01",
   "url": "https://utilpick.com/events/idea",
+  "is_no_login": false
+ },
+ {
+  "id": 411,
+  "category": "event",
+  "title": "[2026년 겨울호] 퀴즈애서 — 어린이도서관 겨울호 퀴즈 이벤트",
+  "organizer": "어린이도서관 (퀴즈애서)",
+  "prize_text": "방문 수령 선물 (품목 미공지)",
+  "expected_krw": 5000,
+  "deadline_date": "2027-02-05 23:30",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/73UCEWDdMQH",
   "is_no_login": false
  },
  {
