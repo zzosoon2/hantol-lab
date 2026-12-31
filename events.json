@@ -1020,6 +1020,102 @@
   "is_no_login": false
  },
  {
+  "id": 434,
+  "category": "event",
+  "title": "2026 하반기 NIPA SNS 채널 만족도 조사 (정보통신산업진흥원)",
+  "organizer": "정보통신산업진흥원(NIPA)",
+  "prize_text": "BBQ 황금올리브치킨+콜라 1.25L 세트 (80명 추첨)",
+  "expected_krw": 25000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "2027-01-05",
+  "url": "https://blog.naver.com/with_nipa/224526152842",
+  "is_no_login": true
+ },
+ {
+  "id": 435,
+  "category": "event",
+  "title": "국립문화유산연구원 공식 유튜브 구독자 3만 기념 이벤트",
+  "organizer": "국립문화유산연구원(NRICH)",
+  "prize_text": "커피 모바일 기프티콘 200명 · 연꽃무늬 고블렛잔 5명 · 휴대용 보조배터리 5명 (특별 경품: 10·20·…·100번째 응답자)",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-31",
+  "announce_date": "2027-01-07",
+  "url": "https://blog.naver.com/nrichpr/224529368131",
+  "is_no_login": false
+ },
+ {
+  "id": 436,
+  "category": "event",
+  "title": "2026년 마지막 인사이트 퀴즈 — NIPA 인사이트 트리 완성 (정보통신산업진흥원)",
+  "organizer": "정보통신산업진흥원(NIPA)",
+  "prize_text": "신세계상품권 1만원권 (30명 추첨)",
+  "expected_krw": 10000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "2027-01-08",
+  "url": "https://blog.naver.com/with_nipa/224529314675",
+  "is_no_login": false
+ },
+ {
+  "id": 438,
+  "category": "event",
+  "title": "2026 SNS 만족도 조사 이벤트 (국립울진해양과학관)",
+  "organizer": "국립울진해양과학관",
+  "prize_text": "기프티콘 40명 추첨",
+  "expected_krw": 4500,
+  "deadline_date": "2026-12-31",
+  "announce_date": "2027-01-08",
+  "url": "https://form.naver.com/response/7i1u9wz2ig6",
+  "is_no_login": false
+ },
+ {
+  "id": 440,
+  "category": "event",
+  "title": "아산시, 한마디로 평가하고 상품권 받자 (시민참여 온라인 플랫폼 의견수렴)",
+  "organizer": "아산시",
+  "prize_text": "모바일 상품권",
+  "expected_krw": 5000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "https://www.asan.go.kr/sotong/develop/opinion_poll/?tb_nm=setting_opinionPoll&m_mode=view&pds_no=2026121517312917087&PageNo=1&tab=all",
+  "is_no_login": false
+ },
+ {
+  "id": 441,
+  "category": "event",
+  "title": "THE조아시스템 만족도 조사 (조선대학교)",
+  "organizer": "조선대학교",
+  "prize_text": "5천원권 상품권 260명",
+  "expected_krw": 5000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/Cv1SUQoBHG9",
+  "is_no_login": false
+ },
+ {
+  "id": 442,
+  "category": "event",
+  "title": "딩동! 쿠우쿠우 메시지함이 열렸어요! — 매장 메시지함 글 남기고 식사권 타자",
+  "organizer": "쿠우쿠우",
+  "prize_text": "쿠우쿠우 식사권 20만원 5명·10만원 10명·5만원 15명, 허브티 등",
+  "expected_krw": 200000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "https://www.qooqoo.co.kr/bbs/board.php?bo_table=promotion&wr_id=150",
+  "is_no_login": false
+ },
+ {
+  "id": 443,
+  "category": "event",
+  "title": "☆한촌설렁탕 연말고객감사제☆ (한촌 멤버십 회원가입 후 식사 시 자동 응모)",
+  "organizer": "한촌설렁탕",
+  "prize_text": "바디프랜드 안마의자 1명, 비스포크 워시타워 1명, 갤럭시 Z 폴드8 1명, 에어랩 코안다 2X 3명 등",
+  "expected_krw": 3500000,
+  "deadline_date": "2026-12-31",
+  "announce_date": "",
+  "url": "http://www.hanchon.kr/new/board/index.php?board=event_01&type=view&select=&search=&idx=40",
+  "is_no_login": false
+ },
+ {
   "id": 109,
   "category": "contest",
   "title": "남해군 레인보우전망대 새 이름 공모",
@@ -1248,6 +1344,66 @@
   "is_no_login": false
  },
  {
+  "id": 439,
+  "category": "event",
+  "title": "[댓글 이벤트] 세계 주요 해양 도시 평가! (부산영어방송 BeFM)",
+  "organizer": "부산영어방송(BeFM)",
+  "prize_text": "따뜻한 커피 기프티콘 5명 추첨",
+  "expected_krw": 4500,
+  "deadline_date": "2027-01-04",
+  "announce_date": "",
+  "url": "https://www.youtube.com/watch?v=vsjg21Fun4I",
+  "is_no_login": true
+ },
+ {
+  "id": 444,
+  "category": "event",
+  "title": "SNS 만족도 설문 응답하고 배달의민족 상품권 받자 (대외경제정책연구원)",
+  "organizer": "대외경제정책연구원(KIEP)",
+  "prize_text": "배달의민족 1만원 상품권",
+  "expected_krw": 10000,
+  "deadline_date": "2027-01-04",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/KSBksrOBG4z",
+  "is_no_login": false
+ },
+ {
+  "id": 445,
+  "category": "event",
+  "title": "2026년도 법제처 성과관리시행계획 자체평가 우수과제 선정 (법제처 우수과제 선정하고 선물 받자)",
+  "organizer": "법제처",
+  "prize_text": "상품(소정의 선물)",
+  "expected_krw": 5000,
+  "deadline_date": "2027-01-04",
+  "announce_date": "",
+  "url": "https://modu.go.kr/fron/jdgmn/jdgmnView.do?menu_id=393&qustnr_id=07dea563445a4efeafa06395c0a6b206",
+  "is_no_login": false
+ },
+ {
+  "id": 449,
+  "category": "event",
+  "title": "[댓글 이벤트] 고등어 10마리 중 8마리는 부산을 거쳐간다! (부산영어방송 BeFM)",
+  "organizer": "부산영어방송(BeFM)",
+  "prize_text": "따뜻한 커피 기프티콘 5명 추첨",
+  "expected_krw": 4500,
+  "deadline_date": "2027-01-04",
+  "announce_date": "",
+  "url": "https://www.youtube.com/watch?v=EtTr-zkqycQ",
+  "is_no_login": true
+ },
+ {
+  "id": 446,
+  "category": "event",
+  "title": "서울특별시 모범납세자 만족도 설문조사 (엠보팅 정책투표)",
+  "organizer": "서울특별시 재무국 세무과",
+  "prize_text": "메가커피 아메리카노 쿠폰 250명 추첨",
+  "expected_krw": 4500,
+  "deadline_date": "2027-01-04 18:00",
+  "announce_date": "",
+  "url": "https://mvoting.seoul.go.kr/mvoting/voting/policyvote/selectPolicyvote.do?vote_no=100378",
+  "is_no_login": false
+ },
+ {
   "id": 80,
   "category": "event",
   "title": "서울온 엠보팅 오픈 기념 이벤트",
@@ -1317,6 +1473,30 @@
   "deadline_date": "2027-01-07",
   "announce_date": "",
   "url": "https://form.naver.com/response/FJ79E5yC8NY",
+  "is_no_login": false
+ },
+ {
+  "id": 447,
+  "category": "event",
+  "title": "[국토안전관리원] 국민의 생각을 듣습니다! 2026년 국정과제 이행 성과 체감도 조사",
+  "organizer": "국토안전관리원",
+  "prize_text": "1만원권 상품권",
+  "expected_krw": 10000,
+  "deadline_date": "2027-01-07",
+  "announce_date": "",
+  "url": "https://modu.go.kr/front/otherPlatform/otherPlatformViewPage.do?menu_id=512&similar_propse_id=240203",
+  "is_no_login": false
+ },
+ {
+  "id": 448,
+  "category": "event",
+  "title": "젠틀뉴스 만족도 조사하고 커피 쿠폰 받자 (전남인재평생교육진흥원)",
+  "organizer": "전남인재평생교육진흥원",
+  "prize_text": "커피 쿠폰",
+  "expected_krw": 4500,
+  "deadline_date": "2027-01-07",
+  "announce_date": "",
+  "url": "https://form.naver.com/response/H3avGnYtYfq",
   "is_no_login": false
  },
  {
@@ -1461,6 +1641,18 @@
   "deadline_date": "2027-01-10",
   "announce_date": "",
   "url": "https://form.naver.com/response/1TTeccTgivR",
+  "is_no_login": false
+ },
+ {
+  "id": 450,
+  "category": "event",
+  "title": "THE SAFE GROUND 캠페인 설문조사 (엘르보이스×한샘)",
+  "organizer": "엘르보이스(허스트중앙)·한샘",
+  "prize_text": "네이버페이 포인트 3,000원 100명 추첨",
+  "expected_krw": 3000,
+  "deadline_date": "2027-01-10",
+  "announce_date": "",
+  "url": "https://smore.im/form/Kcui5moPLN",
   "is_no_login": false
  },
  {
@@ -1750,6 +1942,18 @@
   "announce_date": "2027-02-01",
   "url": "https://utilpick.com/events/idea",
   "is_no_login": false
+ },
+ {
+  "id": 451,
+  "category": "event",
+  "title": "오늘보다 더 멀리, 내일도 홈런! — 홈런송 가사 맞히기 & 응원 댓글 이벤트 (홈런)",
+  "organizer": "홈런",
+  "prize_text": "신세계 상품권 5만원권 5명, 치킨 상품권 10명, 배달의민족 2만원권 15명, 다이소 5천원권 100명, 홈런볼 등",
+  "expected_krw": 50000,
+  "deadline_date": "2027-01-31",
+  "announce_date": "",
+  "url": "https://www.home-learn.co.kr/event/evt26H2CfExpEdu.do",
+  "is_no_login": true
  },
  {
   "id": 423,
